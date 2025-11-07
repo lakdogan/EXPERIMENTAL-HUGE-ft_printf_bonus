@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:49:47 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 20:06:36 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 22:06:23 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 
 # include "../specs_bonus.h"
 
+void    init_pointer_ds(t_data *data);
+void    reset_pointer_flag(t_data *data);
 
 
 #endif
