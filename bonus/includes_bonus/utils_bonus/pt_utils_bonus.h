@@ -6,7 +6,15 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:33:19 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 16:33:19 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 19:24:38 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef PT_UTILS_BONUS_H
+# define PT_UTILS_BONUS_H
+
+# include "utils_bonus.h"
+
+
+
+#endif
