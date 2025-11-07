@@ -6,7 +6,15 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:52:34 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 16:52:34 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 19:37:09 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef PT_SPACE_BONUS_H
+# define PT_SPACE_BONUS_H
+
+# include "../flags_bonus.h"
+
+
+
+#endif

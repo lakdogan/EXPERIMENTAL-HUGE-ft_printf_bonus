@@ -6,7 +6,13 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:52:37 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 16:52:37 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 19:36:33 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef C_SPACE_BONUS_H
+# define C_SPACE_BONUS_H
+
+# define SPACE_FLAG ' '
+
+#endif

@@ -6,7 +6,13 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:52:51 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 16:52:51 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 19:35:23 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef C_PLUS_BONUS_H
+# define C_PLUS_BONUS_H
+
+# define PLUS_FLAG '+'
+
+#endif
