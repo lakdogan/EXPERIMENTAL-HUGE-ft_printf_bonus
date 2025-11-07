@@ -6,7 +6,21 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:50:28 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 16:50:28 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 20:12:08 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef PT_SPECS_BONUS_H
+# define PT_SPECS_BONUS_H
+
+# include "char_bonus/pt_char_bonus.h"
+# include "decimal_bonus/pt_decimal_bonus.h"
+# include "low_hex_bonus/pt_low_hex_bonus.h"
+# include "pointer_bonus/pt_pointer_bonus.h"
+# include "string_bonus/pt_string_bonus.h"
+# include "unsigned_int_bonus/pt_unsigned_int_bonus.h"
+# include "upp_hex_bonus/pt_upp_hex_bonus.h"
+
+
+
+#endif
