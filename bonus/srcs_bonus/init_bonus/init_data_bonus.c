@@ -6,12 +6,12 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 20:26:57 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 20:37:15 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 22:17:28 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/ft_printf_bonus.h"
-#include "../../includes_bonus/specifiers_bonus/specifiers_bonus.h"
+#include "../../includes_spec_bonus/specs_bonus.h"
 #include "../../includes_options_bonus/flags_bonus/flags_bonus.h"
 #include "../../includes_options_bonus/format_bonus/format_bonus.h"
 
