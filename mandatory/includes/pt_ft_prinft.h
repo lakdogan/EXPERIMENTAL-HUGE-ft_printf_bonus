@@ -6,7 +6,11 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 17:13:54 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 17:13:54 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 17:25:30 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef PT_FT_PRINTF_H
+# define PT_FT_PRINTF_H
+
+#endif

@@ -6,7 +6,13 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 17:13:59 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 17:13:59 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 17:18:19 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef C_FT_PRINTF_H
+# define C_FT_PRINTF_H
+
+
+
+#endif
