@@ -6,7 +6,12 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:32:47 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 16:32:47 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 19:17:11 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef C_PARSE_BONUS_H
+# define C_PARSE_BONUS_H
+
+
+#endif
