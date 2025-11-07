@@ -6,7 +6,13 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:51:26 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 16:51:26 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 19:42:23 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef C_WIDTH_BONUS_H
+# define C_WIDTH_BONUS_H
+
+# define FORMAT_INTRODUCER '%'
+
+#endif
