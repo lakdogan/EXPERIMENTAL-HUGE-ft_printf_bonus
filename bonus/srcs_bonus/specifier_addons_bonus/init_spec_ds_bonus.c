@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 20:31:28 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 20:38:54 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 22:14:04 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ void	init_all_specs(t_data *data)
 	init_up_hex_ds(data);
 	init_pointer_ds(data);
 	init_string_ds(data);
+	init_unsigned_int_ds(data);
 }
 
 // resets all specifier data structs

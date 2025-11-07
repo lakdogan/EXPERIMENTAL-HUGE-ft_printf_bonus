@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:50:08 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 20:09:13 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 22:13:24 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include "../specs_bonus.h"
 
-
+void    init_unsigned_int_ds(t_data *data);
+void    set_unsigned_int_flags_false(t_data *data);
 
 #endif
