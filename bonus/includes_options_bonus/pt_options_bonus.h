@@ -6,7 +6,24 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:50:52 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 16:50:52 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 19:30:54 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef PT_OPTIONS_BONUS_H
+# define PT_OPTIONS_BONUS_H
+
+# include "options_bonus.h"
+
+# include "flags_bonus/minus_bonus/pt_minus_bonus.h"
+# include "flags_bonus/hashtag_bonus/pt_hashtag_bonus.h"
+# include "flags_bonus/plus_bonus/pt_plus_bonus.h"
+# include "flags_bonus/space_bonus/pt_space_bonus.h"
+# include "flags_bonus/zero_bonus/pt_zero_bonus.h"
+
+# include "format_bonus/precision_bonus/pt_precision_bonus.h"
+# include "format_bonus/width_bonus/pt_width_bonus.h"
+
+
+
+#endif
