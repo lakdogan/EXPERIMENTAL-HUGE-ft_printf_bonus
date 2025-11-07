@@ -6,12 +6,14 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:51:32 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 19:41:45 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 19:52:28 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef S_PRECISION_BONUS_H
 # define S_PRECISION_BONUS_H
+
+#include "../format_bonus.h"
 
 typedef struct s_precision_flag
 {

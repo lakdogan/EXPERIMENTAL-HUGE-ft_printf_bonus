@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:33:37 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 19:14:28 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 19:58:55 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define S_FT_PRINTF_BONUS_H
 
 # include "libs_bonus.h"
+
 
 typedef struct s_print_data
 {
