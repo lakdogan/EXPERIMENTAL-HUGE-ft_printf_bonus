@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:50:17 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 20:10:03 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 22:04:14 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include "../specs_bonus.h"
 
-
+void    init_up_hex_ds(t_data *data);
+void    reset_upp_hex_flag(t_data *data);
 
 #endif
