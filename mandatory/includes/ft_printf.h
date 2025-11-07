@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 17:11:43 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 17:25:20 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 19:08:00 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define FT_PRINTF_H
 
 # include "libs.h"
-# include "s_ft_prinft.h"
+# include "s_ft_printf.h"
 
 int	ft_printf(const char *format, ...);
 

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 17:20:15 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 17:25:23 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 19:08:06 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 # include "c_ft_printf.h"
 # include "platform.h"
-# include "pt_ft_prinft.h"
+# include "pt_ft_printf.h"
 # include <limits.h>
 # include <stdarg.h>
 # include <stdbool.h>
