@@ -6,7 +6,14 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:49:17 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 16:49:17 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 20:03:12 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef PT_CHAR_BONUS_H
+# define PT_CHAR_BONUS_H
+
+# include "../specs_bonus.h"
+
+
+#endif
