@@ -6,11 +6,12 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 22:32:06 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 22:33:40 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 22:34:34 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../../../includes_options_bonus/flags_bonus/flags_bonus.h"
+#include "../../../../includes_options_bonus/options_bonus.h"
+
 // activates plus flag;
 void    set_plus_active(t_data *data)
 {
