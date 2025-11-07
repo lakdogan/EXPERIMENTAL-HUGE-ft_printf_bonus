@@ -1,0 +1,159 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
+#    Updated: 2025/11/07 17:39:07 by lakdogan         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+# ********************************************************************************** #
+#  /$$$$$$$$ /$$$$$$$$     /$$$$$$$  /$$$$$$$  /$$$$$$ /$$   /$$ /$$$$$$$$ /$$$$$$$$ #
+# | $$_____/|__  $$__/    | $$__  $$| $$__  $$|_  $$_/| $$$ | $$|__  $$__/| $$_____/ #
+# | $$         | $$       | $$  \ $$| $$  \ $$  | $$  | $$$$| $$   | $$   | $$       #
+# | $$$$$      | $$       | $$$$$$$/| $$$$$$$/  | $$  | $$ $$ $$   | $$   | $$$$$    #
+# | $$__/      | $$       | $$____/ | $$__  $$  | $$  | $$  $$$$   | $$   | $$__/    #
+# | $$         | $$       | $$      | $$  \ $$  | $$  | $$\  $$$   | $$   | $$       #
+# | $$         | $$       | $$      | $$  | $$ /$$$$$$| $$ \  $$   | $$   | $$       #
+# |__/         |__//$$$$$$|__/      |__/  |__/|______/|__/  \__/   |__/   |__/       #
+#                 |______/                                                           #
+# ********************************************************************************** #
+
+CC 							:= 	cc
+CFLAGS						:=	-Wall -Wextra -Werror
+AR							:= 	ar
+ARFLAGS						:=	rcs
+RM							:=	rm -f
+
+#********************************************************************************************************************************************************
+# --- Platform detection (adds -DPLATFORM_*) ---
+ifeq ($(UNAME_S),Linux)
+    CFLAGS += -DPLATFORM_LINUX
+endif
+ifeq ($(UNAME_S),Darwin)
+    CFLAGS += -DPLATFORM_MACOS
+endif
+# Optional: Fallback flag, if not Linux nor macOS
+ifeq ($(filter Linux Darwin,$(UNAME_S)),)
+    CFLAGS += -DPLATFORM_UNKNOWN
+endif
+
+#********************************************************************************************************************************************************
+# MANDATORY PART
+INCLUDES					:=	-I./mandatory/includes
+NAME						:=	libftprintf.a
+OBJECTS_DIR					:=	./objs/
+
+MANDATORY_DIR				:=	./mandatory/
+SRCS_DIR					:=	$(MANDATORY_DIR)srcs/
+INIT_DIR					:=	$(SRCS_DIR)init/
+PARSING_DIR					:=	$(SRCS_DIR)parse/
+PRINT_DIR					:=	$(SRCS_DIR)print/
+UTILS_DIR					:=	$(SRCS_DIR)utils/
+
+
+FT_PRINTF_MANDATORY_FILES 	:= \
+								$(SRCS_DIR)ft_printf.c \
+								
+
+#********************************************************************************************************************************************************
+# BONUS PART
+BONUS_INCLUDES				:=	-I./bonus/includes_bonus
+BONUS_NAME					:=	libftprintf_bonus.a
+BONUS_OBJECTS_DIR   		:=  ./bonus_objs/
+
+BONUS_DIR					:=	./bonus/
+BONUS_SRCS_DIR				:=	$(BONUS_DIR)srcs_bonus/
+BONUS_CORE_DIR				:=	$(BONUS_SRCS_DIR)core_bonus/
+BONUS_INIT_DIR				:=	$(BONUS_SRCS_DIR)init_bonus/
+	
+BONUS_OPTIONS_DIR			:=	$(BONUS_SRCS_DIR)options_bonus/
+BONUS_FLAGS_DIR				:=	$(BONUS_OPTIONS_DIR)flags_bonus/
+BONUS_FLAG_UTILS_DIR		:=	$(BONUS_FLAGS_DIR)flag_utils_bonus/
+BONUS_HASHTAG_DIR			:=	$(BONUS_FLAGS_DIR)hashtag_bonus/
+BONUS_MINUS_DIR				:=	$(BONUS_FLAGS_DIR)minus_bonus/
+BONUS_PLUS_DIR				:=	$(BONUS_FLAGS_DIR)plus_bonus/
+BONUS_SPACE_DIR				:=	$(BONUS_FLAGS_DIR)space_bonus/
+BONUS_ZERO_DIR				:=	$(BONUS_FLAGS_DIR)zero_bonus/
+	
+BONUS_FORMAT_DIR			:=	$(BONUS_OPTIONS_DIR)format_bonus/
+BONUS_FORMAT_UTILS_DIR		:=	$(BONUS_FORMAT_DIR)format_utils_bonus/
+BONUS_PRECISION_DIR			:=	$(BONUS_FORMAT_DIR)precision_bonus/
+BONUS_WIDTH_DIR				:=	$(BONUS_FORMAT_DIR)width_bonus/
+	
+BONUS_PARSE_DIR				:=	$(BONUS_SRCS_DIR)parse_bonus/
+BONUS_PARSE_UTILS_DIR		:=	$(BONUS_PARSE_DIR)parse_utils_bonus/
+	
+BONUS_SPECIFIERS_ADDONS_DIR :=	$(BONUS_SRCS_DIR)specifiers_addons_bonus/
+BONUS_CHAR_DIR				:=	$(BONUS_SPECIFIERS_ADDONS_DIR)char_bonus/
+BONUS_DECIMAL_DIR			:=	$(BONUS_SPECIFIERS_ADDONS_DIR)decimal_bonus/
+BONUS_HEXADECIMAL_DIR		:=	$(BONUS_SPECIFIERS_ADDONS_DIR)hexadecimal_bonus/
+BONUS_LOWERCASE_HEX_DIR		:=	$(BONUS_SPECIFIERS_ADDONS_DIR)lowercase_bonus/
+BONUS_UPPERCASE_HEX_DIR		:=	$(BONUS_SPECIFIERS_ADDONS_DIR)uppercase_bonus/
+BONUS_LITERAL_DIR			:=	$(BONUS_SPECIFIERS_ADDONS_DIR)literal_bonus/
+BONUS_POINTER_DIR			:=	$(BONUS_SPECIFIERS_ADDONS_DIR)pointer_bonus/
+BONUS_STRING_DIR			:=	$(BONUS_SPECIFIERS_ADDONS_DIR)string_bonus/
+BONUS_UNSIGNED_INT_DIR		:=	$(BONUS_SPECIFIERS_ADDONS_DIR)unsigned_bonus/
+	
+BONUS_UTILS_DIR				:=	$(BONUS_SRCS_DIR)utils_bonus/
+
+FT_PRINTF_BONUS_FILES 		:= \
+								
+											
+#********************************************************************************************************************************************************
+
+FT_PRINTF_OBJS				:= $(patsubst $(SRCS_DIR)%.c,$(OBJECTS_DIR)srcs/%.o,$(FT_PRINTF_MANDATORY_FILES))
+
+#********************************************************************************************************************************************************
+
+FT_PRINTF_BONUS_OBJS 		:= \
+	$(patsubst $(BONUS_SRCS_DIR)%.c,$(BONUS_OBJECTS_DIR)srcs_bonus/%.o,$(FT_PRINTF_BONUS_FILES))
+
+#********************************************************************************************************************************************************
+
+all: $(NAME)
+
+$(NAME): $(FT_PRINTF_OBJS)
+	$(AR) $(ARFLAGS) $(NAME) $(FT_PRINTF_OBJS)
+
+$(OBJECTS_DIR)srcs/%.o: $(SRCS_DIR)%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
+#********************************************************************************************************************************************************
+
+bonus: $(BONUS_NAME)
+
+$(BONUS_NAME): $(FT_PRINTF_BONUS_OBJS)
+	$(AR) $(ARFLAGS) $(BONUS_NAME) $(FT_PRINTF_BONUS_OBJS)
+
+$(BONUS_OBJECTS_DIR)srcs_bonus/%.o: $(BONUS_SRCS_DIR)%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $(BONUS_INCLUDES) -c $< -o $@
+
+#********************************************************************************************************************************************************
+
+clean:
+	$(RM) -r $(OBJECTS_DIR) $(BONUS_OBJECTS_DIR)
+
+#********************************************************************************************************************************************************
+
+fclean: clean
+	$(RM) $(NAME) $(BONUS_NAME)
+	
+#********************************************************************************************************************************************************
+
+re: fclean all
+
+#********************************************************************************************************************************************************
+
+bonusre: fclean bonus
+
+#********************************************************************************************************************************************************
+
+.PHONY: all bonus clean fclean re bonusre
+
+#********************************************************************************************************************************************************
