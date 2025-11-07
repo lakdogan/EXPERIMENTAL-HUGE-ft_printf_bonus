@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 17:13:59 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 17:54:05 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 18:46:55 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@
 # define FORMAT_INTRODUCER '%'
 # define EMPTYCHAR ""
 # define INT_MIN_STRING "-2147483648"
+# define INT_MIN_STRING_BACKWARDS "8463847412-"
 # define CHAR_SPECIFIER 'c'
 # define STRING_SPECIFIER 's'
 # define POINTER_SPECIFIER 'p'

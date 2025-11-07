@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/07 17:39:07 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/07 18:11:29 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -57,6 +57,12 @@ UTILS_DIR					:=	$(SRCS_DIR)utils/
 
 FT_PRINTF_MANDATORY_FILES 	:= \
 								$(SRCS_DIR)ft_printf.c \
+								$(INIT_DIR)init_ds.c \
+								$(PARSING_DIR)validate.c \
+								$(PRINT_DIR)loop.c \
+								$(PRINT_DIR)print_by_specifier.c \
+								$(PRINT_DIR)print.c \
+								$(UTILS_DIR)utils.c
 								
 
 #********************************************************************************************************************************************************

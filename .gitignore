@@ -1,0 +1,29 @@
+# Compiled object files
+*.o
+
+# Executables
+a.out
+*.out
+*.exe
+
+# Dependencies and libraries
+*.dSYM/
+*.dll
+*.so
+*.dylib
+
+# 42-related
+.DS_Store
+.vscode/
+.idea/
+
+# libft obj
+libft/*.o
+libft/libft.a
+
+# Minishell history
+.history
+
+# MLX
+mlx/*.o
+mlx/libmlx.a

@@ -6,10 +6,11 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 18:02:05 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 18:06:48 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 18:55:58 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "../../includes/c_ft_printf.h"
 #include "../../includes/ft_printf.h"
 
 // prints one character or format char
@@ -29,6 +30,7 @@ void	print_string(t_data *data)
 {
 	char	*s;
 
+	s = NULL;
 	if (data->fl.specifier == STRING)
 	{
 		s = va_arg(data->ap, char *);
@@ -41,7 +43,8 @@ void	print_string(t_data *data)
 	{
 		s = NULL_POINTER;
 	}
-	if (data->fl.print_int_min == true && data->fl.specifier == DECIMAL)
+	if (data->fl.print_int_min == true && (data->fl.specifier == DECIMAL
+			|| data->fl.specifier == AUTODETECTBASE))
 		s = INT_MIN_STRING;
 	while (*s)
 	{
