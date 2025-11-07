@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:50:52 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 22:21:26 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/07 22:59:29 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@
 # include "format_bonus/precision_bonus/pt_precision_bonus.h"
 # include "format_bonus/width_bonus/pt_width_bonus.h"
 
-void    init_all_flags(t_data *data);
-void    reset_all_flags(t_data *data);
+
+
+void    init_all_options(t_data *data);
 
 #endif
