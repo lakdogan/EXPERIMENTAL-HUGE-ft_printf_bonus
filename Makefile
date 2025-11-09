@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/09 14:20:52 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/09 15:11:48 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -111,6 +111,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 									$(BONUS_CORE_DIR)loop_bonus.c \
 									$(BONUS_INIT_DIR)init_data_bonus.c \
 									$(BONUS_OPTIONS_DIR)init_all_options.c \
+									$(BONUS_OPTIONS_DIR)option_validation_bonus.c \
 										$(BONUS_FLAGS_DIR)init_all_flags_ds_bonus.c \
 										$(BONUS_FLAGS_DIR)validate_all_flags_bonus.c \
 											$(BONUS_FLAG_UTILS_DIR)check_all_flag_status_bonus.c \

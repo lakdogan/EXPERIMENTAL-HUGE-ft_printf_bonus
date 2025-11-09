@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:50:52 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 11:49:14 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 15:11:14 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,5 +27,9 @@
 
 
 void    init_all_options(t_data *data);
+
+void	option_validation(t_data *data);
+
+
 
 #endif
