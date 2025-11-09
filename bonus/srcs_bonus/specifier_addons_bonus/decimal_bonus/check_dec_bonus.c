@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:33:29 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 22:35:00 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 22:46:29 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,4 +34,10 @@ bool    dec_is_int_min(t_data *data)
 bool    dec_is_zero(t_data *data)
 {
     return (data->spec.decimal.value == 0);
+}
+
+// returns true if sign already printed
+bool    check_if_sign_is_printed(t_data *data)
+{
+    return (data->spec.decimal.flag.sign_is_printed == true);
 }
