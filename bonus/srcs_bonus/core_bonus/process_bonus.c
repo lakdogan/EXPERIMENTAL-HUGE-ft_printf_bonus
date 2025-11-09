@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:20:30 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 22:08:28 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 22:25:53 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,8 @@ void	process_variadic_arguments(t_data *data)
 		process_char(data);
 	if (data->specifier.type == STRING)
 		process_string(data);
-	// if (data->specifier.type == DECIMAL || data->specifier.type == AUTODETECTBASE)
-	// 	process_decimal(data);
+	if (data->specifier.type == DECIMAL || data->specifier.type == AUTODETECTBASE)
+		process_decimal(data);
 	// if (data->specifier.type == UNSIGNED)
 	// 	process_unsigned_int(data);
 	// if (data->specifier.type == POINTER)
