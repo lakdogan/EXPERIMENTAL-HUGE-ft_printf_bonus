@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/09 15:11:48 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/09 15:14:38 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -121,6 +121,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_SPACE_DIR)space_utils_bonus.c \
 											$(BONUS_ZERO_DIR)zero_utils_bonus.c \
 										$(BONUS_FORMAT_DIR)init_all_formats_ds_bonus.c \
+										$(BONUS_FORMAT_DIR)validate_format_bonus.c \
 											$(BONUS_FORMAT_UTILS_DIR)check_all_format_status_bonus.c \
 											$(BONUS_FORMAT_UTILS_DIR)check_format_options_bonus.c \
 											$(BONUS_FORMAT_UTILS_DIR)format_utils_bonus.c \
