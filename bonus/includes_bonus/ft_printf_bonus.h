@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:33:30 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 22:55:13 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 11:56:15 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include "s_ft_printf_bonus.h"
 # include "libs_bonus.h"
 # include "utils_bonus/utils_bonus.h"
+# include "pt_ft_printf_bonus.h"
 
 int	ft_printf_bonus(const char *format, ...);
 

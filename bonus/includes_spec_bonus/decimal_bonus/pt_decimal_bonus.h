@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:49:27 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 21:59:48 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 11:58:20 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,6 @@
 # include "../specs_bonus.h"
 
 void    init_decimal_ds(t_data *data);
-void    set_decimal_flags_false(t_data *data);
+void    reset_decimal_flags(t_data *data);
 
 #endif
