@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:49:27 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 22:49:15 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 22:52:59 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,5 +45,7 @@ void    set_int_min_true(t_data *data);
 void    set_negative_true(t_data *data);
 void    set_sign_printed_true(t_data *data);
 void    set_is_zero_true(t_data *data);
+
+void	check_negative_decimal_value(t_data *data);
 
 #endif
