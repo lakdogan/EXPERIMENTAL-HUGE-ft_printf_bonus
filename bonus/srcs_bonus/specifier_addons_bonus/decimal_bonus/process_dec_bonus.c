@@ -6,12 +6,13 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:26:21 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 22:30:00 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 22:56:41 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../includes_spec_bonus/specs_bonus.h"
 #include "../../../includes_options_bonus/options_bonus.h"
+#include "../../../includes_bonus/print_bonus/print_bonus.h"
 
 // processes decimal specifier and prints value
 void    process_decimal(t_data *data)
