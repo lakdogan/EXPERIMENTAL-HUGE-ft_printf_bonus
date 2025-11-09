@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:49:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 22:10:11 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 22:12:48 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,4 +20,9 @@ void	reset_string_flag(t_data *data);
 
 void    get_str_len(t_data *data);
 void    process_string(t_data *data);
+
+void    initialize_string_with_null_string(t_data *data);
+bool    string_is_null(t_data *data);
+void    extract_string_va_arg(t_data *data);
+
 #endif
