@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 20:18:20 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 12:26:21 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 14:22:05 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,5 +21,6 @@ int	ft_printf_bonus(const char *format, ...)
 	// va_start(data.ap, format);
 	// loop_format_string(&data);
 	// va_end(data.ap);
+	printf("INIT test\n");
 	return ((int)data.count);
 }

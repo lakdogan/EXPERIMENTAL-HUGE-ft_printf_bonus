@@ -6,16 +6,16 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 14:09:10 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 14:10:41 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 14:15:55 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../../../includes_options_bonus/format_bonus/format_bonus.h"
+#include "../../../../includes_options_bonus/options_bonus.h"
 
 // true if both width and precision are set
 bool	all_format_options(t_data *data)
 {
-	return (width_option_true(data) && precision_option_true(data));
+	return (width_is_active(data) && precision_is_active(data));
 }
 
 // true if neither width nor precision is set

@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/09 14:11:12 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/09 14:20:52 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -126,6 +126,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_PRECISION_DIR)init_precision_bonus.c \
 											$(BONUS_PRECISION_DIR)precision_utils_bonus.c \
 											$(BONUS_WIDTH_DIR)init_width_bonus.c \
+											$(BONUS_WIDTH_DIR)set_width_bonus.c \
 											$(BONUS_WIDTH_DIR)width_utils_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)check_all_specifiers_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)init_spec_ds_bonus.c \
