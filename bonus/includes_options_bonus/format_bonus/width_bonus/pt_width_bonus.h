@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:51:22 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 13:10:23 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 13:45:55 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,5 +24,8 @@ bool	width_is_active(t_data *data);
 void	deactivate_width(t_data *data);
 bool	width_value_is_zero(t_data *data);
 void	space_padding(t_data *data, size_t amount);
+
+void    set_width_active(t_data *data);
+void    set_width_value(t_data *data);
 
 #endif
