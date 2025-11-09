@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:33:34 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 12:25:18 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 15:24:22 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,5 +19,6 @@
 int		ft_printf_bonus(const char *format, ...);
 void	init_data(t_data *data, const char *format);
 void	loop_format_string(t_data *data);
-
+void	process_variadic_arguments(t_data *data);
+void	print_char(t_data *data);
 #endif

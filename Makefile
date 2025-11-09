@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/09 15:19:04 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/09 15:24:44 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -109,6 +109,7 @@ BONUS_UTILS_DIR				:=	$(BONUS_SRCS_DIR)utils_bonus/
 FT_PRINTF_BONUS_FILES 		:= \
 								$(BONUS_SRCS_DIR)ft_printf_bonus.c \
 									$(BONUS_CORE_DIR)loop_bonus.c \
+									$(BONUS_CORE_DIR)process_bonus.c \
 									$(BONUS_INIT_DIR)init_data_bonus.c \
 									$(BONUS_OPTIONS_DIR)init_all_options.c \
 									$(BONUS_OPTIONS_DIR)option_validation_bonus.c \
