@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 13:12:37 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 13:17:26 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 13:25:13 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 // checks if current char is a specifier
 static bool	format_string_character_is_specifier(t_data *data)
 {
-	return (*data->format == is_specifier);
+	return (*data->format == is_specifier(data));
 }
 
 // validates all active flags in format

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 12:11:37 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 12:13:40 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 13:42:18 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,13 @@
 // true if only width option is set
 bool	only_width(t_data *data)
 {
-	return (width_option_true(data) && !precision_option_true(data));
+	return (width_is_active(data) && !precision_is_active(data));
 }
 
 // true if only precision option is set
 bool	only_precision(t_data *data)
 {
-	return (!width_option_true(data) && precision_option_true(data));
+	return (!width_is_active(data) && precision_is_active(data));
 }
 
 // true if width and precision are zero
