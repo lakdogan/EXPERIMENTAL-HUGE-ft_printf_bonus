@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:33:19 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 13:46:47 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 21:48:49 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,16 @@
 
 # include "utils_bonus.h"
 
-typedef struct s_data t_data;
-bool	ft_isdigit(int c);
-void	ft_modified_putchar(t_data *data, unsigned char c);
-void	increment_print_count(t_data *data);
-bool	no_flags_and_no_options(t_data *data);
-void    increment_format_string(t_data *data);
+typedef struct s_data	t_data;
+bool					ft_isdigit(int c);
+void					ft_modified_putchar(t_data *data, unsigned char c);
+void					increment_print_count(t_data *data);
+bool					no_flags_and_no_options(t_data *data);
+void					increment_format_string(t_data *data);
+
+size_t					ft_strlcpy(char *dst, const char *src, size_t dstsize);
+void					extract_value(const char *src, int *dst);
+int						ft_atoi(const char *str);
+size_t					int_len(int n);
 
 #endif
