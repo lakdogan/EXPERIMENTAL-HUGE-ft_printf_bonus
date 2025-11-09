@@ -1,0 +1,59 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   print_dec_a_bonus.c                                :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/09 22:36:45 by lakdogan          #+#    #+#             */
+/*   Updated: 2025/11/09 22:38:37 by lakdogan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../../includes_bonus/utils_bonus/utils_bonus.h"
+#include "../../../includes_spec_bonus/specs_bonus.h"
+
+// prints decimal digits from buffer
+void	print_decimal_from_buffer(t_data *data)
+{
+	while (data->spec.decimal.pidx--)
+		ft_putchar(data,
+			data->spec.decimal.print_buffer[data->spec.decimal.pidx]);
+}
+
+// fills buffer with decimal digits
+void	fill_decimal_buffer(t_data *data)
+{
+	int	n;
+	int	idx;
+
+	n = data->spec.decimal.value;
+	data->spec.decimal.pidx = 0;
+	while (n > 0)
+	{
+		idx = (n % DECIMAL_BASE);
+		data->spec.decimal.print_buffer[data->spec.decimal.pidx++] = DECIMAL_NUMBERS[idx];
+		n = n / DECIMAL_BASE;
+	}
+	data->spec.decimal.len = data->spec.decimal.pidx;
+}
+
+// prints INT_MIN as string
+void	print_int_min(t_data *data)
+{
+	size_t	i;
+
+	i = 0;
+	while (i < 10)
+	{
+		ft_putchar(data, INT_MIN_STRING[i]);
+		i++;
+	}
+}
+
+// prints decimal value normally
+void	print_decimal_value(t_data *data)
+{
+	fill_decimal_buffer(data);
+	print_decimal_from_buffer(data);
+}
