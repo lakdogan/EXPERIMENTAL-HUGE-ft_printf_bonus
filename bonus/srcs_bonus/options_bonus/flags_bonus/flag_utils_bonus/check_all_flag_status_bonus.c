@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 14:00:41 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 14:01:34 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 14:04:27 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,5 +31,5 @@ bool	any_flag_is_active(t_data *data)
 // true if no flags are active
 bool	no_flags_are_active(t_data *data)
 {
-	return (!all_flags_are_active);
+	return (!all_flags_are_active(data));
 }

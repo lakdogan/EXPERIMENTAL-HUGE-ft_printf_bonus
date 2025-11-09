@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:51:05 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 13:45:39 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 14:10:09 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,5 +26,9 @@ bool	any_format_is_active(t_data *data);
 
 bool	is_precision_indicator(t_data *data);
 bool	format_string_character_is_format_option(t_data *data);
+
+bool	all_format_options(t_data *data);
+bool	no_format_options(t_data *data);
+
 
 #endif

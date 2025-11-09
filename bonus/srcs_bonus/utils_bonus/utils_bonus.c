@@ -6,11 +6,12 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 12:05:44 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 13:58:42 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 14:10:02 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/utils_bonus/utils_bonus.h"
+#include "../../includes_options_bonus/options_bonus.h"
 
 // checks if char is a digit
 bool	ft_isdigit(int c)
@@ -39,7 +40,7 @@ void	increment_print_count(t_data *data)
 // returns true if no flags or options active
 bool	no_flags_and_no_options(t_data *data)
 {
-	return (no_flags(data) && no_options(data));
+	return (no_flags_are_active(data) && no_format_options(data));
 }
 
 // moves format pointer forward

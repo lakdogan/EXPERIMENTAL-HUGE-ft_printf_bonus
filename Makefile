@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/09 13:57:20 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/09 14:11:12 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -113,12 +113,14 @@ FT_PRINTF_BONUS_FILES 		:= \
 									$(BONUS_OPTIONS_DIR)init_all_options.c \
 										$(BONUS_FLAGS_DIR)init_all_flags_ds_bonus.c \
 										$(BONUS_FLAGS_DIR)validate_all_flags_bonus.c \
+											$(BONUS_FLAG_UTILS_DIR)check_all_flag_status_bonus.c \
 											$(BONUS_HASHTAG_DIR)hashtag_utils_bonus.c \
 											$(BONUS_MINUS_DIR)minus_utils_bonus.c \
 											$(BONUS_PLUS_DIR)plus_utils_bonus.c \
 											$(BONUS_SPACE_DIR)space_utils_bonus.c \
 											$(BONUS_ZERO_DIR)zero_utils_bonus.c \
 										$(BONUS_FORMAT_DIR)init_all_formats_ds_bonus.c \
+											$(BONUS_FORMAT_UTILS_DIR)check_all_format_status_bonus.c \
 											$(BONUS_FORMAT_UTILS_DIR)check_format_options_bonus.c \
 											$(BONUS_FORMAT_UTILS_DIR)format_utils_bonus.c \
 											$(BONUS_PRECISION_DIR)init_precision_bonus.c \
