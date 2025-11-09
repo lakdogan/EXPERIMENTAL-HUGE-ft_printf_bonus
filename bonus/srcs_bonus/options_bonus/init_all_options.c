@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 22:56:55 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 23:01:34 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 12:04:41 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,6 @@
 // initializes all option structs
 void    init_all_options(t_data *data)
 {
-	init_all_formats(data);
     init_all_flags(data);
+	init_all_formats(data);
 }
