@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:39:41 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 22:47:21 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 23:10:13 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,8 @@ void	print_sign(t_data *data)
 	{
 		if (dec_is_negative_value(data))
 			print_negative_sing(data);
+        else
+            print_positive_sign(data);
 		increment_print_count(data);
 	}
 	set_sign_printed_true(data);

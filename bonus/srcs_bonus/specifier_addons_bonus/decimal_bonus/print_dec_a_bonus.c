@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:36:45 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 22:54:11 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 23:16:14 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,10 @@ void	fill_decimal_buffer(t_data *data)
 	int	idx;
 
 	n = data->spec.decimal.value;
+	if (n == 0)
+		ft_modified_putchar(data, DECIMAL_NUMBERS[0]);
+	if (n < 0)
+		n = -n;
 	data->spec.decimal.pidx = 0;
 	while (n > 0)
 	{
