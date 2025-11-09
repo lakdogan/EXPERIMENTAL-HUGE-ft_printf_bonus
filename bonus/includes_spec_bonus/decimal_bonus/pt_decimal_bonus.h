@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:49:27 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 22:31:57 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 22:34:05 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,5 +23,11 @@ void    process_decimal(t_data *data);
 void    extract_decimal_va_arg(t_data *data);
 void    get_decimal_digit_len(t_data *data);
 void    convert_negative_to_positive_dec(t_data *data);
+
+bool    dec_is_negative_value(t_data *data);
+bool    sign_is_printed(t_data *data);
+bool    dec_is_int_min(t_data *data);
+bool    dec_is_zero(t_data *data);
+
 
 #endif
