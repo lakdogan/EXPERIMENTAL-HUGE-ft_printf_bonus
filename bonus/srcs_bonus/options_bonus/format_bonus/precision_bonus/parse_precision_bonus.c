@@ -6,13 +6,14 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 21:52:25 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 21:54:40 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 21:58:00 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../../includes_bonus/specifiers_bonus/specifiers_bonus.h"
+#include "../../../../includes_spec_bonus/specs_bonus.h"
 #include "../../../../includes_bonus/utils_bonus/utils_bonus.h"
-#include "../../../../includes_options_bonus/format_bonus/format_bonus.h"
+#include "../../../../includes_options_bonus/options_bonus.h"
 
 // skips '.' precision specifier in format
 static void	skip_precision_specifier(t_data *data)
@@ -46,7 +47,7 @@ static void	check_and_extract_precision_value(t_data *data)
 {
 	if (precision_value_exists(data))
 	{
-		extract_value(data->format, data->opt_format.precision.value);
+		extract_value(data->format, &data->opt_format.precision.value);
 		skip_precision_value(data);
 	}
 	else
