@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/09 21:45:32 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/09 21:54:16 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -92,7 +92,6 @@ BONUS_PRECISION_DIR			:=	$(BONUS_FORMAT_DIR)precision_bonus/
 BONUS_WIDTH_DIR				:=	$(BONUS_FORMAT_DIR)width_bonus/
 	
 BONUS_PARSE_DIR				:=	$(BONUS_SRCS_DIR)parse_bonus/
-BONUS_PARSE_UTILS_DIR		:=	$(BONUS_PARSE_DIR)parse_utils_bonus/
 	
 BONUS_SPECIFIERS_ADDONS_DIR :=	$(BONUS_SRCS_DIR)specifier_addons_bonus/
 BONUS_CHAR_DIR				:=	$(BONUS_SPECIFIERS_ADDONS_DIR)char_bonus/
@@ -128,10 +127,12 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_FORMAT_UTILS_DIR)check_format_options_bonus.c \
 											$(BONUS_FORMAT_UTILS_DIR)format_utils_bonus.c \
 											$(BONUS_PRECISION_DIR)init_precision_bonus.c \
+											$(BONUS_PRECISION_DIR)parse_precision_bonus.c \
 											$(BONUS_PRECISION_DIR)precision_utils_bonus.c \
 											$(BONUS_WIDTH_DIR)init_width_bonus.c \
 											$(BONUS_WIDTH_DIR)set_width_bonus.c \
 											$(BONUS_WIDTH_DIR)width_utils_bonus.c \
+									$(BONUS_PARSE_DIR)parse_utils_bonus.c \
 									$(BONUS_PRINT_DIR)print_utils_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)check_all_specifiers_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)init_spec_ds_bonus.c \

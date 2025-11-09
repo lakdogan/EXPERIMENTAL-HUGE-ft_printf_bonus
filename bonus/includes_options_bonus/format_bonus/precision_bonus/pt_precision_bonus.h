@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:51:34 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 13:10:28 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 21:52:53 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,5 +25,7 @@ void    set_precision_active(t_data *data);
 void    deactivate_precision(t_data *data);
 bool	precision_value_is_zero(t_data *data);
 void	zero_padding(t_data *data, size_t amount);
+
+void	parse_precision_value(t_data *data);
 
 #endif
