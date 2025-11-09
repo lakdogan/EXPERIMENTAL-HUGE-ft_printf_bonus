@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/09 13:24:20 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/09 13:57:20 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -93,12 +93,12 @@ BONUS_WIDTH_DIR				:=	$(BONUS_FORMAT_DIR)width_bonus/
 BONUS_PARSE_DIR				:=	$(BONUS_SRCS_DIR)parse_bonus/
 BONUS_PARSE_UTILS_DIR		:=	$(BONUS_PARSE_DIR)parse_utils_bonus/
 	
-BONUS_SPECIFIERS_ADDONS_DIR :=	$(BONUS_SRCS_DIR)specifiers_addons_bonus/
+BONUS_SPECIFIERS_ADDONS_DIR :=	$(BONUS_SRCS_DIR)specifier_addons_bonus/
 BONUS_CHAR_DIR				:=	$(BONUS_SPECIFIERS_ADDONS_DIR)char_bonus/
 BONUS_DECIMAL_DIR			:=	$(BONUS_SPECIFIERS_ADDONS_DIR)decimal_bonus/
 BONUS_HEXADECIMAL_DIR		:=	$(BONUS_SPECIFIERS_ADDONS_DIR)hexadecimal_bonus/
-BONUS_LOWERCASE_HEX_DIR		:=	$(BONUS_SPECIFIERS_ADDONS_DIR)lowercase_bonus/
-BONUS_UPPERCASE_HEX_DIR		:=	$(BONUS_SPECIFIERS_ADDONS_DIR)uppercase_bonus/
+BONUS_LOWERCASE_HEX_DIR		:=	$(BONUS_HEXADECIMAL_DIR)lowercase_bonus/
+BONUS_UPPERCASE_HEX_DIR		:=	$(BONUS_HEXADECIMAL_DIR)uppercase_bonus/
 BONUS_LITERAL_DIR			:=	$(BONUS_SPECIFIERS_ADDONS_DIR)literal_bonus/
 BONUS_POINTER_DIR			:=	$(BONUS_SPECIFIERS_ADDONS_DIR)pointer_bonus/
 BONUS_STRING_DIR			:=	$(BONUS_SPECIFIERS_ADDONS_DIR)string_bonus/
