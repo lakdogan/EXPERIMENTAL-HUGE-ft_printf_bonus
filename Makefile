@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/09 22:37:43 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/09 22:39:51 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -144,6 +144,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 										$(BONUS_DECIMAL_DIR)init_dec_ds_bonus.c \
 										$(BONUS_DECIMAL_DIR)parse_dec_bonus.c \
 										$(BONUS_DECIMAL_DIR)print_dec_a_bonus.c \
+										$(BONUS_DECIMAL_DIR)print_dec_b_bonus.c \
 										$(BONUS_DECIMAL_DIR)process_dec_bonus.c \
 										$(BONUS_LOWERCASE_HEX_DIR)init_low_hex_ds_bonus.c \
 										$(BONUS_UPPERCASE_HEX_DIR)init_upp_hex_ds_bonus.c \
