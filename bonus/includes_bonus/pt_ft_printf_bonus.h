@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:33:34 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 11:55:29 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 12:09:55 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define PROTOTYPES_BONUS_H
 
 # include "ft_printf_bonus.h"
+# include "utils_bonus/utils_bonus.h"
 
 
 int	ft_printf_bonus(const char *format, ...);
