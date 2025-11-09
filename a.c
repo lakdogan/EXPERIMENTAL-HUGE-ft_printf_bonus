@@ -4,6 +4,7 @@ int main(void)
 {
 
     ft_printf_bonus("HALLOOOOOOOO %c %c %c\n", 'a', 'B', '\n');
+    ft_printf_bonus("%s", "BRAVO MAMAMIA PIZZAA PIZZAA \n newline \n 123 Hello ---- !@#$123\n");
     // unsigned int i = UINT_MAX;
     // ft_printf_bonus("test %s", "helloooooo   123 13 12 12 adasdasd \n dasdrw424 123123123  ....               1\n");
     // ft_printf_bonus("%d\n", INT_MAX);

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:14:40 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 22:15:42 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 22:18:22 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,5 +19,5 @@ void	print_string(t_data *data)
 
 	s = data->spec.string.value;
 	while (*s)
-		ft_putchar(data, *s++);
+		ft_modified_putchar(data, *s++);
 }

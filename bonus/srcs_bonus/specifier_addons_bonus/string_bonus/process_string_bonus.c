@@ -6,16 +6,17 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:09:18 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 22:11:08 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 22:23:20 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../includes_spec_bonus/specs_bonus.h"
+#include "../../../includes_bonus/print_bonus/print_bonus.h"
 
 // calculates string length for spec struct
 void    get_str_len(t_data *data)
 {
-    while(data->spec.string.value != '\0')
+    while(data->spec.string.value[data->spec.string.len] != '\0')
         data->spec.string.len++;
 }
 
@@ -29,6 +30,7 @@ void    process_string(t_data *data)
     {
         print_string(data);
         set_variadic_argument_printed_true(data);
+        return ;
     }
     get_str_len(data);
 }
