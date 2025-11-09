@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:39:41 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 22:42:50 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 22:43:34 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,19 +15,19 @@
 // prints zero as decimal value
 void	print_zero_decimal_value(t_data *data)
 {
-	ft_putchar(data, ZERO_VALUE);
+	ft_modified_putchar(data, ZERO_VALUE);
 }
 
 // prints negative sign
 void	print_negative_sing(t_data *data)
 {
-	ft_putchar(data, MINUS_SIGN);
+	ft_modified_putchar(data, MINUS_SIGN);
 }
 
 // prints positive sign
 void	print_positive_sign(t_data *data)
 {
-	ft_putchar(data, PLUS_SIGN);
+	ft_modified_putchar(data, PLUS_SIGN);
 }
 
 // prints decimal value with sign handling
