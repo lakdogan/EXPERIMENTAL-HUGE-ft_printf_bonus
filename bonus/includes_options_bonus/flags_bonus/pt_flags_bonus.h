@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:52:04 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 22:58:38 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 13:18:26 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,5 +21,9 @@
 
 void    init_all_flags(t_data *data);
 void    reset_all_flags(t_data *data);
+
+void	validate_flags(t_data *data);
+
+
 
 #endif

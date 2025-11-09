@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:51:22 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 12:25:15 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 13:10:23 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include "../format_bonus.h"
 
+typedef struct s_data t_data;
 void	init_width_value(t_data *data);
 void	init_width(t_data *data);
 void	reset_width(t_data *data);

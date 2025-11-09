@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/09 12:35:10 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/09 13:11:19 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -107,12 +107,12 @@ BONUS_UNSIGNED_INT_DIR		:=	$(BONUS_SPECIFIERS_ADDONS_DIR)unsigned_bonus/
 BONUS_UTILS_DIR				:=	$(BONUS_SRCS_DIR)utils_bonus/
 
 FT_PRINTF_BONUS_FILES 		:= \
-								$(BONUS_SRCS_DIR)ft_print_bonus.c \
+								$(BONUS_SRCS_DIR)ft_printf_bonus.c \
 									$(BONUS_CORE_DIR)loop_bonus.c \
 									$(BONUS_INIT_DIR)init_data_bonus.c \
 									$(BONUS_OPTIONS_DIR)init_all_options.c \
 										$(BONUS_FLAGS_DIR)init_all_flags_ds_bonus.c \
-											$(BONUS_HASHTAG_DIR)hastag_utils_bonus.c \
+											$(BONUS_HASHTAG_DIR)hashtag_utils_bonus.c \
 											$(BONUS_MINUS_DIR)minus_utils_bonus.c \
 											$(BONUS_PLUS_DIR)plus_utils_bonus.c \
 											$(BONUS_SPACE_DIR)space_utils_bonus.c \
@@ -123,7 +123,15 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_PRECISION_DIR)precision_utils_bonus.c \
 											$(BONUS_WIDTH_DIR)init_width_bonus.c \
 											$(BONUS_WIDTH_DIR)width_utils_bonus.c \
-									$(B)		
+									$(BONUS_SPECIFIERS_ADDONS_DIR)init_spec_ds_bonus.c \
+										$(BONUS_CHAR_DIR)init_char_ds_bonus.c \
+										$(BONUS_DECIMAL_DIR)init_dec_ds_bonus.c \
+										$(BONUS_LOWERCASE_HEX_DIR)init_low_hex_ds_bonus.c \
+										$(BONUS_UPPERCASE_HEX_DIR)init_upp_hex_ds_bonus.c \
+										$(BONUS_POINTER_DIR)init_pointer_ds_bonus.c \
+										$(BONUS_STRING_DIR)init_string_ds_bonus.c \
+										$(BONUS_UNSIGNED_INT_DIR)init_unsigned_int_ds_bonus.c \
+									$(BONUS_UTILS_DIR)utils_bonus.c \
 
 								
 											

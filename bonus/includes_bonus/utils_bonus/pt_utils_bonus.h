@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:33:19 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 12:07:41 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 13:10:36 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include "utils_bonus.h"
 
+typedef struct s_data t_data;
 bool	ft_isdigit(int c);
 void	ft_modified_putchar(t_data *data, unsigned char c);
 void	increment_print_count(t_data *data);
