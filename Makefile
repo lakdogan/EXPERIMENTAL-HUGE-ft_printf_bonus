@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/09 21:58:39 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/09 22:10:35 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -145,6 +145,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 										$(BONUS_UPPERCASE_HEX_DIR)init_upp_hex_ds_bonus.c \
 										$(BONUS_POINTER_DIR)init_pointer_ds_bonus.c \
 										$(BONUS_STRING_DIR)init_string_ds_bonus.c \
+										$(BONUS_STRING_DIR)process_string_bonus.c \
 										$(BONUS_UNSIGNED_INT_DIR)init_unsigned_int_ds_bonus.c \
 									$(BONUS_UTILS_DIR)utils_bonus.c \
 
