@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:50:28 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 13:14:43 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 15:18:45 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,6 @@ void	reset_all_specs(t_data *data);
 
 int	is_specifier(t_data *data);
 
-
+void	specifier_validation(t_data *data);
 
 #endif
