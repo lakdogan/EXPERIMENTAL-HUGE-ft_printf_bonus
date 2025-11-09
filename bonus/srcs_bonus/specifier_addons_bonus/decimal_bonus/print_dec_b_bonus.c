@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:39:41 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 22:43:34 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 22:47:21 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ void	print_decimal_with_sign(t_data *data)
 // prints sign if not already printed
 void	print_sign(t_data *data)
 {
-	if (!check_sign_is_printed(data))
+	if (!check_if_sign_is_printed(data))
 	{
 		if (dec_is_negative_value(data))
 			print_negative_sing(data);

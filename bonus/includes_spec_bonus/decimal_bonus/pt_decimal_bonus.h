@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:49:27 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 22:46:18 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 22:49:15 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ bool    dec_is_negative_value(t_data *data);
 bool    sign_is_printed(t_data *data);
 bool    dec_is_int_min(t_data *data);
 bool    dec_is_zero(t_data *data);
-bool    check_if_sign_is_printed(t_data *data)
+bool    check_if_sign_is_printed(t_data *data);
 
 void	print_decimal_from_buffer(t_data *data);
 void	fill_decimal_buffer(t_data *data);
@@ -40,5 +40,10 @@ void	print_negative_sing(t_data *data);
 void	print_positive_sign(t_data *data);
 void	print_decimal_with_sign(t_data *data);
 void	print_sign(t_data *data);
+
+void    set_int_min_true(t_data *data);
+void    set_negative_true(t_data *data);
+void    set_sign_printed_true(t_data *data);
+void    set_is_zero_true(t_data *data);
 
 #endif
