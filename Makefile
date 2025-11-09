@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/09 15:24:44 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/09 15:54:32 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,7 +23,7 @@
 # ********************************************************************************** #
 
 CC 							:= 	cc
-CFLAGS						:=	-Wall -Wextra -Werror
+CFLAGS						:=	
 AR							:= 	ar
 ARFLAGS						:=	rcs
 RM							:=	rm -f
@@ -75,6 +75,7 @@ BONUS_DIR					:=	./bonus/
 BONUS_SRCS_DIR				:=	$(BONUS_DIR)srcs_bonus/
 BONUS_CORE_DIR				:=	$(BONUS_SRCS_DIR)core_bonus/
 BONUS_INIT_DIR				:=	$(BONUS_SRCS_DIR)init_bonus/
+BONUS_PRINT_DIR				:=	$(BONUS_SRCS_DIR)print_bonus/
 	
 BONUS_OPTIONS_DIR			:=	$(BONUS_SRCS_DIR)options_bonus/
 BONUS_FLAGS_DIR				:=	$(BONUS_OPTIONS_DIR)flags_bonus/
@@ -111,7 +112,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 									$(BONUS_CORE_DIR)loop_bonus.c \
 									$(BONUS_CORE_DIR)process_bonus.c \
 									$(BONUS_INIT_DIR)init_data_bonus.c \
-									$(BONUS_OPTIONS_DIR)init_all_options.c \
+									$(BONUS_OPTIONS_DIR)init_all_options_bonus.c \
 									$(BONUS_OPTIONS_DIR)option_validation_bonus.c \
 										$(BONUS_FLAGS_DIR)init_all_flags_ds_bonus.c \
 										$(BONUS_FLAGS_DIR)validate_all_flags_bonus.c \
@@ -131,6 +132,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_WIDTH_DIR)init_width_bonus.c \
 											$(BONUS_WIDTH_DIR)set_width_bonus.c \
 											$(BONUS_WIDTH_DIR)width_utils_bonus.c \
+									$(BONUS_PRINT_DIR)print_utils_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)check_all_specifiers_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)init_spec_ds_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)validate_specifier_bonus.c \

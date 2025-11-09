@@ -2,11 +2,11 @@
 
 int main(void)
 {
-    unsigned int i = UINT_MAX;
-    ft_printf_bonus("test %s", "helloooooo   123 13 12 12 adasdasd \n dasdrw424 123123123  ....               1\n");
-    ft_printf_bonus("%d\n", INT_MAX);
-    ft_printf_bonus("%i\n", INT_MIN);
-    ft_printf_bonus("%u\n", i);
-    ft_printf_bonus("%x\n", 2512525124);
+    // unsigned int i = UINT_MAX;
+    // ft_printf_bonus("test %s", "helloooooo   123 13 12 12 adasdasd \n dasdrw424 123123123  ....               1\n");
+    // ft_printf_bonus("%d\n", INT_MAX);
+    // ft_printf_bonus("%i\n", INT_MIN);
+    // ft_printf_bonus("%u\n", i);
+    // ft_printf_bonus("%x\n", 2512525124);
     return (0);
 }

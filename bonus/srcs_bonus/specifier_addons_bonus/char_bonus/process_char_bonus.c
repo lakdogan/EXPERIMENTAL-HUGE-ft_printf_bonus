@@ -6,12 +6,13 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:26:06 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 15:30:35 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 15:50:18 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../includes_spec_bonus/specs_bonus.h"
 #include "../../../includes_options_bonus/options_bonus.h"
+#include "../../../includes_bonus/print_bonus/print_bonus.h"
 
 // extracts char argument from va_list
 static void    extract_char_va_arg(t_data *data)

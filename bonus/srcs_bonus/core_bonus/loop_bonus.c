@@ -6,12 +6,13 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 12:23:33 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 14:29:33 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/09 15:55:23 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/ft_printf_bonus.h"
 #include "../../includes_bonus/specifiers_bonus/specifiers_bonus.h"
+#include "../../includes_spec_bonus/specs_bonus.h"
 #include "../../includes_options_bonus/options_bonus.h"
 
 // iterates through format string and prints
@@ -25,8 +26,8 @@ void	loop_format_string(t_data *data)
 			option_validation(data);
 			specifier_validation(data);
 			process_variadic_arguments(data);
-			if (!variadic_argument_already_printed(data))
-				print_with_options(data);
+			// if (!variadic_argument_already_printed(data))
+			// 	print_with_options(data);
 		}
 		else
 			print_char(data);
