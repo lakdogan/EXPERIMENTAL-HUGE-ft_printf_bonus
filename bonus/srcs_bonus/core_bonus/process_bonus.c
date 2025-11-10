@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:20:30 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 21:12:58 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 21:30:58 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,8 @@ void	process_variadic_arguments(t_data *data)
 		process_pointer(data);
 	if	(data->specifier.type == LOWERCASE_HEX)
 		process_low_hex(data);
-	// if (data->specifier.type == UPPERCASE_HEX)
-	// 	process_upp_hex(data);
+	if (data->specifier.type == UPPERCASE_HEX)
+		process_upp_hex(data);
 	// if (data->specifier.type == LITERAL)
 	// 	process_literal(data);
 	// if (variadic_argument_already_printed(data))
