@@ -6,11 +6,12 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 20:37:10 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 20:40:06 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 20:47:48 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../includes_spec_bonus/specs_bonus.h"
+#include "../../../includes_bonus/print_bonus/print_bonus.h"
 
 // processes pointer specifier and prints address
 void	process_pointer(t_data *data)
