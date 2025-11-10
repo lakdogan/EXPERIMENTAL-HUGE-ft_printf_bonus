@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:49:37 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 21:14:42 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 21:15:54 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,9 @@ void    init_low_hex_ds(t_data *data);
 void    reset_low_hex_flag(t_data *data);
 
 void	process_low_hex(t_data *data);
+
+void    extract_lowercase_hex_va_arg(t_data *data);
+
 
 
 #endif
