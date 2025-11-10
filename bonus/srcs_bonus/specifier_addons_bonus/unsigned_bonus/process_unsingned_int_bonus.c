@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 20:10:53 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 20:12:16 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 20:19:17 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ void	process_unsigned_int(t_data *data)
 		else
 			print_unsigned_int(data);
 		set_variadic_argument_printed_true(data);
+        return ;
 	}
 	fill_unsigned_int_buffer(data);
 }
