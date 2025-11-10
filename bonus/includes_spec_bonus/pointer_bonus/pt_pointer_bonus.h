@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:49:47 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 20:38:42 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 20:40:39 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,5 +19,10 @@ void    init_pointer_ds(t_data *data);
 void    reset_pointer_flag(t_data *data);
 
 void	process_pointer(t_data *data);
+
+void	extract_pointer_adress_va_arg(t_data *data);
+void	set_pointer_len(t_data *data);
+size_t	ft_get_pointer_adress_char_len(void *p);
+
 
 #endif
