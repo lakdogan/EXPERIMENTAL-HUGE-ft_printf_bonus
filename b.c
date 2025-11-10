@@ -13,15 +13,27 @@ int main(void)
     unsigned    X = 0x123456;
     char        pct = '%';
 
+    // int r1 = ft_printf_bonus(
+    //     "c:%c s:%s p:%p d:%d i:%i u:%u x:%x X:%X %%:%c\n",
+    //     c, s, p, d, i, u, x, X, pct
+    // );
+
+    // int r2 = printf(
+    //     "c:%c s:%s p:%p d:%d i:%i u:%u x:%x X:%X %%:%c\n",
+    //     c, s, p, d, i, u, x, X, pct
+    // );
+
     int r1 = ft_printf_bonus(
-        "c:%c s:%s p:%p d:%d i:%i u:%u x:%x X:%X %%:%c\n",
-        c, s, p, d, i, u, x, X, pct
+        "d: %d",
+          d
     );
 
     int r2 = printf(
-        "c:%c s:%s p:%p d:%d i:%i u:%u x:%x X:%X %%:%c\n",
-        c, s, p, d, i, u, x, X, pct
+        "d: %d",
+         d
     );
+
+
 
     printf("ft_printf_bonus returned: %d\n", r1);
     printf("printf          returned: %d\n", r2);
