@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:50:17 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 21:32:20 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 21:35:02 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,10 @@ void    reset_upp_hex_flag(t_data *data);
 void    process_upp_hex(t_data *data);
 
 void    extract_uppercase_hex_va_arg(t_data *data);
+
+void	print_upp_hex_from_buffer(t_data *data);
+void	fill_upp_hex_buffer(t_data *data);
+void	print_upp_hex(t_data *data);
 
 
 
