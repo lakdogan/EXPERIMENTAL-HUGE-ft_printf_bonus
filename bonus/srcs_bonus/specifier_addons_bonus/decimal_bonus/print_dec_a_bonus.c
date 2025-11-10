@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:36:45 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 23:16:14 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 22:18:49 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void	print_int_min(t_data *data)
 	size_t	i;
 
 	i = 0;
-	while (i < 10)
+	while (i < 11)
 	{
 		ft_modified_putchar(data, INT_MIN_STRING[i]);
 		i++;

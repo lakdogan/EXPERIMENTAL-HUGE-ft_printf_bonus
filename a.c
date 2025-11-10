@@ -56,6 +56,8 @@ int main(void)
     printf("printf = %d, ft_printf = %d\n", r1, r2);
 
     ft_printf_bonus("%% %% %% %% %%\n");
+
+    ft_printf_bonus("%i", INT_MIN);
     // for (unsigned int i = 0; i < 1000000; i++)
     //     ft_printf_bonus("%x\n", i);
 
