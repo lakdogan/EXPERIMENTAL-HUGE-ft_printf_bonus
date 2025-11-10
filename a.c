@@ -54,6 +54,8 @@ int main(void)
     int r3 = printf("%X\n", 255);
     int r4 = ft_printf_bonus("%X\n", 255);
     printf("printf = %d, ft_printf = %d\n", r1, r2);
+
+    ft_printf_bonus("%% %% %% %% %%\n");
     // for (unsigned int i = 0; i < 1000000; i++)
     //     ft_printf_bonus("%x\n", i);
 

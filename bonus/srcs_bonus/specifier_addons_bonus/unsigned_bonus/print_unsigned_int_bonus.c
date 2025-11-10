@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 20:14:52 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 20:35:59 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 21:58:51 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,11 +29,10 @@ void	print_unsigned_int_from_buffer(t_data *data)
 // fills buffer with unsigned int digits and handles zero case
 void	fill_unsigned_int_buffer(t_data *data)
 {
-	int	n;
+	unsigned int	n;
 	int	idx;
 
 	n = data->spec.unsigned_int.value;
-	// printf("org: %u\n", n);
 	if (n == 0)
 	{
 		ft_modified_putchar(data, DECIMAL_NUMBERS[0]);
