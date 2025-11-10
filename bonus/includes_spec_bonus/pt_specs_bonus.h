@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:50:28 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 15:18:45 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 21:46:13 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include "char_bonus/pt_char_bonus.h"
 # include "decimal_bonus/pt_decimal_bonus.h"
+# include "./literal_bonus/pt_literal_bonus.h"
 # include "low_hex_bonus/pt_low_hex_bonus.h"
 # include "pointer_bonus/pt_pointer_bonus.h"
 # include "string_bonus/pt_string_bonus.h"
