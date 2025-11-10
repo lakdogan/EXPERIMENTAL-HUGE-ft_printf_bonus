@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:49:47 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 20:40:39 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 20:43:21 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,5 +24,5 @@ void	extract_pointer_adress_va_arg(t_data *data);
 void	set_pointer_len(t_data *data);
 size_t	ft_get_pointer_adress_char_len(void *p);
 
-
+bool    pointer_adress_is_null(t_data *data);
 #endif
