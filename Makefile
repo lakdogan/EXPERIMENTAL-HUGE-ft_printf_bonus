@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/10 20:15:21 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/10 20:28:39 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -157,6 +157,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 										$(BONUS_STRING_DIR)process_string_bonus.c \
 										$(BONUS_UNSIGNED_INT_DIR)check_unsigned_int_bonus.c \
 										$(BONUS_UNSIGNED_INT_DIR)init_unsigned_int_ds_bonus.c \
+										$(BONUS_UNSIGNED_INT_DIR)parse_unsigned_int_bonus.c \
 										$(BONUS_UNSIGNED_INT_DIR)print_unsigned_int_bonus.c \
 										$(BONUS_UNSIGNED_INT_DIR)process_unsigned_int_bonus.c \
 									$(BONUS_UTILS_DIR)utils_bonus.c \

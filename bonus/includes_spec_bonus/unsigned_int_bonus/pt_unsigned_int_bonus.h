@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:50:08 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 20:18:07 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 20:28:50 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,5 +26,7 @@ void	print_zero_unsigned_int_value(t_data *data);
 void	print_unsigned_int_from_buffer(t_data *data);
 void	fill_unsigned_int_buffer(t_data *data);
 void	print_unsigned_int(t_data *data);
+
+void    extract_unsigned_va_arg(t_data *data);
 
 #endif

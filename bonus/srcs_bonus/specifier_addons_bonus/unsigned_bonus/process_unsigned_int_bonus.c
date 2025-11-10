@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 20:10:53 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 20:23:29 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 20:27:38 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 // processes unsigned int specifier and prints
 void	process_unsigned_int(t_data *data)
 {
+	extract_unsigned_int_va_arg(data);
 	if (no_flags_and_no_options(data))
 	{
 		if (unsigned_int_is_zero(data))
