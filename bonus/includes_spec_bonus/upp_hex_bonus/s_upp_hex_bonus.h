@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:50:20 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 20:10:20 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 22:23:24 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ typedef struct s_upp_hex_flag
 
 typedef struct s_uppercase_hexadecimal
 {
-	unsigned long	value;
+	unsigned int	value;
 	size_t			len;
 	char			print_buffer[HEXA_BASE];
 	size_t			pidx;

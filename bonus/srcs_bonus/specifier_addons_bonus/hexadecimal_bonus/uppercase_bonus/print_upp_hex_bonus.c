@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 21:34:02 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 21:37:26 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 22:23:47 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,15 @@ void	print_upp_hex_from_buffer(t_data *data)
 // fills buffer with uppercase hex digits
 void	fill_upp_hex_buffer(t_data *data)
 {
-	unsigned long	n;
+	unsigned int	n;
 	unsigned long	idx;
 
 	n = data->spec.upp_hex.value;
+	if (n == 0)
+	{
+		ft_modified_putchar(data, HEXA_UPPER[0]);
+		return ;
+	}
 	data->spec.upp_hex.pidx = 0;
 	while (n > 0)
 	{

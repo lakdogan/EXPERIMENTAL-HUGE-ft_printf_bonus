@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:49:40 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 20:05:25 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 22:24:31 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ typedef struct s_low_hex_flag
 
 typedef struct s_lowercase_hexadecimal
 {
-	unsigned long	value;
+	unsigned int	value;
 	size_t			len;
 	char			print_buffer[HEXA_BASE];
 	size_t			pidx;

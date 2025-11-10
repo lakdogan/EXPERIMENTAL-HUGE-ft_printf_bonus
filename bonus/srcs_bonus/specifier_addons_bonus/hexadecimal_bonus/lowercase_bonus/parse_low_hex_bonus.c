@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 21:15:33 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 21:16:35 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 22:24:25 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,5 +15,5 @@
 // extracts lowercase hex value from va_list
 void    extract_lowercase_hex_va_arg(t_data *data)
 {
-    data->spec.low_hex.value = va_arg(data->ap, unsigned long);
+    data->spec.low_hex.value = va_arg(data->ap, unsigned int);
 }
