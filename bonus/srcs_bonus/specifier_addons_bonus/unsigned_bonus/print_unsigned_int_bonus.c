@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 20:14:52 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 20:18:10 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 20:34:42 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ void	fill_unsigned_int_buffer(t_data *data)
 	int	idx;
 
 	n = data->spec.unsigned_int.value;
+    // printf("org: %u\n", n);
 	if (n == 0)
 	{
 		ft_modified_putchar(data, DECIMAL_NUMBERS[0]);
@@ -42,7 +43,7 @@ void	fill_unsigned_int_buffer(t_data *data)
 	while (n > 0)
 	{
 		idx = (n % DECIMAL_BASE);
-		data->spec.unsigned_int.print_buffer[data->spec.unsigned_int.pidx] = DECIMAL_NUMBERS[idx];
+		data->spec.unsigned_int.print_buffer[data->spec.unsigned_int.pidx++] = DECIMAL_NUMBERS[idx];
 		n = n / DECIMAL_BASE;
 	}
 	data->spec.unsigned_int.len = data->spec.unsigned_int.pidx;
