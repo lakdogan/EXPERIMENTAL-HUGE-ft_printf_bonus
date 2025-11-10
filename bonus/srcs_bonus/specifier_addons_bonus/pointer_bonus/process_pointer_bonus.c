@@ -1,0 +1,28 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   process_pointer_bonus.c                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/10 20:37:10 by lakdogan          #+#    #+#             */
+/*   Updated: 2025/11/10 20:37:49 by lakdogan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../../includes_spec_bonus/specs_bonus.h"
+
+// processes pointer specifier and prints address
+void	process_pointer(t_data *data)
+{
+	extract_pointer_adress_va_arg(data);
+	set_pointer_len(data);
+	if (no_flags_and_no_options(data))
+	{
+		if (pointer_adress_is_null(data))
+			print_null_pointer_adress(data);
+		else
+    		print_pointer_adress(data);
+		set_variadic_argument_printed_true(data);		
+	}
+}

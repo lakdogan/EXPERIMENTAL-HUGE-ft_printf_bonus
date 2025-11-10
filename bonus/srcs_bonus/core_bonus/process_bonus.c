@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:20:30 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 20:09:12 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 20:36:33 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,8 @@ void	process_variadic_arguments(t_data *data)
 		process_decimal(data);
 	if (data->specifier.type == UNSIGNED)
 		process_unsigned_int(data);
-	// if (data->specifier.type == POINTER)
-	// 	process_pointer(data);
+	if (data->specifier.type == POINTER)
+		process_pointer(data);
 	// if	(data->specifier.type == LOWERCASE_HEX)
 	// 	process_low_hex(data);
 	// if (data->specifier.type == UPPERCASE_HEX)
