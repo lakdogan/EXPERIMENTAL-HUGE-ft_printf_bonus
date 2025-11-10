@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 20:44:46 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 20:46:51 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 21:01:31 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,10 +34,10 @@ void	print_hex_prefix(t_data *data)
 // fills buffer with pointer hex digits
 void	fill_pointer_buffer(t_data *data)
 {
-	int	n;
-	int	idx;
+	unsigned long long	n;
+	int					idx;
 
-	n = data->spec.pointer.value;
+	n = (unsigned long long)data->spec.pointer.value;
 	data->spec.pointer.pidx = 0;
 	while (n > 0)
 	{
@@ -47,11 +47,11 @@ void	fill_pointer_buffer(t_data *data)
 	}
 }
 
-// prints "(nil)" style null pointer
+// prints "(nil)" style null pointer and updates count
 void	print_null_pointer_adress(t_data *data)
 {
 	print_hex_prefix(data);
-	ft_putchar(data, '0');
+	ft_modified_putchar(data, '0');
 }
 
 // prints pointer address with hex format

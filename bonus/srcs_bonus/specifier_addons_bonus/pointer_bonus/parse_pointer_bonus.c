@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 20:39:55 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 20:41:34 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 21:01:18 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	extract_pointer_adress_va_arg(t_data *data)
 // sets pointer address length in struct
 void	set_pointer_len(t_data *data)
 {
-	data->spec.pointer.len = ft_get_pointer_address_char_len(data->spec.pointer.value);
+	data->spec.pointer.len = ft_get_pointer_adress_char_len(data->spec.pointer.value);
 }
 
 // calculates printed length of pointer address

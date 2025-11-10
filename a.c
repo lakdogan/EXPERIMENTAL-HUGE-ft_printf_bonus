@@ -8,6 +8,7 @@ int main(void)
     ft_printf_bonus("%s", "BRAVO MAMAMIA PIZZAA PIZZAA \n newline \n 123 Hello ---- !@#$123\n");
     ft_printf_bonus("%i\n%i\n%i\n%i\n%i\n%i\n", INT_MAX, INT_MIN, 0, 15464, -12, 1);
     ft_printf_bonus("%d\n%d\n%d\n%d\n%d\n%i\n", INT_MAX, INT_MIN, 0, 15464, -12, 1);
+    ft_printf_bonus("%p\n%p\n", s, NULL);
     ft_printf_bonus("%s\n",s);
     ft_printf_bonus("%u\n", num);
     // unsigned int i = UINT_MAX;
