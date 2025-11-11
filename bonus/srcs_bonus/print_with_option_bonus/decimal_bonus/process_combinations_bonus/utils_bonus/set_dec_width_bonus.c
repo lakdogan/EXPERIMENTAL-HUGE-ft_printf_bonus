@@ -1,0 +1,32 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   set_dec_width_bonus.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/11 21:45:51 by lakdogan          #+#    #+#             */
+/*   Updated: 2025/11/11 22:20:01 by lakdogan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../../../../includes_bonus/ft_printf_bonus.h"
+#include "../../../../../includes_bonus/print_bonus/print_bonus.h"
+
+// calculates width print amount for decimals
+static void	get_width_print_amount(t_data *data)
+{
+	if (precision_value_is_greater_then_decimal_len(data))
+		data->opt_format.width.print_amount = data->opt_format.width.value
+			- data->opt_format.precision.value;
+	else
+		data->opt_format.width.print_amount = data->opt_format.width.value
+			- (int)data->spec.decimal.len;
+}
+
+// sets amount of width padding for decimals
+void	set_amount_for_width(t_data *data)
+{
+	if (is_space_for_width_option(data))
+		get_width_print_amount(data);
+}

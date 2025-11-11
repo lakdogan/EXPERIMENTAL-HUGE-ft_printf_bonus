@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 19:23:06 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/11 20:12:19 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/11 20:53:12 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,4 +19,5 @@
 void	print_with_options(t_data *data)
 {
 	print_char_with_options(data);
+	print_decimal_with_options(data);
 }

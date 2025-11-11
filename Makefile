@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/11 19:38:17 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/11 22:14:21 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -79,6 +79,9 @@ BONUS_PRINT_DIR				:=	$(BONUS_SRCS_DIR)print_bonus/
 
 BONUS_PRINT_WITH_OPTIONS	:=	$(BONUS_SRCS_DIR)print_with_option_bonus/
 BONUS_OP_CHAR				:=	$(BONUS_PRINT_WITH_OPTIONS)char_bonus/
+BONUS_OP_DECIMAL			:=	$(BONUS_PRINT_WITH_OPTIONS)decimal_bonus/
+BONUS_PROCESS_DEC_COMB		:=	$(BONUS_OP_DECIMAL)process_combinations_bonus/
+BONUS_PROCESS_DEC_UTILS		:=	$(BONUS_PROCESS_DEC_COMB)utils_bonus/
 	
 BONUS_OPTIONS_DIR			:=	$(BONUS_SRCS_DIR)options_bonus/
 BONUS_FLAGS_DIR				:=	$(BONUS_OPTIONS_DIR)flags_bonus/
@@ -138,8 +141,16 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_WIDTH_DIR)width_utils_bonus.c \
 									$(BONUS_PARSE_DIR)parse_utils_bonus.c \
 									$(BONUS_PRINT_DIR)print_utils_bonus.c \
+									$(BONUS_PRINT_WITH_OPTIONS)print_option_utils_bonus.c \
 									$(BONUS_PRINT_WITH_OPTIONS)print_with_option_bonus.c \
 										$(BONUS_OP_CHAR)print_char_bonus.c \
+										$(BONUS_OP_DECIMAL)print_dec_bonus.c \
+										$(BONUS_OP_DECIMAL)process_dec_op_combinations_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB)process_only_width_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB)process_only_width_precision_bonus.c \
+												$(BONUS_PROCESS_DEC_UTILS)check_dec_opt_a_bonus.c \
+												$(BONUS_PROCESS_DEC_UTILS)set_dec_precision_bonus.c \
+												$(BONUS_PROCESS_DEC_UTILS)set_dec_width_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)check_all_specifiers_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)init_spec_ds_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)validate_specifier_bonus.c \

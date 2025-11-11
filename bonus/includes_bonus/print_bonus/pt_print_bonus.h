@@ -6,19 +6,51 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/11 19:39:25 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/11 22:19:47 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PT_PRINT_BONUS_H
 # define PT_PRINT_BONUS_H
 
-#include "print_bonus.h"
+# include "print_bonus.h"
 
-bool    variadic_argument_already_printed(t_data *data);
-void    set_variadic_argument_printed_true(t_data *data);
+bool	variadic_argument_already_printed(t_data *data);
+void	set_variadic_argument_printed_true(t_data *data);
 
-void    print_with_options(t_data *data);
+// char start
+void	print_with_options(t_data *data);
 void	print_char_with_options(t_data *data);
+// char end
+// dec start
+void	print_decimal_with_options(t_data *data);
+void	print_dec_with_zeros_in_front(t_data *data);
+void	print_dec_with_spaces_after(t_data *data);
+void	print_dec_with_spaces_in_front(t_data *data);
+void	exec_sign_print(t_data *data);
 
+void    set_spaces_and_zeros_and_calculate_amount(t_data *data);
+void    set_spaces_and_calculate_amount_for_dec(t_data *data);
+void    fill_dec_printdata(t_data *data);
+
+void    print_space(t_data *data);
+
+void	process_combinations_a(t_data *data);
+
+bool    width_value_is_greater_then_precision_value(t_data *data);
+bool    width_value_is_greater_then_decimal_len(t_data *data);
+bool    is_space_for_width_option(t_data *data);
+bool    precision_value_is_greater_then_decimal_len(t_data *data);
+
+void    process_only_width(t_data *data);
+
+void    process_only_width_precision(t_data *data);
+
+void    set_amount_for_precision(t_data *data);
+
+void    set_amount_for_width(t_data *data);
+
+void	process_combinations_a(t_data *data);
+
+// dec end
 #endif
