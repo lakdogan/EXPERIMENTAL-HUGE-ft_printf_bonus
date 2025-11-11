@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 17:59:05 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/11 19:10:04 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/11 19:11:38 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,5 +88,3 @@ void	extract_number_and_print(t_data *data, char *buffer,
 	}
 	print(data, buffer, i);
 }
-
-// TODO: HEX LOW UPP DOESNT PRINT 0 VALUE!!!!

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 17:56:50 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/11 19:09:50 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/11 19:11:43 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,9 +43,10 @@ void	print_by_specifier_type(t_data *data)
 	reset_flags(data);
 }
 
+// sets the base depending on the specifier
 unsigned long long	set_base(t_data *data)
 {
-	unsigned long long base;
+	unsigned long long	base;
 
 	if (data->fl.specifier == DECIMAL || data->fl.specifier == UNSIGNED
 		|| data->fl.specifier == AUTODETECTBASE)

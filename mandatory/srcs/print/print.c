@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 18:02:05 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/11 19:06:38 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/11 19:11:57 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,8 @@ void	print_hexa(t_data *data)
 		n = (unsigned long long)(va_arg(data->ap, unsigned int));
 	else
 		n = va_arg(data->ap, unsigned long long);
-	if (!n && (data->fl.specifier != LOWERCASE_HEX && data->fl.specifier != UPPERCASE_HEX))
+	if (!n && (data->fl.specifier != LOWERCASE_HEX
+			&& data->fl.specifier != UPPERCASE_HEX))
 		data->fl.is_null_pointer = true;
 	if (data->fl.specifier == POINTER)
 		print_string(data);
