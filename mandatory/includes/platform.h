@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 17:14:45 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 17:24:35 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/10 22:29:58 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 # elif defined(PLATFORM_LINUX)
 #  define NULL_POINTER "(nil)"
 # else
-#  define NULL_POINTER "(0x0)"
+#  define NULL_POINTER "0x0"
 # endif
 
 #endif

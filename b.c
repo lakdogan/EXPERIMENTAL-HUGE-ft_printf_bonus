@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "bonus/includes_bonus/ft_printf_bonus.h"
+#include "mandatory/includes/ft_printf.h"
 
 // int main(void)
 // {
@@ -49,7 +49,7 @@
 #include <stddef.h>
 
 // Passe den Prototyp ggf. an deine Signatur an:
-int ft_printf_bonus(const char *fmt, ...);
+int ft_printf(const char *fmt, ...);
 
 int main(void)
 {
@@ -106,7 +106,7 @@ int main(void)
         "END\n";
 
     // ft_printf_bonus – EIN Aufruf
-    int r_ft = ft_printf_bonus(
+    int r_ft = ft_printf(
         fmt,
         cA, cNul,        // %c %c
         s1, sNil,        // %s %s
@@ -133,7 +133,7 @@ int main(void)
 
     // Ergebnisvergleich
     printf(
-        "RETURNS -> ft_printf_bonus: %d | printf: %d | equal: %s\n",
+        "RETURNS -> ft_printf: %d | printf: %d | equal: %s\n",
         r_ft, r_sys, (r_ft == r_sys ? "YES" : "NO")
     );
 

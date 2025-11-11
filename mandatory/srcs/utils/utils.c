@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 17:59:05 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 18:00:55 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/11 19:10:04 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,14 +66,14 @@ void	extract_number_and_print(t_data *data, char *buffer,
 	unsigned long long	idx;
 	unsigned long long	base;
 
-	if (data->fl.specifier == DECIMAL || data->fl.specifier == UNSIGNED
-		|| data->fl.specifier == AUTODETECTBASE)
-		base = DECIMAL_BASE;
-	if (data->fl.specifier == UPPERCASE_HEX
-		|| data->fl.specifier == LOWERCASE_HEX || data->fl.specifier == POINTER)
-		base = HEXA_BASE;
+	base = set_base(data);
 	i = 0;
 	idx = 0;
+	if (n == 0)
+	{
+		ft_putchar(data, '0');
+		return ;
+	}
 	while (n > 0)
 	{
 		idx = (n % base);
@@ -88,3 +88,5 @@ void	extract_number_and_print(t_data *data, char *buffer,
 	}
 	print(data, buffer, i);
 }
+
+// TODO: HEX LOW UPP DOESNT PRINT 0 VALUE!!!!

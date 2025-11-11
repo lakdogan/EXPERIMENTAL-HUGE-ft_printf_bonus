@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pt_ft_prinft.h                                     :+:      :+:    :+:   */
+/*   pt_ft_printf.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 17:13:54 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 19:02:34 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/11 19:10:27 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,5 +32,6 @@ void						extract_number_and_print(t_data *data, char *buffer,
 int							is_specifier(t_data *data);
 void						ft_putchar(t_data *data, unsigned char c);
 void						check_if_number_is_negative(t_data *data, int *n);
+unsigned long long			set_base(t_data *data);
 
 #endif

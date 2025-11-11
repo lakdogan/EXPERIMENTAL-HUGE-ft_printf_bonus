@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 17:56:50 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 17:57:57 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/11 19:09:50 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,4 +41,17 @@ void	print_by_specifier_type(t_data *data)
 	if (data->fl.specifier == LITERAL)
 		ft_putchar(data, LITERAL_SPECIFIER);
 	reset_flags(data);
+}
+
+unsigned long long	set_base(t_data *data)
+{
+	unsigned long long base;
+
+	if (data->fl.specifier == DECIMAL || data->fl.specifier == UNSIGNED
+		|| data->fl.specifier == AUTODETECTBASE)
+		base = DECIMAL_BASE;
+	if (data->fl.specifier == UPPERCASE_HEX
+		|| data->fl.specifier == LOWERCASE_HEX || data->fl.specifier == POINTER)
+		base = HEXA_BASE;
+	return (base);
 }
