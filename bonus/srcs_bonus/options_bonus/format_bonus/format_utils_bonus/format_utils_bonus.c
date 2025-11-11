@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 13:21:23 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 13:43:20 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/11 20:02:09 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 // true if current char is digit > 0
 static bool	is_numeric_greater_zero(t_data *data)
 {
-	return (*data->format >= '1' && *data->format >= 9);
+	return (*data->format >= '1' && *data->format <= '9');
 }
 
 // checks and activates width option

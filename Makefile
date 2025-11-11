@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/10 21:47:02 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/11 19:38:17 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -76,6 +76,9 @@ BONUS_SRCS_DIR				:=	$(BONUS_DIR)srcs_bonus/
 BONUS_CORE_DIR				:=	$(BONUS_SRCS_DIR)core_bonus/
 BONUS_INIT_DIR				:=	$(BONUS_SRCS_DIR)init_bonus/
 BONUS_PRINT_DIR				:=	$(BONUS_SRCS_DIR)print_bonus/
+
+BONUS_PRINT_WITH_OPTIONS	:=	$(BONUS_SRCS_DIR)print_with_option_bonus/
+BONUS_OP_CHAR				:=	$(BONUS_PRINT_WITH_OPTIONS)char_bonus/
 	
 BONUS_OPTIONS_DIR			:=	$(BONUS_SRCS_DIR)options_bonus/
 BONUS_FLAGS_DIR				:=	$(BONUS_OPTIONS_DIR)flags_bonus/
@@ -135,6 +138,8 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_WIDTH_DIR)width_utils_bonus.c \
 									$(BONUS_PARSE_DIR)parse_utils_bonus.c \
 									$(BONUS_PRINT_DIR)print_utils_bonus.c \
+									$(BONUS_PRINT_WITH_OPTIONS)print_with_option_bonus.c \
+										$(BONUS_OP_CHAR)print_char_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)check_all_specifiers_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)init_spec_ds_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)validate_specifier_bonus.c \
