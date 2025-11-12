@@ -3,5 +3,5 @@
 int main(void)
 {
     int num = 5;
-    printf("%5i\n", num);
+    printf("%5.3i\n", num);
 }

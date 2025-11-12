@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:34:26 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 15:36:48 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/12 19:30:38 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ typedef struct s_print_data
 	bool					print_sign;
 	bool					left_alignment;
 	bool					printed;
+	bool					processed_option;
 
 }							t_print_data;
 

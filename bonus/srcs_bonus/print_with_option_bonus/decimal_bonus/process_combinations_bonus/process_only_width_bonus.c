@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:56:45 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/12 19:21:54 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/12 20:21:18 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,6 @@ void	process_only_width(t_data *data)
 {
 	set_amount_for_width(data);
 	space_padding(data, data->opt_format.width.print_amount);
-	if (dec_is_int_min(data))
-		print_int_min(data);
-	else if (dec_is_negative_value(data))
-		print_decimal_with_sign(data);
-	else
-		print_decimal_value(data);
-	set_variadic_argument_printed_true(data);
+	set_options_are_processed(data);
+	process_decimal(data);
 }

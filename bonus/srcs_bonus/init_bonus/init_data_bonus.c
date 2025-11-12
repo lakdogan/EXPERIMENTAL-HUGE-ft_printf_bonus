@@ -6,13 +6,14 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 20:26:57 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 22:59:52 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/12 19:32:26 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/ft_printf_bonus.h"
 #include "../../includes_spec_bonus/specs_bonus.h"
 #include "../../includes_options_bonus/options_bonus.h"
+#include "../../includes_bonus/print_bonus/print_bonus.h"
 
 // sets format ptr and count to zero
 static void	init_main_ds(t_data *data, const char *format)
@@ -27,4 +28,5 @@ void	init_data(t_data *data, const char *format)
 	init_main_ds(data, format);
 	init_all_specs(data);
 	init_all_options(data);
+	init_print_ds(data);
 }

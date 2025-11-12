@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/11 22:14:21 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/12 20:23:55 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -142,6 +142,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 									$(BONUS_PARSE_DIR)parse_utils_bonus.c \
 									$(BONUS_PRINT_DIR)print_utils_bonus.c \
 									$(BONUS_PRINT_WITH_OPTIONS)print_option_utils_bonus.c \
+									$(BONUS_PRINT_WITH_OPTIONS)init_print_ds_bonus.c \
 									$(BONUS_PRINT_WITH_OPTIONS)print_with_option_bonus.c \
 										$(BONUS_OP_CHAR)print_char_bonus.c \
 										$(BONUS_OP_DECIMAL)print_dec_bonus.c \

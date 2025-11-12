@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/11 22:19:47 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/12 20:19:48 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,13 @@
 
 bool	variadic_argument_already_printed(t_data *data);
 void	set_variadic_argument_printed_true(t_data *data);
+
+void    init_print_ds(t_data *data);
+
+void    print_space(t_data *data);
+bool	options_are_processed(t_data *data);
+void	set_options_are_processed(t_data *data);
+void	reset_options_are_processed(t_data *data);
 
 // char start
 void	print_with_options(t_data *data);
@@ -33,7 +40,7 @@ void    set_spaces_and_zeros_and_calculate_amount(t_data *data);
 void    set_spaces_and_calculate_amount_for_dec(t_data *data);
 void    fill_dec_printdata(t_data *data);
 
-void    print_space(t_data *data);
+
 
 void	process_combinations_a(t_data *data);
 
