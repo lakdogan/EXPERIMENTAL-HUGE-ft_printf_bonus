@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/12 20:19:48 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/12 20:45:32 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,10 @@ void    print_space(t_data *data);
 bool	options_are_processed(t_data *data);
 void	set_options_are_processed(t_data *data);
 void	reset_options_are_processed(t_data *data);
+
+void	set_continue_with_process_option(t_data *data);
+void    deactivate_continue_with_process_option(t_data *data);
+bool    continue_with_process_option(t_data *data);
 
 // char start
 void	print_with_options(t_data *data);
@@ -60,4 +64,5 @@ void    set_amount_for_width(t_data *data);
 void	process_combinations_a(t_data *data);
 
 // dec end
+
 #endif

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:26:21 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/12 20:15:40 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/12 20:52:47 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include "../../../includes_options_bonus/options_bonus.h"
 #include "../../../includes_bonus/print_bonus/print_bonus.h"
 
-// processes decimal specifier and prints value
+// processes decimal specifier, handles option continuation, and prints value
 void    process_decimal(t_data *data)
 {
     if (!options_are_processed(data))
@@ -32,4 +32,6 @@ void    process_decimal(t_data *data)
     else
         print_decimal_value(data);
     set_variadic_argument_printed_true(data);
+    if (continue_with_process_option(data))
+        process_combinations_a(data);
 }
