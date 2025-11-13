@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 22:48:29 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 22:50:26 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/12 21:25:51 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ void    init_width(t_data *data)
 {
     deactivate_width(data);
     init_width_value(data);
+    data->opt_format.width.print_amount = 0;
 }
 
 // resets width format data

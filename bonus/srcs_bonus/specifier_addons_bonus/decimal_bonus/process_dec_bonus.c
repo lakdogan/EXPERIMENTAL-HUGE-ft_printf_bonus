@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:26:21 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/12 20:52:47 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/12 21:20:11 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void    process_decimal(t_data *data)
 {
     if (!options_are_processed(data))
         extract_decimal_va_arg(data);
-	if ((any_flag_is_active(data) || any_format_is_active(data)) && !options_are_processed(data))
+	if ((any_flag_is_active(data) && !options_are_processed(data)) || (any_format_is_active(data) && !options_are_processed(data)))
     {
         check_negative_decimal_value(data);
         get_decimal_digit_len(data);
@@ -31,7 +31,7 @@ void    process_decimal(t_data *data)
         print_decimal_with_sign(data);
     else
         print_decimal_value(data);
-    set_variadic_argument_printed_true(data);
     if (continue_with_process_option(data))
         process_combinations_a(data);
+    set_variadic_argument_printed_true(data);
 }

@@ -1,7 +1,19 @@
 #include <stdio.h>
+#include "bonus/includes_bonus/ft_printf_bonus.h"
 
 int main(void)
 {
+    int rv = 0;
+    int rv1 = 0;
     int num = 5;
-    printf("%-5.3ix\n", num);
+    char c = 'T';
+    // rv = ft_printf_bonus("%5ix\n", num);
+    // rv1 = printf("%5ix\n", num);
+
+    rv = ft_printf_bonus("%155cx\n",c);
+    rv1 = printf("%155cx\n",c);
+
+    printf("bonus:%i VS org %i\n", rv, rv1);
+
+    return (0);
 }

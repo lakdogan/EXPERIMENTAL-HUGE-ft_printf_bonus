@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/12 20:45:32 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/12 21:34:28 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ bool    continue_with_process_option(t_data *data);
 
 // char start
 void	print_with_options(t_data *data);
-void	print_char_with_options(t_data *data);
+int	print_char_with_options(t_data *data);
 // char end
 // dec start
 void	print_decimal_with_options(t_data *data);
@@ -62,6 +62,9 @@ void    set_amount_for_precision(t_data *data);
 void    set_amount_for_width(t_data *data);
 
 void	process_combinations_a(t_data *data);
+void	process_only_width(t_data *data);
+void	process_only_width_precision(t_data *data);
+void    process_only_minus_width_precision(t_data *data);
 
 // dec end
 

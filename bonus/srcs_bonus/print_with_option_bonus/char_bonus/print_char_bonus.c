@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 19:27:39 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/11 20:11:15 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/13 22:03:41 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ static void	set_spaces_and_calculate_amount_for_char(t_data *data)
 	data->printdata.print_padding_space = true;
 	data->printdata.print_space_amount = data->opt_format.width.value
 		- (int)data->spec.uc.len;
+		
 }
 
 // fills printdata struct for char output
@@ -45,11 +46,13 @@ static void	print_char_with_spaces_after(t_data *data)
 }
 
 // prints char according to width and minus flag
-void	print_char_with_options(t_data *data)
+int	print_char_with_options(t_data *data)
 {
 	fill_char_printdata(data);
+	
 	if (!minus_is_active(data))
 		print_char_with_spaces_in_front(data);
 	if (minus_is_active(data))
 		print_char_with_spaces_after(data);
+	return (EXIT_SUCCESS);
 }

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:26:06 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/11 20:12:02 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/12 21:51:45 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,6 @@ void	process_char(t_data *data)
 	extract_char_va_arg(data);
 	if (any_flag_is_active(data) || any_format_is_active(data))
 		return ;
-	set_variadic_argument_printed_true(data);
 	ft_modified_putchar(data, data->spec.uc.value);
+	set_variadic_argument_printed_true(data);
 }
