@@ -5,7 +5,7 @@ int main(void)
 {
     int rv = 0;
     int rv1 = 0;
-    int num = 5;
+    int num = -140;
     char c = 'T';
     // rv = ft_printf_bonus("%5ix\n", num);
     // rv1 = printf("%5ix\n", num);
