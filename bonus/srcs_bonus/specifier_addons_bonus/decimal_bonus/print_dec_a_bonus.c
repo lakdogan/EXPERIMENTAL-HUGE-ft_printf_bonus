@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:36:45 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 22:18:49 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/14 21:50:02 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,4 +60,14 @@ void	print_decimal_value(t_data *data)
 {
 	fill_decimal_buffer(data);
 	print_decimal_from_buffer(data);
+}
+
+void	print_negative_sign_only(t_data *data)
+{
+	if (!check_if_sign_is_printed(data))
+	{
+		if (dec_is_negative_value(data))
+			print_negative_sing(data);
+	}
+	set_sign_printed_true(data);
 }

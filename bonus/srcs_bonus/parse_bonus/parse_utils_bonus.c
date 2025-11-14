@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 21:47:39 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 21:49:29 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/14 22:37:00 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,25 +77,25 @@ int	ft_atoi(const char *str)
 size_t	int_len(int n)
 {
 	size_t	len;
+	size_t	sign;
 
+	sign = 0;
+	if (n < 0)
+		sign++;
 	if (n == 0)
 		return (1);
 	len = 0;
 	if (n < 0)
 	{
 		if (n == INT_MIN)
-		{
-			return (DECIMAL_BASE);
-		}
+			return (DECIMAL_BASE + sign);
 		else
-		{
 			n *= BY_MINUS_SIGN;
-		}
 	}
 	while (n > 0)
 	{
 		n /= DECIMAL_BASE;
 		len++;
 	}
-	return (len);
+	return (len + sign);
 }

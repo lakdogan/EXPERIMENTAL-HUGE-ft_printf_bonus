@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:14:13 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/13 22:01:49 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/14 22:18:56 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,19 @@ void	skip_width_value(t_data *data)
 		data->format++;
 }
 
+void	skip_leading_zeros(t_data *data)
+{
+	while (*data->format == '0')
+		increment_format_string(data);
+}
+
+// skips '.' precision specifier in format
+static void	skip_precision_specifier(t_data *data)
+{
+	if (is_precision_indicator(data))
+		increment_format_string(data);
+}
+
 // validates and parses width and precision options
 void	validate_format(t_data *data)
 {
@@ -29,6 +42,8 @@ void	validate_format(t_data *data)
 	}
 	if (is_precision_indicator(data))
 	{
+		skip_precision_specifier(data);
+		skip_leading_zeros(data);
 		set_precision_active(data);
 		parse_precision_value(data);
 	}

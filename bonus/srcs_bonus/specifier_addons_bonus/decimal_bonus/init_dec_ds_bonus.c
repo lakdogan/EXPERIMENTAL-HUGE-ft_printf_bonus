@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 21:58:59 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/12 21:25:12 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/14 22:06:42 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,5 +28,6 @@ void    init_decimal_ds(t_data *data)
 {
     data->spec.decimal.len = 0;
     data->spec.decimal.pidx = 0;
+    data->spec.decimal.value = 0;
     reset_decimal_flags(data);
 }

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:26:21 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/14 21:36:37 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/14 22:23:51 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,9 @@ void	process_decimal(t_data *data)
 {
 	if (!options_are_processed(data))
 		extract_decimal_va_arg(data);
-	if ((any_flag_is_active(data) && !options_are_processed(data) && !only_zero(data))
-		|| (any_format_is_active(data) && !options_are_processed(data)))
+	if ((any_flag_is_active(data) && !options_are_processed(data)
+			&& !only_zero(data)) || (any_format_is_active(data)
+			&& !options_are_processed(data)))
 	{
 		check_negative_decimal_value(data);
 		get_decimal_digit_len(data);
