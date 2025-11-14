@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:50:52 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/14 21:19:58 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/14 21:28:51 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,5 +41,13 @@ bool	only_plus_zero_width(t_data *data);
 bool	only_precision(t_data *data);
 bool	only_plus(t_data *data);
 bool	only_space(t_data *data);
+
+
+bool	only_plus_precision(t_data *data);
+bool	only_space_precision(t_data *data);
+bool	only_plus_width(t_data *data);
+bool	only_space_width(t_data *data);
+bool	only_minus_width(t_data *data);
+
 
 #endif

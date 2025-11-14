@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/14 21:21:38 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/14 21:28:01 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -121,6 +121,8 @@ FT_PRINTF_BONUS_FILES 		:= \
 									$(BONUS_OPTIONS_DIR)init_all_options_bonus.c \
 									$(BONUS_OPTIONS_DIR)option_validation_bonus.c \
 										$(BONUS_COMBINATIONS_DIR)combinations_a_bonus.c \
+										$(BONUS_COMBINATIONS_DIR)combinations_b_bonus.c \
+										$(BONUS_COMBINATIONS_DIR)combinations_c_bonus.c \
 										$(BONUS_FLAGS_DIR)init_all_flags_ds_bonus.c \
 										$(BONUS_FLAGS_DIR)validate_all_flags_bonus.c \
 											$(BONUS_FLAG_UTILS_DIR)check_all_flag_status_bonus.c \
@@ -153,7 +155,6 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_PROCESS_DEC_COMB)process_only_width_bonus.c \
 											$(BONUS_PROCESS_DEC_COMB)process_only_width_precision_bonus.c \
 												$(BONUS_PROCESS_DEC_UTILS)check_dec_opt_a_bonus.c \
-												$(BONUS_PROCESS_DEC_UTILS)check_dec_opt_b_bonus.c \
 												$(BONUS_PROCESS_DEC_UTILS)set_dec_precision_bonus.c \
 												$(BONUS_PROCESS_DEC_UTILS)set_dec_width_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)check_all_specifiers_bonus.c \
