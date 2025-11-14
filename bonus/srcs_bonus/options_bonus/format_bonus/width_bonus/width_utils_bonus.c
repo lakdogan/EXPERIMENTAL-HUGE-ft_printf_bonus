@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 12:19:37 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 13:47:23 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/14 21:07:48 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,10 @@ bool	width_value_is_zero(t_data *data)
 // prints space padding of given amount
 void	space_padding(t_data *data, size_t amount)
 {
-	while (amount--)
+	printf("space padding start\n");
+	size_t n;
+	
+	n = 0;
+	while (n++ < amount)
 		ft_modified_putchar(data, ' ');
 }

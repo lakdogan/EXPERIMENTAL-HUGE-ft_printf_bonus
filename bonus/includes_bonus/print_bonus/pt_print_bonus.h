@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/12 21:34:28 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/14 21:04:20 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ void	print_with_options(t_data *data);
 int	print_char_with_options(t_data *data);
 // char end
 // dec start
-void	print_decimal_with_options(t_data *data);
+int 	print_decimal_with_options(t_data *data);
 void	print_dec_with_zeros_in_front(t_data *data);
 void	print_dec_with_spaces_after(t_data *data);
 void	print_dec_with_spaces_in_front(t_data *data);

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:45:51 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/14 20:48:39 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/14 20:55:57 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,10 @@
 // calculates width print amount for decimals
 static void	get_width_print_amount(t_data *data)
 {
-	printf("before set print amount:%i\n", data->opt_format.width.print_amount);
-	printf("before set width value amount:%i\n", data->opt_format.width.value);
-	printf("before set int len amount:%i\n", data->spec.decimal.len);
-	printf("before set precision value amount:%i\n", data->opt_format.precision.value);
+	// printf("before set print amount:%i\n", data->opt_format.width.print_amount);
+	// printf("before set width value amount:%i\n", data->opt_format.width.value);
+	// printf("before set int len amount:%i\n", data->spec.decimal.len);
+	// printf("before set precision value amount:%i\n", data->opt_format.precision.value);
 	if (precision_value_is_greater_then_decimal_len(data))
 	{
 		printf("wrong path\n");
