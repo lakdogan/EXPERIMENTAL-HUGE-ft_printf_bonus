@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/13 22:23:01 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/14 21:21:38 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -153,6 +153,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_PROCESS_DEC_COMB)process_only_width_bonus.c \
 											$(BONUS_PROCESS_DEC_COMB)process_only_width_precision_bonus.c \
 												$(BONUS_PROCESS_DEC_UTILS)check_dec_opt_a_bonus.c \
+												$(BONUS_PROCESS_DEC_UTILS)check_dec_opt_b_bonus.c \
 												$(BONUS_PROCESS_DEC_UTILS)set_dec_precision_bonus.c \
 												$(BONUS_PROCESS_DEC_UTILS)set_dec_width_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)check_all_specifiers_bonus.c \
