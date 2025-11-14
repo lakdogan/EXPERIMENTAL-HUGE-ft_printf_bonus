@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:44:10 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/11 22:19:53 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/14 20:53:16 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,5 +34,5 @@ bool	is_space_for_width_option(t_data *data)
 // true if precision > decimal length
 bool	precision_value_is_greater_then_decimal_len(t_data *data)
 {
-	return (data->opt_format.precision.value > data->spec.decimal.len);
+	return (data->opt_format.precision.value > (int)data->spec.decimal.len);
 }

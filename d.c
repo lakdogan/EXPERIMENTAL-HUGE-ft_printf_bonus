@@ -10,8 +10,8 @@ int main(void)
     // rv = ft_printf_bonus("%5ix\n", num);
     // rv1 = printf("%5ix\n", num);
 
-    rv = ft_printf_bonus("%15.5ix\n",num);
-    rv1 = printf("%15.5ix\n",num);
+    rv = ft_printf_bonus("%15ix\n",num);
+    rv1 = printf("%15ix\n",num);
 
     printf("bonus:%i VS org %i\n", rv, rv1);
 
