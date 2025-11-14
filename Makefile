@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/12 20:40:31 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/13 22:23:01 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -84,6 +84,7 @@ BONUS_PROCESS_DEC_COMB		:=	$(BONUS_OP_DECIMAL)process_combinations_bonus/
 BONUS_PROCESS_DEC_UTILS		:=	$(BONUS_PROCESS_DEC_COMB)utils_bonus/
 	
 BONUS_OPTIONS_DIR			:=	$(BONUS_SRCS_DIR)options_bonus/
+BONUS_COMBINATIONS_DIR		:=	$(BONUS_OPTIONS_DIR)combinations_bonus/
 BONUS_FLAGS_DIR				:=	$(BONUS_OPTIONS_DIR)flags_bonus/
 BONUS_FLAG_UTILS_DIR		:=	$(BONUS_FLAGS_DIR)flag_utils_bonus/
 BONUS_HASHTAG_DIR			:=	$(BONUS_FLAGS_DIR)hashtag_bonus/
@@ -119,6 +120,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 									$(BONUS_INIT_DIR)init_data_bonus.c \
 									$(BONUS_OPTIONS_DIR)init_all_options_bonus.c \
 									$(BONUS_OPTIONS_DIR)option_validation_bonus.c \
+										$(BONUS_COMBINATIONS_DIR)combinations_a_bonus.c \
 										$(BONUS_FLAGS_DIR)init_all_flags_ds_bonus.c \
 										$(BONUS_FLAGS_DIR)validate_all_flags_bonus.c \
 											$(BONUS_FLAG_UTILS_DIR)check_all_flag_status_bonus.c \

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:28:52 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/12 21:17:31 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/13 22:28:59 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 // handles decimal with width and precision
 void	process_only_width_precision(t_data *data)
 {
+	printf("process width precision");
 	set_amount_for_precision(data);
 	set_amount_for_width(data);
 	space_padding(data, data->opt_format.width.print_amount);

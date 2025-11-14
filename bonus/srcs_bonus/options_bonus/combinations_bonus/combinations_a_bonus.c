@@ -1,0 +1,53 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   combinations_a_bonus.c                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/13 22:18:41 by lakdogan          #+#    #+#             */
+/*   Updated: 2025/11/14 20:30:12 by lakdogan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../../includes_options_bonus/options_bonus.h"
+
+// only_width: true if only width flag is active
+bool	only_width(t_data *data)
+{
+	return (width_is_active(data) && !precision_is_active(data)
+		&& !minus_is_active(data) && !space_is_active(data)
+		&& !plus_is_active(data) && !zero_is_active(data));
+}
+
+// only_width_precision: true if width and precision are active without other flags
+bool	only_width_precision(t_data *data)
+{
+	return (width_is_active(data) && precision_is_active(data)
+		&& !minus_is_active(data) && !space_is_active(data)
+		&& !plus_is_active(data) && !zero_is_active(data));
+}
+
+// only_minus_width_precision: true if '-', width and precision are active
+bool	only_minus_width_precision(t_data *data)
+{
+	return (width_is_active(data) && precision_is_active(data)
+		&& minus_is_active(data) && !space_is_active(data)
+		&& !plus_is_active(data) && !zero_is_active(data));
+}
+
+// only_plus_width_precision: true if '+', width and precision are active
+bool	only_plus_width_precision(t_data *data)
+{
+	return (width_is_active(data) && precision_is_active(data)
+		&& !minus_is_active(data) && !space_is_active(data)
+		&& plus_is_active(data) && !zero_is_active(data));
+}
+
+// only_space_width_precision: true if space, width and precision are active
+bool	only_space_width_precision(t_data *data)
+{
+	return (width_is_active(data) && precision_is_active(data)
+		&& !minus_is_active(data) && space_is_active(data)
+		&& !plus_is_active(data) && !zero_is_active(data));
+}

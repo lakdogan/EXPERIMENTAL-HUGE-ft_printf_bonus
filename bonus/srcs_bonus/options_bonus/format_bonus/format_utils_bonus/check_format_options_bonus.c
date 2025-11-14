@@ -6,14 +6,14 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 12:11:37 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 13:42:18 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/13 22:24:24 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../../includes_options_bonus/options_bonus.h"
 
 // true if only width option is set
-bool	only_width(t_data *data)
+bool	only_width_format(t_data *data)
 {
 	return (width_is_active(data) && !precision_is_active(data));
 }
