@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/14 21:28:01 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/14 21:30:18 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -123,6 +123,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 										$(BONUS_COMBINATIONS_DIR)combinations_a_bonus.c \
 										$(BONUS_COMBINATIONS_DIR)combinations_b_bonus.c \
 										$(BONUS_COMBINATIONS_DIR)combinations_c_bonus.c \
+										$(BONUS_COMBINATIONS_DIR)combinations_d_bonus.c \
 										$(BONUS_FLAGS_DIR)init_all_flags_ds_bonus.c \
 										$(BONUS_FLAGS_DIR)validate_all_flags_bonus.c \
 											$(BONUS_FLAG_UTILS_DIR)check_all_flag_status_bonus.c \
