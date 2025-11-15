@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:20:35 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/14 21:41:14 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/15 19:59:50 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,8 +68,8 @@ void	process_combinations_a(t_data *data)
 		process_only_width(data);
 	else if (only_width_precision(data))
 		process_only_width_precision(data);
-	// else if (only_minus_width_precision(data))
-	// 	process_only_minus_width_precision(data);
+	else if (only_minus_width_precision(data))
+		process_only_minus_width_precision(data);
 	// else if (only_plus_width_precision(data))
 	// 	process_only_plus_width_precision(data);
 	// else if (only_space_width_precision(data))

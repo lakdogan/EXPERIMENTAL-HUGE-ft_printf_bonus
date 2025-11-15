@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/14 21:04:20 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/15 20:12:46 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,8 +63,16 @@ void    set_amount_for_width(t_data *data);
 
 void	process_combinations_a(t_data *data);
 void	process_only_width(t_data *data);
+
 void	process_only_width_precision(t_data *data);
+void	correct_zero_print_amount_if_need(t_data *data);
+bool	process_zero_decimal_value_and_precision(t_data *data);
+bool	decimal_and_precision_are_both_zero(t_data *data);
+bool	precision_is_greater_than_width(t_data *data);
+
 void    process_only_minus_width_precision(t_data *data);
+
+
 
 // dec end
 
