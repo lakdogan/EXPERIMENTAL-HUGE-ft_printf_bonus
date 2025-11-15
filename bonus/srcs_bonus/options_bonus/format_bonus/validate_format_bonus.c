@@ -6,11 +6,12 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:14:13 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/14 22:18:56 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/15 19:05:59 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../includes_options_bonus/options_bonus.h"
+#include "../../../includes_spec_bonus/specs_bonus.h"
 
 // skips numeric width value in format string
 void	skip_width_value(t_data *data)
@@ -44,6 +45,12 @@ void	validate_format(t_data *data)
 	{
 		skip_precision_specifier(data);
 		skip_leading_zeros(data);
+		if (is_specifier(data))
+		{
+			set_precision_value_to_zero(data);
+			set_precision_active(data);
+			return ;
+		}
 		set_precision_active(data);
 		parse_precision_value(data);
 	}
