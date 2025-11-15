@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:33:18 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/15 19:16:20 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/15 20:34:03 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ static void	get_precision_print_amount(t_data *data)
 {
 	data->opt_format.precision.print_amount = data->opt_format.precision.value
 		- data->spec.decimal.len;
+	if (data->spec.decimal.value < 0)
+		data->opt_format.precision.print_amount += 1;
 }
 
 // sets amount of zero padding for decimals

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 20:36:20 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/12 20:39:52 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/15 20:28:10 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,3 +29,4 @@ bool    continue_with_process_option(t_data *data)
 {
     return (data->printdata.continue_process_option == true);
 }
+

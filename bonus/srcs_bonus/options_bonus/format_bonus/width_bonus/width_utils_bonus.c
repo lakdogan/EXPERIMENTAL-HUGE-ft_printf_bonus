@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 12:19:37 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/14 22:41:50 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/15 20:28:47 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,5 +39,6 @@ void	space_padding(t_data *data, size_t amount)
 		// printf("-- int len %zu  --", data->spec.decimal.len);
 		ft_modified_putchar(data, ' ');
 	}
+	data->printdata.processed_spaces = true;
 }
 
