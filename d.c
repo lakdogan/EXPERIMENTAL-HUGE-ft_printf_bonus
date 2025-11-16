@@ -372,5 +372,31 @@ rv  = ft_printf_bonus("P6: |%.5i| |%.3i| |%.1i|\n", -1, -12, -123);
 rv1 = printf(         "P6: |%.5i| |%.3i| |%.1i|\n", -1, -12, -123);
 printf("bonus:%i VS org %i\n\n", rv, rv1);
 
+printf("PLUS ONLY — basic\n");
+rv  = ft_printf_bonus("P1: |%+i| |%+i| |%+i|\n", 42, -42, 0);
+rv1 = printf(         "P1: |%+i| |%+i| |%+i|\n", 42, -42, 0);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("PLUS ONLY — verschiedene positive\n");
+rv  = ft_printf_bonus("P2: |%+i| |%+i| |%+i|\n", 1, 99, 12345);
+rv1 = printf(         "P2: |%+i| |%+i| |%+i|\n", 1, 99, 12345);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("PLUS ONLY — verschiedene negative\n");
+rv  = ft_printf_bonus("P3: |%+i| |%+i| |%+i|\n", -1, -99, -12345);
+rv1 = printf(         "P3: |%+i| |%+i| |%+i|\n", -1, -99, -12345);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("PLUS ONLY — Grenzwerte\n");
+rv  = ft_printf_bonus("P4: |%+i| |%+i|\n", INT_MAX, INT_MIN);
+rv1 = printf(         "P4: |%+i| |%+i|\n", INT_MAX, INT_MIN);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("PLUS ONLY — kleine Werte\n");
+rv  = ft_printf_bonus("P5: |%+i| |%+i| |%+i|\n", -2, 2, -10);
+rv1 = printf(         "P5: |%+i| |%+i| |%+i|\n", -2, 2, -10);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
     return (0);
 }
