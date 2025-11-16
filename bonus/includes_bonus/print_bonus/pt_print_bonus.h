@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 22:58:29 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/16 23:05:47 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,51 +17,49 @@
 
 bool	variadic_argument_already_printed(t_data *data);
 void	set_variadic_argument_printed_true(t_data *data);
-void    reset_variadic_argument_printed(t_data *data);
+void	reset_variadic_argument_printed(t_data *data);
 
-void    init_print_ds(t_data *data);
+void	init_print_ds(t_data *data);
 void	reset_print_ds(t_data *data);
 
-void    print_space(t_data *data);
+void	print_space(t_data *data);
 bool	options_are_processed(t_data *data);
 void	set_options_are_processed(t_data *data);
 void	reset_options_are_processed(t_data *data);
 
 void	set_continue_with_process_option(t_data *data);
-void    deactivate_continue_with_process_option(t_data *data);
-bool    continue_with_process_option(t_data *data);
+void	deactivate_continue_with_process_option(t_data *data);
+bool	continue_with_process_option(t_data *data);
 
 // char start
 void	print_with_options(t_data *data);
-int	print_char_with_options(t_data *data);
+int		print_char_with_options(t_data *data);
 // char end
 // dec start
-int 	print_decimal_with_options(t_data *data);
+int		print_decimal_with_options(t_data *data);
 void	print_dec_with_zeros_in_front(t_data *data);
 void	print_dec_with_spaces_after(t_data *data);
 void	print_dec_with_spaces_in_front(t_data *data);
 void	exec_sign_print(t_data *data);
 
-void    set_spaces_and_zeros_and_calculate_amount(t_data *data);
-void    set_spaces_and_calculate_amount_for_dec(t_data *data);
-void    fill_dec_printdata(t_data *data);
-
-
+void	set_spaces_and_zeros_and_calculate_amount(t_data *data);
+void	set_spaces_and_calculate_amount_for_dec(t_data *data);
+void	fill_dec_printdata(t_data *data);
 
 void	process_combinations_a(t_data *data);
 
-bool    width_value_is_greater_then_precision_value(t_data *data);
-bool    width_value_is_greater_then_decimal_len(t_data *data);
-bool    is_space_for_width_option(t_data *data);
-bool    precision_value_is_greater_then_decimal_len(t_data *data);
+bool	width_value_is_greater_then_precision_value(t_data *data);
+bool	width_value_is_greater_then_decimal_len(t_data *data);
+bool	is_space_for_width_option(t_data *data);
+bool	precision_value_is_greater_then_decimal_len(t_data *data);
 
-void    process_only_width(t_data *data);
+void	process_only_width(t_data *data);
 
-void    process_only_width_precision(t_data *data);
+void	process_only_width_precision(t_data *data);
 
-void    set_amount_for_precision(t_data *data);
+void	set_amount_for_precision(t_data *data);
 
-void    set_amount_for_width(t_data *data);
+void	set_amount_for_width(t_data *data);
 
 void	process_combinations_a(t_data *data);
 void	process_only_width(t_data *data);
@@ -72,20 +70,18 @@ bool	process_zero_decimal_value_and_precision(t_data *data);
 bool	decimal_and_precision_are_both_zero(t_data *data);
 bool	precision_is_greater_than_width(t_data *data);
 
-
-void    process_only_minus_width_precision(t_data *data);
+void	process_only_minus_width_precision(t_data *data);
 void	correct_space_print_amount_if_need(t_data *data);
-bool    precision_value_is_equal_dec_len(t_data *data);
-
+bool	precision_value_is_equal_dec_len(t_data *data);
 
 void	adjust_prints(t_data *data);
 void	correct_zero_print_amount_if_need(t_data *data);
 
-void    process_only_plus_width_precision(t_data *data);
+void	process_only_plus_width_precision(t_data *data);
 void	handle_plus_flag(t_data *data);
 bool	decimal_value_is_zero_or_positive(t_data *data);
 
-void    process_only_space_width_precision(t_data *data);
+void	process_only_space_width_precision(t_data *data);
 bool	width_value_equal_precision_value(t_data *data);
 
 void	process_only_zero_width(t_data *data);
@@ -96,9 +92,11 @@ void	process_only_precision(t_data *data);
 
 void	process_only_plus(t_data *data);
 
-void process_only_space(t_data *data);
+void	process_only_space(t_data *data);
 
 void	process_only_plus_precision(t_data *data);
+
+void	process_only_space_precision(t_data *data);
 // dec end
 
 // option cases dec
@@ -117,6 +115,5 @@ void	adjust_when_width_gt_declen_negative(t_data *data);
 void	clamp_width_print_amount_to_zero_if_too_small(t_data *data);
 void	adjust_for_prec_zero_and_value_zero(t_data *data);
 void	adjust_for_prec_zero_width_gt_declen_nonzero(t_data *data);
-
 
 #endif
