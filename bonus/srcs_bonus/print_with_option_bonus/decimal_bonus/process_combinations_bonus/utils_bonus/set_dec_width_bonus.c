@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:45:51 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 12:37:57 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/16 15:04:35 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,4 +32,11 @@ void	set_amount_for_width(t_data *data)
 {
 	if (is_space_for_width_option(data))
 		get_width_print_amount(data);
+	if (width_value_is_greater_then_precision_value(data)
+		&& width_value_is_greater_then_decimal_len(data)
+		&& precision_value_is_greater_then_decimal_len(data)
+		&& data->spec.decimal.flag.is_negative)
+		if (data->opt_format.width.value == data->opt_format.precision.value
+			+ 1)
+			data->opt_format.width.print_amount--;
 }

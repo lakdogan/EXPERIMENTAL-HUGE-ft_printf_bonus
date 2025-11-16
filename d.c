@@ -32,22 +32,22 @@
 //     return (0);
 // }
 
-int main(void)
-{
-    int rv = 0;
-    int rv1 = 0;
-    int num = -10;
-    char c = 'T';
-    // rv = ft_printf_bonus("%5ix\n", num);
-    // rv1 = printf("%5ix\n", num);
+// int main(void)
+// {
+//     int rv = 0;
+//     int rv1 = 0;
+//     int num = -10;
+//     char c = 'T';
+//     // rv = ft_printf_bonus("%5ix\n", num);
+//     // rv1 = printf("%5ix\n", num);
 
-    rv = ft_printf_bonus("% 10.10ix\n",num);
-    rv1 = printf("% 10.10ix\n",num);
+//     rv = ft_printf_bonus("% 10.9ix\n",num);
+//     rv1 = printf("% 10.9ix\n",num);
 
-    printf("bonus:%i VS org %i\n", rv, rv1);
+//     printf("bonus:%i VS org %i\n", rv, rv1);
 
-    return (0);
-}
+//     return (0);
+// }
 
 // #include <stdio.h>
 
@@ -182,3 +182,108 @@ int main(void)
 
 //     return (0);
 // }
+
+
+int main(void)
+{
+    int rv = 0;
+    int rv1 = 0;
+    int num  = 101;
+    int num1 = INT_MIN;
+    int num2 = 0;
+    char c = 'T';
+
+    /* ================== WIDTH ONLY ================== */
+    printf("Test No 1\n");
+    rv = ft_printf_bonus("WIDTH ONLY (i): |%5i| |%10i| |%3i|\n", num, num1, num2);
+    rv1 = printf("WIDTH ONLY (i): |%5i| |%10i| |%3i|\n", num, num1, num2);
+    printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+    printf("Test No 2\n");
+    rv = ft_printf_bonus("WIDTH ONLY (d): |%7d| |%4d| |%2d|\n", num, num1, num2);
+    rv1 = printf("WIDTH ONLY (d): |%7d| |%4d| |%2d|\n", num, num1, num2);
+    printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+    printf("Test No 3\n");
+    rv = ft_printf_bonus("WIDTH ONLY (c): |%5c| |%10c|\n", c, c);
+    rv1 = printf("WIDTH ONLY (c): |%5c| |%10c|\n", c, c);
+    printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+    /* ============ WIDTH + PRECISION (no -) ========== */
+    printf("Test No 4\n");
+    rv = ft_printf_bonus("W+P (i): |%5.3i| |%10.5i| |%3.0i|\n", num, num1, num2);
+    rv1 = printf("W+P (i): |%5.3i| |%10.5i| |%3.0i|\n", num, num1, num2);
+    printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+    printf("Test No 5\n");
+    rv = ft_printf_bonus("W+P (d): |%8.6d| |%6.4d| |%2.0d|\n", num, num1, num2);
+    rv1 = printf("W+P (d): |%8.6d| |%6.4d| |%2.0d|\n", num, num1, num2);
+    printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+    /* Test wie bei dir mit x/y/f-Suffix (nur i-Specifier): */
+    printf("Test No 6\n");
+    rv = ft_printf_bonus("%11.0ix %5.5iy %-44.55if\n", num, num, num);
+    rv1 = printf("%11.0ix %5.5iy %-44.55if\n", num, num, num);
+    printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+    printf("Test No 7\n");
+    rv = ft_printf_bonus("%11.0ix %5.5iy %-44.55if\n", num1, num1, num1);
+    rv1 = printf("%11.0ix %5.5iy %-44.55if\n", num1, num1, num1);
+    printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+    printf("Test No 8\n");
+    rv = ft_printf_bonus("%11.0ix %5.5iy %-44.55if\n", num2, num2, num2);
+    rv1 = printf("%11.0ix %5.5iy %-44.55if\n", num2, num2, num2);
+    printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+    /* ======= MINUS + WIDTH + PRECISION (-w.p) ======= */
+    printf("Test No 9\n");
+    rv = ft_printf_bonus("M-W+P (i): |%-5.3i| |%-10.5i| |%-3.0i|\n", num, num1, num2);
+    rv1 = printf("M-W+P (i): |%-5.3i| |%-10.5i| |%-3.0i|\n", num, num1, num2);
+    printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+    printf("Test No 10\n");
+    rv = ft_printf_bonus("M-W+P (d): |%-8.6d| |%-6.4d| |%-2.0d|\n", num, num1, num2);
+    rv1 = printf("M-W+P (d): |%-8.6d| |%-6.4d| |%-2.0d|\n", num, num1, num2);
+    printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+    printf("Test No 11\n");
+    /* Einzel-Check wie bei dir */
+    rv = ft_printf_bonus("%11.0ix\n", num1);
+    rv1 = printf("%11.0ix\n", num1);
+    printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+    /* ======= SPACE FLAG + WIDTH + PRECISION ======= */
+    printf("Test No 12 (space + width.prec, width > prec)\n");
+    rv = ft_printf_bonus("SP+W+P (i): |% 9.8i| |% 9.8i| |% 9.8i|\n", num, num1, num2);
+    rv1 = printf("SP+W+P (i): |% 9.8i| |% 9.8i| |% 9.8i|\n", num, num1, num2);
+    printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+    printf("Test No 13 (space + width.prec, precision = 0)\n");
+    rv = ft_printf_bonus("SP+W+P (i): |% 9.i| |% 9.i| |% 9.i|\n", num, num1, num2);
+    rv1 = printf("SP+W+P (i): |% 9.i| |% 9.i| |% 9.i|\n", num, num1, num2);
+    printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+    printf("Test No 14 (space + width.prec, precision > width)\n");
+    rv = ft_printf_bonus("SP+W+P (i): |% 9.10i| |% 9.10i| |% 9.10i|\n", num, num1, num2);
+    rv1 = printf("SP+W+P (i): |% 9.10i| |% 9.10i| |% 9.10i|\n", num, num1, num2);
+    printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+    /* ======= PLUS FLAG + WIDTH + PRECISION ======= */
+    printf("Test No 15 (+ + width.prec, width > prec)\n");
+    rv = ft_printf_bonus("PLUS+W+P (i): |%+9.8i| |%+9.8i| |%+9.8i|\n", num, num1, num2);
+    rv1 = printf("PLUS+W+P (i): |%+9.8i| |%+9.8i| |%+9.8i|\n", num, num1, num2);
+    printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+    printf("Test No 16 (+ + width.prec, precision = 0)\n");
+    rv = ft_printf_bonus("PLUS+W+P (i): |%+9.i| |%+9.i| |%+9.i|\n", num, num1, num2);
+    rv1 = printf("PLUS+W+P (i): |%+9.i| |%+9.i| |%+9.i|\n", num, num1, num2);
+    printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+    printf("Test No 17 (+ + width.prec, precision > width)\n");
+    rv = ft_printf_bonus("PLUS+W+P (i): |%+9.10i| |%+9.10i| |%+9.10i|\n", num, num1, num2);
+    rv1 = printf("PLUS+W+P (i): |%+9.10i| |%+9.10i| |%+9.10i|\n", num, num1, num2);
+    printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+    return (0);
+}
