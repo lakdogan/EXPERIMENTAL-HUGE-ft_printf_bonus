@@ -428,5 +428,41 @@ rv1 = printf(         "S6: |% i| |% i|\n", INT_MAX, INT_MIN);
 printf("bonus:%i VS org %i\n\n", rv, rv1);
 
 
+printf("PLUS + PREC — prec > len\n");
+rv  = ft_printf_bonus("PP1: |%+.5i| |%+.5i| |%+.5i|\n", 42, -42, 0);
+rv1 = printf(         "PP1: |%+.5i| |%+.5i| |%+.5i|\n", 42, -42, 0);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
+printf("PLUS + PREC — prec < len\n");
+rv  = ft_printf_bonus("PP2: |%+.2i| |%+.2i| |%+.2i|\n", 1234, -1234, 42);
+rv1 = printf(         "PP2: |%+.2i| |%+.2i| |%+.2i|\n", 1234, -1234, 42);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
+printf("PLUS + PREC — prec=0, value=0\n");
+rv  = ft_printf_bonus("PP3: |%+.0i| |%+.0i|\n", 0, 0);
+rv1 = printf(         "PP3: |%+.0i| |%+.0i|\n", 0, 0);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
+printf("PLUS + PREC — prec=0, value!=0\n");
+rv  = ft_printf_bonus("PP4: |%+.0i| |%+.0i| |%+.0i|\n", 1, -1, 42);
+rv1 = printf(         "PP4: |%+.0i| |%+.0i| |%+.0i|\n", 1, -1, 42);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
+printf("PLUS + PREC — große precision\n");
+rv  = ft_printf_bonus("PP5: |%+.10i| |%+.10i|\n", 42, -42);
+rv1 = printf(         "PP5: |%+.10i| |%+.10i|\n", 42, -42);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
+printf("PLUS + PREC — INT-Grenzen\n");
+rv  = ft_printf_bonus("PP6: |%+.12i| |%+.12i|\n", INT_MAX, INT_MIN);
+rv1 = printf(         "PP6: |%+.12i| |%+.12i|\n", INT_MAX, INT_MIN);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
     return (0);
 }
