@@ -342,5 +342,35 @@ rv1 = printf(         "E: |%+07i| |%+07i| |%+07i| |%+07i|\n",
                       42, -42, 0, 99999);
 printf("bonus:%i VS org %i\n\n", rv, rv1);
 
+printf("PRECISION ONLY — prec < len\n");
+rv  = ft_printf_bonus("P1: |%.2i| |%.2i| |%.2i|\n", 42, -42, 7);
+rv1 = printf(         "P1: |%.2i| |%.2i| |%.2i|\n", 42, -42, 7);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("PRECISION ONLY — prec > len\n");
+rv  = ft_printf_bonus("P2: |%.5i| |%.5i| |%.5i|\n", 42, -42, 7);
+rv1 = printf(         "P2: |%.5i| |%.5i| |%.5i|\n", 42, -42, 7);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("PRECISION ONLY — prec=0 und value=0\n");
+rv  = ft_printf_bonus("P3: |%.0i| |%.0i| |%.0i|\n", 0, 0, 0);
+rv1 = printf(         "P3: |%.0i| |%.0i| |%.0i|\n", 0, 0, 0);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("PRECISION ONLY — prec=0 value!=0\n");
+rv  = ft_printf_bonus("P4: |%.0i| |%.0i| |%.0i|\n", 42, -42, 999);
+rv1 = printf(         "P4: |%.0i| |%.0i| |%.0i|\n", 42, -42, 999);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("PRECISION ONLY — große precision\n");
+rv  = ft_printf_bonus("P5: |%.10i| |%.12i| |%.15i|\n", 42, -42, 999);
+rv1 = printf(         "P5: |%.10i| |%.12i| |%.15i|\n", 42, -42, 999);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("PRECISION ONLY — mehrere negative\n");
+rv  = ft_printf_bonus("P6: |%.5i| |%.3i| |%.1i|\n", -1, -12, -123);
+rv1 = printf(         "P6: |%.5i| |%.3i| |%.1i|\n", -1, -12, -123);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
     return (0);
 }
