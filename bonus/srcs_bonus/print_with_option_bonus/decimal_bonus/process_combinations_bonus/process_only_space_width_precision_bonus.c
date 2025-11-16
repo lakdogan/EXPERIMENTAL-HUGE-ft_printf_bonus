@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 13:17:19 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 16:01:13 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/16 16:15:12 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,54 +19,6 @@ bool	width_value_equal_precision_value(t_data *data)
 {
 	return (data->opt_format.width.value == data->opt_format.precision.value);
 }
-
-// // Adjusts width print amount for the space flag based on sign and precision rules
-// static void	adjust_prints_for_space(t_data *data)
-// {
-// 	if (data->spec.decimal.flag.is_negative)
-// 	{
-// 		if (data->opt_format.width.print_amount > 0)
-// 			data->opt_format.width.print_amount--;
-// 	}
-// 	else if (precision_value_is_zero(data) && !dec_is_zero(data))
-// 		data->opt_format.width.print_amount++;
-// 	else if (precision_value_is_zero(data) && width_value_is_greater_then_decimal_len(data))
-// 		data->opt_format.width.print_amount--;
-// }
-
-// // Applies full ' ' (space) flag logic on top of width + precision for decimals
-// void	handle_space_flag(t_data *data)
-// {
-// 	adjust_prints_for_space(data);
-// 	if (precision_is_greater_than_width(data))
-// 		if (data->opt_format.width.print_amount > 0)
-// 			data->opt_format.width.print_amount--;
-// 	if (width_value_is_greater_then_decimal_len(data)
-// 		&& data->spec.decimal.flag.is_negative
-// 		&& !width_value_equal_precision_value(data))
-// 		data->opt_format.width.print_amount++;
-// 	if (width_value_is_greater_then_precision_value(data)
-// 		&& width_value_is_greater_then_decimal_len(data)
-// 		&& precision_value_is_greater_then_decimal_len(data)
-// 		&& data->spec.decimal.flag.is_negative)
-// 		if (data->opt_format.width.value == data->opt_format.precision.value
-// 			+ 1)
-// 			data->opt_format.width.print_amount--;
-// 	if (dec_is_zero(data) && precision_is_greater_than_width(data)
-// 		&& !precision_value_is_zero(data))
-// 		data->opt_format.width.print_amount++;
-// 	if (width_value_equal_precision_value(data)
-// 		&& !data->spec.decimal.flag.is_negative)
-// 		data->opt_format.width.print_amount++;
-// 	if (precision_is_greater_than_width(data) && precision_value_is_greater_then_decimal_len(data) && !(dec_is_zero(data) && precision_is_greater_than_width(data)))
-// 		ft_modified_putchar(data, ' ');
-// 	if (precision_value_is_zero(data) && width_value_is_greater_then_decimal_len(data) && !dec_is_zero(data))
-// 		data->opt_format.width.print_amount--;
-// 	if (precision_value_is_zero(data) && dec_is_zero(data))
-// 		data->opt_format.width.print_amount = data->opt_format.width.value - 1;
-// 	if (data->spec.decimal.len >= data->opt_format.width.value)
-// 			data->opt_format.width.print_amount = 0;
-// }
 
 // Applies full ' ' (space) flag logic on top of width + precision for decimals
 void	handle_space_flag(t_data *data)
