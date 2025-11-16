@@ -304,5 +304,43 @@ int main(void)
         printf("bonus:%i VS org %i\n\n", rv, rv1);
 
 
+        // int num  = 101;
+        // int num1 = INT_MIN;
+        // int num2 = 0;
+    /* ======= PLUS + ZERO + WIDTH (Breite 5) ======= */
+printf("Test A (+0W, width=5)\n");
+rv  = ft_printf_bonus("A: |%+05i| |%+05i| |%+05i|\n", num, num1, num2);
+rv1 = printf(         "A: |%+05i| |%+05i| |%+05i|\n", num, num1, num2);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+/* ======= PLUS + ZERO + WIDTH (Breite 10) ======= */
+printf("Test B (+0W, width=10)\n");
+rv  = ft_printf_bonus("B: |%+010i| |%+010i| |%+010i|\n", num, num1, num2);
+rv1 = printf(         "B: |%+010i| |%+010i| |%+010i|\n", num, num1, num2);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+/* ======= PLUS + ZERO + WIDTH (Breite 3) ======= */
+printf("Test C (+0W, width=3)\n");
+rv  = ft_printf_bonus("C: |%+03i| |%+03i| |%+03i|\n", num, num1, num2);
+rv1 = printf(         "C: |%+03i| |%+03i| |%+03i|\n", num, num1, num2);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+int num3 = 1543;     // deutlich länger als width=2
+int num4 = -9876;    // negativer langer Wert
+int num5 = 1234567;  // sehr lange Zahl für Stress-Test
+/* ======= PLUS + ZERO + WIDTH (Breite zu klein) ======= */
+printf("Test D (+0W, width=2 — number too large)\n");
+rv  = ft_printf_bonus("D: |%+02i| |%+02i| |%+02i|\n", num3, num4, num5);
+rv1 = printf(         "D: |%+02i| |%+02i| |%+02i|\n", num3, num4, num5);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+/* ======= PLUS + ZERO + WIDTH (gemischte Zahlen) ======= */
+printf("Test E (+0W, mixed numbers)\n");
+rv  = ft_printf_bonus("E: |%+07i| |%+07i| |%+07i| |%+07i|\n",
+                      42, -42, 0, 99999);
+rv1 = printf(         "E: |%+07i| |%+07i| |%+07i| |%+07i|\n",
+                      42, -42, 0, 99999);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
     return (0);
 }
