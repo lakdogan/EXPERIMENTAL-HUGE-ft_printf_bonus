@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 19:27:39 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/14 21:11:35 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/15 22:11:28 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,6 @@ static void	print_char_with_spaces_after(t_data *data)
 int	print_char_with_options(t_data *data)
 {
 	fill_char_printdata(data);
-	printf("I entered the wrong function");
 	if (!minus_is_active(data))
 		print_char_with_spaces_in_front(data);
 	if (minus_is_active(data))

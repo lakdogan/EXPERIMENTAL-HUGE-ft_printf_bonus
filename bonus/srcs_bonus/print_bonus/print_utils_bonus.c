@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:32:32 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 15:56:35 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/15 21:46:57 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,4 +24,10 @@ bool    variadic_argument_already_printed(t_data *data)
 void    set_variadic_argument_printed_true(t_data *data)
 {
     data->printdata.printed = true;
+}
+
+// marks variadic argument as not printed
+void    reset_variadic_argument_printed(t_data *data)
+{
+    data->printdata.printed = false;
 }

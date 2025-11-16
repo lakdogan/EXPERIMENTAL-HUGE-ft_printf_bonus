@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/15 20:54:14 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/16 12:18:12 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 
 bool	variadic_argument_already_printed(t_data *data);
 void	set_variadic_argument_printed_true(t_data *data);
+void    reset_variadic_argument_printed(t_data *data);
 
 void    init_print_ds(t_data *data);
 void	reset_print_ds(t_data *data);
@@ -71,10 +72,14 @@ bool	process_zero_decimal_value_and_precision(t_data *data);
 bool	decimal_and_precision_are_both_zero(t_data *data);
 bool	precision_is_greater_than_width(t_data *data);
 
+
 void    process_only_minus_width_precision(t_data *data);
 void	correct_space_print_amount_if_need(t_data *data);
 bool    precision_value_is_equal_dec_len(t_data *data);
 
+
+void	adjust_prints(t_data *data);
+void	correct_zero_print_amount_if_need(t_data *data);
 // dec end
 
 #endif
