@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/16 23:21:48 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/16 23:34:02 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -153,8 +153,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 										$(BONUS_OP_CHAR)print_char_bonus.c \
 										$(BONUS_OP_DECIMAL)print_dec_bonus.c \
 										$(BONUS_OP_DECIMAL)process_dec_op_combinations_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_width_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_width_precision_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB)process_only_minus_width_bonus.c \
 											$(BONUS_PROCESS_DEC_COMB)process_only_minus_width_precision_bonus.c \
 											$(BONUS_PROCESS_DEC_COMB)process_only_plus_bonus.c \
 											$(BONUS_PROCESS_DEC_COMB)process_only_plus_precision_bonus.c \
@@ -166,6 +165,8 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_PROCESS_DEC_COMB)process_only_space_precision_bonus.c \
 											$(BONUS_PROCESS_DEC_COMB)process_only_space_width_bonus.c \
 											$(BONUS_PROCESS_DEC_COMB)process_only_space_width_precision_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB)process_only_width_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB)process_only_width_precision_bonus.c \
 											$(BONUS_PROCESS_DEC_COMB)process_only_zero_width_bonus.c \
 												$(BONUS_PROCESS_DEC_UTILS)calculate_print_amounts_bonus.c \
 												$(BONUS_PROCESS_DEC_UTILS)check_dec_opt_a_bonus.c \
