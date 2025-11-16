@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 13:12:22 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/16 13:18:36 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,6 +84,8 @@ void	correct_zero_print_amount_if_need(t_data *data);
 void    process_only_plus_width_precision(t_data *data);
 void	handle_plus_flag(t_data *data);
 bool	decimal_value_is_zero_or_positive(t_data *data);
+
+void    process_only_space_width_precision(t_data *data);
 // dec end
 
 #endif

@@ -36,13 +36,13 @@ int main(void)
 {
     int rv = 0;
     int rv1 = 0;
-    int num = INT_MAX;
+    int num = -10;
     char c = 'T';
     // rv = ft_printf_bonus("%5ix\n", num);
     // rv1 = printf("%5ix\n", num);
 
-    rv = ft_printf_bonus("%+100.10ix\n",num);
-    rv1 = printf("%+100.10ix\n",num);
+    rv = ft_printf_bonus("% 10.10ix\n",num);
+    rv1 = printf("% 10.10ix\n",num);
 
     printf("bonus:%i VS org %i\n", rv, rv1);
 
