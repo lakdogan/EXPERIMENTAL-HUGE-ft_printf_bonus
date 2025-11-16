@@ -397,6 +397,36 @@ rv  = ft_printf_bonus("P5: |%+i| |%+i| |%+i|\n", -2, 2, -10);
 rv1 = printf(         "P5: |%+i| |%+i| |%+i|\n", -2, 2, -10);
 printf("bonus:%i VS org %i\n\n", rv, rv1);
 
+printf("SPACE ONLY — basic\n");
+rv  = ft_printf_bonus("S1: |% i| |% i| |% i|\n", 42, -42, 0);
+rv1 = printf(         "S1: |% i| |% i| |% i|\n", 42, -42, 0);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("SPACE ONLY — positive values\n");
+rv  = ft_printf_bonus("S2: |% i| |% i| |% i|\n", 1, 99, 12345);
+rv1 = printf(         "S2: |% i| |% i| |% i|\n", 1, 99, 12345);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("SPACE ONLY — negative values\n");
+rv  = ft_printf_bonus("S3: |% i| |% i| |% i|\n", -1, -99, -12345);
+rv1 = printf(         "S3: |% i| |% i| |% i|\n", -1, -99, -12345);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("SPACE ONLY — zero special\n");
+rv  = ft_printf_bonus("S4: |% i| |% i|\n", 0, 0);
+rv1 = printf(         "S4: |% i| |% i|\n", 0, 0);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("SPACE ONLY — large numbers\n");
+rv  = ft_printf_bonus("S5: |% i| |% i|\n", 999999, -999999);
+rv1 = printf(         "S5: |% i| |% i|\n", 999999, -999999);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("SPACE ONLY — INT limits\n");
+rv  = ft_printf_bonus("S6: |% i| |% i|\n", INT_MAX, INT_MIN);
+rv1 = printf(         "S6: |% i| |% i|\n", INT_MAX, INT_MIN);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
 
     return (0);
 }
