@@ -57,7 +57,7 @@ int main(void)
     int rv = 0;
     int rv1 = 0;
     int num  = 101;
-    int num1 = -104;
+    int num1 = INT_MIN;
     int num2 = 0;
     char c = 'T';
     int testno = 1;
