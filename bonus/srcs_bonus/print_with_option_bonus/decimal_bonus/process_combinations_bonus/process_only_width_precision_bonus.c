@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:28:52 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 12:16:11 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/16 13:04:44 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,8 @@ bool	process_zero_decimal_value_and_precision(t_data *data)
 {
 	if (decimal_and_precision_are_both_zero(data))
 	{
-		ft_modified_putchar(data, ' ');
+		if (data->flag.plus.active == false)
+			ft_modified_putchar(data, ' ');
 		return (true);
 	}
 	return (false);
