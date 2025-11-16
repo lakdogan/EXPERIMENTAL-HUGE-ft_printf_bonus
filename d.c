@@ -682,6 +682,75 @@ rv1 = printf(         "MSW6: |%- 15i| |%- 15i|\n", INT_MAX, INT_MIN);
 printf("bonus:%i VS org %i\n\n", rv, rv1);
 
 
+printf("SPACE + ZERO + WIDTH — basic width=5\n");
+rv  = ft_printf_bonus("SZW1: |% 05i| |% 05i| |% 05i|\n", 42, -42, 0);
+rv1 = printf(         "SZW1: |% 05i| |% 05i| |% 05i|\n", 42, -42, 0);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
+printf("SPACE + ZERO + WIDTH — width=8\n");
+rv  = ft_printf_bonus("SZW2: |% 08i| |% 08i| |% 08i|\n", 42, -42, 1234);
+rv1 = printf(         "SZW2: |% 08i| |% 08i| |% 08i|\n", 42, -42, 1234);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
+printf("SPACE + ZERO + WIDTH — mixed values\n");
+rv  = ft_printf_bonus("SZW4: |% 06i| |% 06i| |% 06i| |% 06i|\n",
+                      1, -1, 123, -123);
+rv1 = printf(         "SZW4: |% 06i| |% 06i| |% 06i| |% 06i|\n",
+                      1, -1, 123, -123);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
+printf("SPACE + ZERO + WIDTH — large numbers\n");
+rv  = ft_printf_bonus("SZW5: |% 012i| |% 012i|\n", 999999, -999999);
+rv1 = printf(         "SZW5: |% 012i| |% 012i|\n", 999999, -999999);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
+printf("SPACE + ZERO + WIDTH — INT limits\n");
+rv  = ft_printf_bonus("SZW6: |% 020i| |% 020i|\n", INT_MAX, INT_MIN);
+rv1 = printf(         "SZW6: |% 020i| |% 020i|\n", INT_MAX, INT_MIN);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("ZERO + WIDTH — basic width=5\n");
+rv  = ft_printf_bonus("ZW1: |%05i| |%05i| |%05i|\n", 42, -42, 0);
+rv1 = printf(         "ZW1: |%05i| |%05i| |%05i|\n", 42, -42, 0);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
+printf("ZERO + WIDTH — width=8\n");
+rv  = ft_printf_bonus("ZW2: |%08i| |%08i| |%08i|\n", 42, -42, 1234);
+rv1 = printf(         "ZW2: |%08i| |%08i| |%08i|\n", 42, -42, 1234);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
+printf("ZERO + WIDTH — width=3\n");
+rv  = ft_printf_bonus("ZW3: |%03i| |%03i| |%03i|\n", 9, -9, 123);
+rv1 = printf(         "ZW3: |%03i| |%03i| |%03i|\n", 9, -9, 123);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
+printf("ZERO + WIDTH — mixed values\n");
+rv  = ft_printf_bonus("ZW4: |%06i| |%06i| |%06i| |%06i|\n",
+                      1, -1, 123, -123);
+rv1 = printf(         "ZW4: |%06i| |%06i| |%06i| |%06i|\n",
+                      1, -1, 123, -123);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
+printf("ZERO + WIDTH — large numbers\n");
+rv  = ft_printf_bonus("ZW5: |%012i| |%012i|\n", 999999, -999999);
+rv1 = printf(         "ZW5: |%012i| |%012i|\n", 999999, -999999);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
+printf("ZERO + WIDTH — INT limits\n");
+rv  = ft_printf_bonus("ZW6: |%020i| |%020i|\n", INT_MAX, INT_MIN);
+rv1 = printf(         "ZW6: |%020i| |%020i|\n", INT_MAX, INT_MIN);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
 
     return (0);
 }

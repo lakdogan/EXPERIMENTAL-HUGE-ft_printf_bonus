@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 16:19:03 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 21:54:04 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:13:52 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@
 void	process_only_zero_width(t_data *data)
 {
 	set_amount_for_width(data);
+	if (dec_is_negative_value(data))
+		print_negative_sign_only(data);
 	zero_padding(data, data->opt_format.width.print_amount);
 	set_options_are_processed(data);
 	process_decimal(data);
