@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 16:10:33 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/16 21:54:24 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,6 +87,8 @@ bool	decimal_value_is_zero_or_positive(t_data *data);
 
 void    process_only_space_width_precision(t_data *data);
 bool	width_value_equal_precision_value(t_data *data);
+
+void	process_only_zero_width(t_data *data);
 // dec end
 
 // option cases dec

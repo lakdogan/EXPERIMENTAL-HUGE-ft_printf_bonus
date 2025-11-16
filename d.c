@@ -285,5 +285,24 @@ int main(void)
     rv1 = printf("PLUS+W+P (i): |%+9.10i| |%+9.10i| |%+9.10i|\n", num, num1, num2);
     printf("bonus:%i VS org %i\n\n", rv, rv1);
 
+
+        /* ======= ZERO + WIDTH ONLY ======= */
+
+        printf("Test No 18 (0 + width, pos/neg/0)\n");
+        rv = ft_printf_bonus("0+W (i): |%05i| |%05i| |%05i|\n", num, num1, num2);
+        rv1 = printf(      "0+W (i): |%05i| |%05i| |%05i|\n", num, num1, num2);
+        printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+        printf("Test No 19 (0 + width, große Breite)\n");
+        rv = ft_printf_bonus("0+W (i): |%010i| |%010i| |%010i|\n", num, num1, num2);
+        rv1 = printf(      "0+W (i): |%010i| |%010i| |%010i|\n", num, num1, num2);
+        printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+        printf("Test No 20 (0 + width, kleine Breite)\n");
+        rv = ft_printf_bonus("0+W (i): |%02i| |%02i| |%02i|\n", num, num1, num2);
+        rv1 = printf(      "0+W (i): |%02i| |%02i| |%02i|\n", num, num1, num2);
+        printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
     return (0);
 }

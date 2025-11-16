@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:20:35 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 13:16:37 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/16 16:18:21 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,22 +56,22 @@ static	void	reset_all(t_data *data)
 // 		process_combinations_d(data);
 // }
 
-// // processes zero, plus, space, and precision flags
-// static void	process_combinations_b(t_data *data)
-// {
-// 	if (only_zero_width(data))
-// 		process_only_zero_width(data);
-// 	else if (only_plus_zero_width(data))
-// 		process_only_plus_zero_width(data);
-// 	else if (only_precision(data))
-// 		process_only_precision(data);
-// 	else if (only_plus(data))
-// 		process_only_plus(data);
-// 	else if (only_space(data))
-// 		process_only_space(data);
-// 	else
-// 		process_combinations_c(data);
-// }
+// processes zero, plus, space, and precision flags
+static void	process_combinations_b(t_data *data)
+{
+	if (only_zero_width(data))
+		process_only_zero_width(data);
+	// else if (only_plus_zero_width(data))
+	// 	process_only_plus_zero_width(data);
+	// else if (only_precision(data))
+	// 	process_only_precision(data);
+	// else if (only_plus(data))
+	// 	process_only_plus(data);
+	// else if (only_space(data))
+	// 	process_only_space(data);
+	// else
+	// 	process_combinations_c(data);
+}
 
 // top-level decimal combination processor
 void	process_combinations_a(t_data *data)
@@ -86,9 +86,9 @@ void	process_combinations_a(t_data *data)
 		process_only_plus_width_precision(data);
 	else if (only_space_width_precision(data))
 		process_only_space_width_precision(data);
+	else
+		process_combinations_b(data);
 	reset_all(data);
-	// else
-	// 	process_combinations_b(data);
 }
 
 
