@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 23:42:52 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/16 23:55:45 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,6 +105,8 @@ void	process_only_space_width(t_data *data);
 void    process_only_minus_width(t_data *data);
 
 void	process_only_minus_plus_width(t_data *data);
+
+void    process_only_minus_space_width(t_data *data);
 // dec end
 
 // option cases dec
