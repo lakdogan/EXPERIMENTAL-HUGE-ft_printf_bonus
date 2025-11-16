@@ -6,18 +6,18 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:51:05 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 15:16:07 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:41:47 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PT_FORMATS_BONUS_H
-# define PT_FORMATS_BONUS_H
+#ifndef PT_FORMAT_BONUS_H
+# define PT_FORMAT_BONUS_H
 
 # include "precision_bonus/pt_precision_bonus.h"
 # include "width_bonus/pt_width_bonus.h"
 
-void    init_all_formats(t_data *data);
-void    reset_all_formats(t_data *data);
+void	init_all_formats(t_data *data);
+void	reset_all_formats(t_data *data);
 
 bool	only_width(t_data *data);
 bool	only_precision(t_data *data);

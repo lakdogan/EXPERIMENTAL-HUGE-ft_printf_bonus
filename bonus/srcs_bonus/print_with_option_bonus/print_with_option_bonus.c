@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 19:23:06 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/14 21:13:49 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:28:38 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,8 @@ void	print_with_options(t_data *data)
 	if (data->specifier.type == CHAR)
 		if (print_char_with_options(data))
 			return ;
-	if (data->specifier.type == DECIMAL || data->specifier.type == AUTODETECTBASE)		
+	if (data->specifier.type == DECIMAL
+		|| data->specifier.type == AUTODETECTBASE)
 		if (print_decimal_with_options(data))
 			return ;
 }

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 20:26:37 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 12:37:20 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:27:53 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,8 @@ bool	width_is_greater_than_dec_len(t_data *data)
 	return (data->opt_format.width.value > (int)data->spec.decimal.len);
 }
 
-// adjusts width print amount when negative and precision/width edge-case applies
+// adjusts width print amount when
+// negative and precision/width edge-case applies
 void	correct_space_print_amount_if_need(t_data *data)
 {
 	if (dec_is_negative_value(data) && precision_value_is_equal_dec_len(data)

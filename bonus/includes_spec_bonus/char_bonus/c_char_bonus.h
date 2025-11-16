@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:49:11 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 20:02:57 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:38:06 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,5 @@
 # define EMPTYCHAR ""
 # define CHAR_SPECIFIER 'c'
 # define LENGTH_OF_A_CHAR 1
-
 
 #endif

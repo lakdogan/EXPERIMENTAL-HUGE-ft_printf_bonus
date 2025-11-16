@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:36:45 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 12:43:27 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:33:29 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,8 @@ void	fill_decimal_buffer(t_data *data)
 	while (n > 0)
 	{
 		idx = (n % DECIMAL_BASE);
-		data->spec.decimal.print_buffer[data->spec.decimal.pidx++] = DECIMAL_NUMBERS[idx];
+		data->spec.decimal.print_buffer[data->spec.decimal.pidx++]
+			= DECIMAL_NUMBERS[idx];
 		n = n / DECIMAL_BASE;
 	}
 	data->spec.decimal.len = data->spec.decimal.pidx;

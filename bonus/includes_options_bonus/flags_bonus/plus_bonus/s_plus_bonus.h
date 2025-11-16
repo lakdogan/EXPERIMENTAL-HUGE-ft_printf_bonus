@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:52:42 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 19:35:59 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:42:17 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 typedef struct s_plus
 {
 	bool	active;
-}					t_plus;
-
+}			t_plus;
 
 #endif

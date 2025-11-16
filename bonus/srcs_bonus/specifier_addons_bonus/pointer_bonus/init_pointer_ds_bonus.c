@@ -6,22 +6,22 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 22:05:46 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 22:06:39 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:29:49 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../includes_spec_bonus/specs_bonus.h"
 
 // resets pointer specifier flag
-void    reset_pointer_flag(t_data *data)
+void	reset_pointer_flag(t_data *data)
 {
-    data->spec.pointer.flag.active = false;
+	data->spec.pointer.flag.active = false;
 }
 
 // initializes pointer specifier data struct
-void    init_pointer_ds(t_data *data)
+void	init_pointer_ds(t_data *data)
 {
-    data->spec.pointer.len = 0;
-    data->spec.pointer.pidx = 0;
-    reset_pointer_flag(data);
+	data->spec.pointer.len = 0;
+	data->spec.pointer.pidx = 0;
+	reset_pointer_flag(data);
 }

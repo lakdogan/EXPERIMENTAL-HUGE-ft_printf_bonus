@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:45:51 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 15:04:35 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:26:33 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@ static void	get_width_print_amount(t_data *data)
 {
 	if (precision_value_is_greater_then_decimal_len(data))
 	{
-		// printf("wrong path\n");
 		data->opt_format.width.print_amount = data->opt_format.width.value
 			- data->opt_format.precision.value;
 	}

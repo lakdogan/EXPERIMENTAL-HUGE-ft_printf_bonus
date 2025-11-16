@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:49:30 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 22:18:06 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:40:36 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ typedef struct s_decimal_flag
 
 typedef struct s_decimal
 {
-	int		value;
+	int				value;
 	size_t			len;
 	char			print_buffer[DECIMAL_BASE + NULL_TERMINATOR];
 	size_t			pidx;

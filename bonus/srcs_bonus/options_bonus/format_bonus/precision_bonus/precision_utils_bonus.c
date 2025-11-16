@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 12:15:47 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 13:47:00 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:34:25 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,15 +19,15 @@ bool	precision_is_active(t_data *data)
 }
 
 // activates precision flag
-void    set_precision_active(t_data *data)
+void	set_precision_active(t_data *data)
 {
-    data->opt_format.precision.flag.active = true;
+	data->opt_format.precision.flag.active = true;
 }
 
 // deactivates precision flag
-void    deactivate_precision(t_data *data)
+void	deactivate_precision(t_data *data)
 {
-    data->opt_format.precision.flag.active = false;
+	data->opt_format.precision.flag.active = false;
 }
 
 // checks if precision value is zero

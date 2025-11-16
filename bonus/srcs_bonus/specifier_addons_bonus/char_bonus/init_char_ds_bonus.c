@@ -6,22 +6,22 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 21:55:44 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/12 21:39:58 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:31:02 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../includes_spec_bonus/specs_bonus.h"
 
 // resets char specifier flag
-void    reset_char_flag(t_data *data)
+void	reset_char_flag(t_data *data)
 {
-    data->spec.uc.flag.active = false;
+	data->spec.uc.flag.active = false;
 }
 
 // initializes char specifier data struct
-void    init_char_ds(t_data *data)
+void	init_char_ds(t_data *data)
 {
-    data->spec.uc.value = 0;
-    data->spec.uc.len = 1;
-    reset_char_flag(data);
+	data->spec.uc.value = 0;
+	data->spec.uc.len = 1;
+	reset_char_flag(data);
 }

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 20:36:20 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/15 20:28:10 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:28:32 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,14 +19,13 @@ void	set_continue_with_process_option(t_data *data)
 }
 
 // deactivates the continue option processing flag
-void    deactivate_continue_with_process_option(t_data *data)
+void	deactivate_continue_with_process_option(t_data *data)
 {
-    data->printdata.continue_process_option = false;
+	data->printdata.continue_process_option = false;
 }
 
 // returns true if option processing should continue
-bool    continue_with_process_option(t_data *data)
+bool	continue_with_process_option(t_data *data)
 {
-    return (data->printdata.continue_process_option == true);
+	return (data->printdata.continue_process_option == true);
 }
-

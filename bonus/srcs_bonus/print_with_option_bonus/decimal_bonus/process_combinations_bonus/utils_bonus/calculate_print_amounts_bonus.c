@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 12:14:22 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 14:26:50 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:26:20 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,8 @@ static void	calculate_print_amounts_b(t_data *data)
 		data->opt_format.width.print_amount--;
 }
 
-// Computes zero-padding amount purely from precision, adjusting for negative sign
+// Computes zero-padding amount purely from precision,
+// adjusting for negative sign
 static void	calculate_print_amounts_c(t_data *data)
 {
 	data->opt_format.precision.print_amount = data->opt_format.precision.value
@@ -63,7 +64,8 @@ static void	calculate_print_amounts_c(t_data *data)
 		data->opt_format.precision.print_amount++;
 }
 
-// Decides which print amount calculation to apply based on precision/width relation
+// Decides which print amount calculation 
+// to apply based on precision/width relation
 void	adjust_prints(t_data *data)
 {
 	if (precision_value_is_greater_then_decimal_len(data))

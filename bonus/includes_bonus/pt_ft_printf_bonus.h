@@ -6,12 +6,12 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:33:34 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 15:24:22 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:45:15 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PROTOTYPES_BONUS_H
-# define PROTOTYPES_BONUS_H
+#ifndef PT_FT_PRINTF_BONUS_H
+# define PT_FT_PRINTF_BONUS_H
 
 # include "ft_printf_bonus.h"
 # include "utils_bonus/utils_bonus.h"

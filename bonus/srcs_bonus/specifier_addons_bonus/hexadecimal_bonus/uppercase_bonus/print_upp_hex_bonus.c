@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 21:34:02 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 22:23:47 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:33:02 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,8 @@
 void	print_upp_hex_from_buffer(t_data *data)
 {
 	while (data->spec.upp_hex.pidx--)
-		ft_modified_putchar(data, data->spec.upp_hex.print_buffer[data->spec.upp_hex.pidx]);
+		ft_modified_putchar(data,
+			data->spec.upp_hex.print_buffer[data->spec.upp_hex.pidx]);
 }
 
 // fills buffer with uppercase hex digits
@@ -35,7 +36,8 @@ void	fill_upp_hex_buffer(t_data *data)
 	while (n > 0)
 	{
 		idx = (n % HEXA_BASE);
-		data->spec.upp_hex.print_buffer[data->spec.upp_hex.pidx++] = HEXA_UPPER[idx];
+		data->spec.upp_hex.print_buffer[data->spec.upp_hex.pidx++]
+			= HEXA_UPPER[idx];
 		n = n / HEXA_BASE;
 	}
 	data->spec.upp_hex.len = data->spec.upp_hex.pidx;
@@ -45,5 +47,5 @@ void	fill_upp_hex_buffer(t_data *data)
 void	print_upp_hex(t_data *data)
 {
 	fill_upp_hex_buffer(data);
-	print_upp_hex_from_buffer(data);	
+	print_upp_hex_from_buffer(data);
 }

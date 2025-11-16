@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:28:52 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 13:04:44 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:27:08 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ bool	decimal_and_precision_are_both_zero(t_data *data)
 		&& data->spec.decimal.value == ZERO_VALUE);
 }
 
-// precision_is_greater_then_width: true if precision value is greater than width
+// true if precision value is greater than width
 bool	precision_is_greater_than_width(t_data *data)
 {
 	return (data->opt_format.precision.value > data->opt_format.width.value);

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 20:44:46 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/10 21:01:31 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:32:28 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,8 @@ void	fill_pointer_buffer(t_data *data)
 	while (n > 0)
 	{
 		idx = (n % HEXA_BASE);
-		data->spec.pointer.print_buffer[data->spec.pointer.pidx++] = HEXA_LOWER[idx];
+		data->spec.pointer.print_buffer[data->spec.pointer.pidx++]
+			= HEXA_LOWER[idx];
 		n = n / HEXA_BASE;
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 19:27:39 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/15 22:11:28 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:28:44 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ static void	set_spaces_and_calculate_amount_for_char(t_data *data)
 	data->printdata.print_padding_space = true;
 	data->printdata.print_space_amount = data->opt_format.width.value
 		- (int)data->spec.uc.len;
-		
 }
 
 // fills printdata struct for char output

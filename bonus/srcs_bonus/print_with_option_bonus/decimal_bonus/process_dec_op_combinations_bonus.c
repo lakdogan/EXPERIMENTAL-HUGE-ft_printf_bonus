@@ -6,17 +6,17 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:20:35 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:09:19 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:25:31 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../includes_bonus/ft_printf_bonus.h"
+#include "../../../includes_bonus/print_bonus/print_bonus.h"
 #include "../../../includes_bonus/specifiers_bonus/specifiers_bonus.h"
 #include "../../../includes_options_bonus/options_bonus.h"
 #include "../../../includes_spec_bonus/specs_bonus.h"
-#include "../../../includes_bonus/print_bonus/print_bonus.h"
 
-static	void	reset_all(t_data *data)
+static void	reset_all(t_data *data)
 {
 	reset_print_ds(data);
 	reset_all_formats(data);
@@ -90,5 +90,3 @@ void	process_combinations_a(t_data *data)
 		process_combinations_b(data);
 	reset_all(data);
 }
-
-

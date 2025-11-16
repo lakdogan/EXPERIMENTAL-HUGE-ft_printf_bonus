@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 12:05:44 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 14:10:02 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:36:54 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ bool	no_flags_and_no_options(t_data *data)
 }
 
 // moves format pointer forward
-void    increment_format_string(t_data *data)
+void	increment_format_string(t_data *data)
 {
-    data->format++;
+	data->format++;
 }

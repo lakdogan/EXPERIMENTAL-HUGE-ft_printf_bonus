@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:52:04 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 14:02:12 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 00:46:00 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@
 # include "space_bonus/pt_space_bonus.h"
 # include "zero_bonus/pt_zero_bonus.h"
 
-void    init_all_flags(t_data *data);
-void    reset_all_flags(t_data *data);
+void	init_all_flags(t_data *data);
+void	reset_all_flags(t_data *data);
 
 void	validate_flags(t_data *data);
 
