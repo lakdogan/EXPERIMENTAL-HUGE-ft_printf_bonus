@@ -495,5 +495,38 @@ rv1 = printf(         "SP6: |% .12i| |% .12i|\n", INT_MAX, INT_MIN);
 printf("bonus:%i VS org %i\n\n", rv, rv1);
 
 
+printf("PLUS + WIDTH — basic\n");
+rv  = ft_printf_bonus("PW1: |%+5i| |%+5i| |%+5i|\n", 42, -42, 0);
+rv1 = printf(         "PW1: |%+5i| |%+5i| |%+5i|\n", 42, -42, 0);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("PLUS + WIDTH — width=10\n");
+rv  = ft_printf_bonus("PW2: |%+10i| |%+10i| |%+10i|\n", 42, -42, 1234);
+rv1 = printf(         "PW2: |%+10i| |%+10i| |%+10i|\n", 42, -42, 1234);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("PLUS + WIDTH — width < number length\n");
+rv  = ft_printf_bonus("PW3: |%+2i| |%+2i| |%+2i|\n", 12345, -12345, 999);
+rv1 = printf(         "PW3: |%+2i| |%+2i| |%+2i|\n", 12345, -12345, 999);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("PLUS + WIDTH — mixed values\n");
+rv  = ft_printf_bonus("PW4: |%+6i| |%+6i| |%+6i| |%+6i|\n",
+                       1, -1, 123, -123);
+rv1 = printf(         "PW4: |%+6i| |%+6i| |%+6i| |%+6i|\n",
+                       1, -1, 123, -123);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("PLUS + WIDTH — large numbers\n");
+rv  = ft_printf_bonus("PW5: |%+12i| |%+12i|\n", 999999, -999999);
+rv1 = printf(         "PW5: |%+12i| |%+12i|\n", 999999, -999999);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+printf("PLUS + WIDTH — INT limits\n");
+rv  = ft_printf_bonus("PW6: |%+15i| |%+15i|\n", INT_MAX, INT_MIN);
+rv1 = printf(         "PW6: |%+15i| |%+15i|\n", INT_MAX, INT_MIN);
+printf("bonus:%i VS org %i\n\n", rv, rv1);
+
+
     return (0);
 }
