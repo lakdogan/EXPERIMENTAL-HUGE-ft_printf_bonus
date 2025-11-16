@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:56:45 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/15 22:03:34 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/16 12:36:57 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,7 @@
 // handles decimal with width only
 void	process_only_width(t_data *data)
 {
-	// printf("start process only width\n");
-
 	set_amount_for_width(data);
-	// printf("after set print amount:%i\n", data->opt_format.width.print_amount);
 	space_padding(data, data->opt_format.width.print_amount);
 	set_options_are_processed(data);
 	process_decimal(data);
