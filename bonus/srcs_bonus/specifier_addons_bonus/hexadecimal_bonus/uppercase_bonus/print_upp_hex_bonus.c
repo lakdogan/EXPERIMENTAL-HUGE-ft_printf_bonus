@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 21:34:02 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:33:02 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 21:34:45 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,5 @@ void	fill_upp_hex_buffer(t_data *data)
 // prints uppercase hex value using buffer
 void	print_upp_hex(t_data *data)
 {
-	fill_upp_hex_buffer(data);
 	print_upp_hex_from_buffer(data);
 }

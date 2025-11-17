@@ -55,6 +55,6 @@
 
 int main(void)
 {
-    printf("%i\n", 1);
+    ft_printf_bonus("%5X\n", 15);
     return (0);
 }

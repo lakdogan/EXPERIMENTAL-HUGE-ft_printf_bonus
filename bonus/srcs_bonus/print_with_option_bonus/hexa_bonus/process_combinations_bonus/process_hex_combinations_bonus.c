@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 20:04:36 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 21:08:28 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 21:17:41 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,40 +17,40 @@
 #include "../../../../includes_spec_bonus/specs_bonus.h"
 
 
-static void	process_combinations_b(t_data *data)
-{
-	if (only_hash_zero_width(data))
-		process_hex_zero_width_hash(data);
-    else if (only_zero_width(data))
-		process_hex_zero_width(data);
-    else if (only_minus_width(data))
-		process_hex_minus_width(data);
-	else if (only_minus_width_precision(data))
-		process_hex_minus_width_precision(data);
-	else if (only_hash_width_precision(data))
-    	process_hex_hash_width_precision(data);
-	else if (only_minus_hash_width(data))
-    	process_hex_minus_hash_width(data);
-	else if (only_minus_hash_width_precision(data))
-    	process_hex_minus_hash_width_precision(data);
-}
+// static void	process_combinations_b(t_data *data)
+// {
+// 	if (only_hash_zero_width(data))
+// 		process_hex_zero_width_hash(data);
+//     else if (only_zero_width(data))
+// 		process_hex_zero_width(data);
+//     else if (only_minus_width(data))
+// 		process_hex_minus_width(data);
+// 	else if (only_minus_width_precision(data))
+// 		process_hex_minus_width_precision(data);
+// 	else if (only_hash_width_precision(data))
+//     	process_hex_hash_width_precision(data);
+// 	else if (only_minus_hash_width(data))
+//     	process_hex_minus_hash_width(data);
+// 	else if (only_minus_hash_width_precision(data))
+//     	process_hex_minus_hash_width_precision(data);
+// }
 
 
 void	process_hex_combinations_a(t_data *data)
 {
 	if (only_width(data))
 		process_hex_width(data);
-    else if (only_precision(data))
-        process_hex_precision(data);
-	else if (only_hash(data))
-        process_hex_hash(data);
-	else if (only_width_precision(data))
-		process_hex_width_precision(data);
-    else if (only_hash_width(data))
-        process_hex_hash_width(data);
-    else if (only_hash_precision(data))
-        process_hex_hash_precision(data);
-	else
-		process_combinations_b(data);
+    // else if (only_precision(data))
+    //     process_hex_precision(data);
+	// else if (only_hash(data))
+    //     process_hex_hash(data);
+	// else if (only_width_precision(data))
+	// 	process_hex_width_precision(data);
+    // else if (only_hash_width(data))
+    //     process_hex_hash_width(data);
+    // else if (only_hash_precision(data))
+    //     process_hex_hash_precision(data);
+	// else
+	// 	process_combinations_b(data);
 	reset_all(data);
 }

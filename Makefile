@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/17 21:03:52 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/17 22:34:07 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -85,6 +85,7 @@ BONUS_PROCESS_DEC_UTILS_DIR	:=	$(BONUS_PROCESS_DEC_COMB_DIR)utils_bonus/
 BONUS_OP_HEX_DIR			:=	$(BONUS_PRINT_WITH_OPTIONS_DIR)hexa_bonus/
 BONUS_OP_LOW_HEX_DIR		:=	$(BONUS_OP_HEX_DIR)low_hex_bonus/
 BONUS_PROCESS_HEX_COMB_DIR	:=	$(BONUS_OP_HEX_DIR)process_combinations_bonus/
+BONUS_OP_HEX_UTILS_DIR		:=	$(BONUS_PROCESS_HEX_COMB_DIR)utils_bonus/
 BONUS_OP_UPP_HEX_DIR		:=	$(BONUS_OP_HEX_DIR)upp_hex_bonus/
 	
 BONUS_OPTIONS_DIR			:=	$(BONUS_SRCS_DIR)options_bonus/
@@ -175,15 +176,19 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_width_bonus.c \
 											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_width_precision_bonus.c \
 											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_zero_width_bonus.c \
-												$(BONUS_PROCESS_DEC_UTILS)calculate_print_amounts_bonus.c \
-												$(BONUS_PROCESS_DEC_UTILS)check_dec_opt_a_bonus.c \
-												$(BONUS_PROCESS_DEC_UTILS)option_cases_a_bonus.c \
-												$(BONUS_PROCESS_DEC_UTILS)option_cases_b_bonus.c \
-												$(BONUS_PROCESS_DEC_UTILS)option_cases_c_bonus.c \
-												$(BONUS_PROCESS_DEC_UTILS)set_dec_precision_bonus.c \
-												$(BONUS_PROCESS_DEC_UTILS)set_dec_width_bonus.c \
+												$(BONUS_PROCESS_DEC_UTILS_DIR)calculate_print_amounts_bonus.c \
+												$(BONUS_PROCESS_DEC_UTILS_DIR)check_dec_opt_a_bonus.c \
+												$(BONUS_PROCESS_DEC_UTILS_DIR)option_cases_a_bonus.c \
+												$(BONUS_PROCESS_DEC_UTILS_DIR)option_cases_b_bonus.c \
+												$(BONUS_PROCESS_DEC_UTILS_DIR)option_cases_c_bonus.c \
+												$(BONUS_PROCESS_DEC_UTILS_DIR)set_dec_precision_bonus.c \
+												$(BONUS_PROCESS_DEC_UTILS_DIR)set_dec_width_bonus.c \
+										$(BONUS_OP_HEX_DIR)print_hex_bonus.c \
 											$(BONUS_OP_LOW_HEX_DIR)print_low_hex_bonus.c \
+											$(BONUS_OP_HEX_UTILS_DIR)set_hex_precision_bonus.c \
+											$(BONUS_OP_HEX_UTILS_DIR)set_hex_width_bonus.c \
 											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_combinations_bonus.c \
+											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_width_bonus.c \
 											$(BONUS_OP_UPP_HEX_DIR)print_upp_hex_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)check_all_specifiers_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)init_spec_ds_bonus.c \

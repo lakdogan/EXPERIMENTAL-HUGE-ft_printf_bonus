@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:46:23 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 22:30:34 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 bool	variadic_argument_already_printed(t_data *data);
 void	set_variadic_argument_printed_true(t_data *data);
 void	reset_variadic_argument_printed(t_data *data);
+void	reset_all(t_data *data);
 
 void	init_print_ds(t_data *data);
 void	reset_print_ds(t_data *data);
@@ -110,6 +111,18 @@ void	process_only_minus_space_width(t_data *data);
 
 void	process_only_space_zero_width(t_data *data);
 // dec end
+// hex start
+int print_hex_with_options(t_data *data);
+int		print_low_hex_with_options(t_data *data);
+
+int		print_upp_hex_with_options(t_data *data);
+
+void	process_hex_combinations_a(t_data *data);
+
+void	set_amount_for_width_low_hex(t_data *data);
+void	set_amount_for_precision(t_data *data);
+
+void	process_hex_width(t_data *data);
 
 // option cases dec
 void	adjust_when_precision_greater_than_width(t_data *data);
