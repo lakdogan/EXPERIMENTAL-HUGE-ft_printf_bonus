@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/17 00:15:30 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/17 21:03:52 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -77,11 +77,15 @@ BONUS_CORE_DIR				:=	$(BONUS_SRCS_DIR)core_bonus/
 BONUS_INIT_DIR				:=	$(BONUS_SRCS_DIR)init_bonus/
 BONUS_PRINT_DIR				:=	$(BONUS_SRCS_DIR)print_bonus/
 
-BONUS_PRINT_WITH_OPTIONS	:=	$(BONUS_SRCS_DIR)print_with_option_bonus/
-BONUS_OP_CHAR				:=	$(BONUS_PRINT_WITH_OPTIONS)char_bonus/
-BONUS_OP_DECIMAL			:=	$(BONUS_PRINT_WITH_OPTIONS)decimal_bonus/
-BONUS_PROCESS_DEC_COMB		:=	$(BONUS_OP_DECIMAL)process_combinations_bonus/
-BONUS_PROCESS_DEC_UTILS		:=	$(BONUS_PROCESS_DEC_COMB)utils_bonus/
+BONUS_PRINT_WITH_OPTIONS_DIR:=	$(BONUS_SRCS_DIR)print_with_option_bonus/
+BONUS_OP_CHAR_DIR			:=	$(BONUS_PRINT_WITH_OPTIONS_DIR)char_bonus/
+BONUS_OP_DECIMAL_DIR		:=	$(BONUS_PRINT_WITH_OPTIONS_DIR)decimal_bonus/
+BONUS_PROCESS_DEC_COMB_DIR	:=	$(BONUS_OP_DECIMAL_DIR)process_combinations_bonus/
+BONUS_PROCESS_DEC_UTILS_DIR	:=	$(BONUS_PROCESS_DEC_COMB_DIR)utils_bonus/
+BONUS_OP_HEX_DIR			:=	$(BONUS_PRINT_WITH_OPTIONS_DIR)hexa_bonus/
+BONUS_OP_LOW_HEX_DIR		:=	$(BONUS_OP_HEX_DIR)low_hex_bonus/
+BONUS_PROCESS_HEX_COMB_DIR	:=	$(BONUS_OP_HEX_DIR)process_combinations_bonus/
+BONUS_OP_UPP_HEX_DIR		:=	$(BONUS_OP_HEX_DIR)upp_hex_bonus/
 	
 BONUS_OPTIONS_DIR			:=	$(BONUS_SRCS_DIR)options_bonus/
 BONUS_COMBINATIONS_DIR		:=	$(BONUS_OPTIONS_DIR)combinations_bonus/
@@ -146,31 +150,31 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_WIDTH_DIR)width_utils_bonus.c \
 									$(BONUS_PARSE_DIR)parse_utils_bonus.c \
 									$(BONUS_PRINT_DIR)print_utils_bonus.c \
-									$(BONUS_PRINT_WITH_OPTIONS)print_option_utils_a_bonus.c \
-									$(BONUS_PRINT_WITH_OPTIONS)print_option_utils_bonus.c \
-									$(BONUS_PRINT_WITH_OPTIONS)init_print_ds_bonus.c \
-									$(BONUS_PRINT_WITH_OPTIONS)print_with_option_bonus.c \
-										$(BONUS_OP_CHAR)print_char_bonus.c \
-										$(BONUS_OP_DECIMAL)print_dec_bonus.c \
-										$(BONUS_OP_DECIMAL)process_dec_op_combinations_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_minus_plus_width_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_minus_space_width_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_minus_width_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_minus_width_precision_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_plus_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_plus_precision_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_plus_width_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_plus_width_precision_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_plus_zero_width_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_precision_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_space_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_space_precision_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_space_width_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_space_width_precision_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_space_zero_width_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_width_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_width_precision_bonus.c \
-											$(BONUS_PROCESS_DEC_COMB)process_only_zero_width_bonus.c \
+									$(BONUS_PRINT_WITH_OPTIONS_DIR)print_option_utils_a_bonus.c \
+									$(BONUS_PRINT_WITH_OPTIONS_DIR)print_option_utils_bonus.c \
+									$(BONUS_PRINT_WITH_OPTIONS_DIR)init_print_ds_bonus.c \
+									$(BONUS_PRINT_WITH_OPTIONS_DIR)print_with_option_bonus.c \
+										$(BONUS_OP_CHAR_DIR)print_char_bonus.c \
+										$(BONUS_OP_DECIMAL_DIR)print_dec_bonus.c \
+										$(BONUS_OP_DECIMAL_DIR)process_dec_op_combinations_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_minus_plus_width_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_minus_space_width_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_minus_width_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_minus_width_precision_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_plus_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_plus_precision_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_plus_width_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_plus_width_precision_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_plus_zero_width_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_precision_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_space_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_space_precision_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_space_width_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_space_width_precision_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_space_zero_width_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_width_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_width_precision_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_zero_width_bonus.c \
 												$(BONUS_PROCESS_DEC_UTILS)calculate_print_amounts_bonus.c \
 												$(BONUS_PROCESS_DEC_UTILS)check_dec_opt_a_bonus.c \
 												$(BONUS_PROCESS_DEC_UTILS)option_cases_a_bonus.c \
@@ -178,6 +182,9 @@ FT_PRINTF_BONUS_FILES 		:= \
 												$(BONUS_PROCESS_DEC_UTILS)option_cases_c_bonus.c \
 												$(BONUS_PROCESS_DEC_UTILS)set_dec_precision_bonus.c \
 												$(BONUS_PROCESS_DEC_UTILS)set_dec_width_bonus.c \
+											$(BONUS_OP_LOW_HEX_DIR)print_low_hex_bonus.c \
+											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_combinations_bonus.c \
+											$(BONUS_OP_UPP_HEX_DIR)print_upp_hex_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)check_all_specifiers_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)init_spec_ds_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)validate_specifier_bonus.c \
