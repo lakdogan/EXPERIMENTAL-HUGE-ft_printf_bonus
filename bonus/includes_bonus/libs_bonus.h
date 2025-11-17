@@ -6,10 +6,9 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 19:27:52 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 19:47:47 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/17 19:52:35 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #ifndef LIBS_BONUS_H
 # define LIBS_BONUS_H
@@ -23,6 +22,5 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
-# include <stdbool.h>
 
 #endif
