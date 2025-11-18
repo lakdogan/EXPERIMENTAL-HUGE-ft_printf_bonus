@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 21:20:20 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/18 21:29:43 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/18 21:42:11 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 #include "../../../../includes_spec_bonus/specs_bonus.h"
 
 // handles lowercase hexadecimal formatting when only width is active
-void	process_low_hex_width(t_data *data)
+static void	process_low_hex_width(t_data *data)
 {
 	set_amount_for_width_low_hex(data);
 	space_padding(data, data->opt_format.width.print_amount);
@@ -27,7 +27,7 @@ void	process_low_hex_width(t_data *data)
 }
 
 // handles uppercase hexadecimal formatting when only width is active
-void	process_upp_hex_width(t_data *data)
+static void	process_upp_hex_width(t_data *data)
 {
 	set_amount_for_width_upp_hex(data);
 	space_padding(data, data->opt_format.width.print_amount);
