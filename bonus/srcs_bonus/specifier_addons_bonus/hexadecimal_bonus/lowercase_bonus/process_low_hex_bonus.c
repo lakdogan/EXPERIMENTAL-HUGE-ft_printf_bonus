@@ -6,13 +6,13 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 21:13:44 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/18 18:20:50 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/18 18:23:26 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../../../includes_spec_bonus/specs_bonus.h"
 #include "../../../../includes_bonus/print_bonus/print_bonus.h"
 #include "../../../../includes_options_bonus/options_bonus.h"
+#include "../../../../includes_spec_bonus/specs_bonus.h"
 
 // processes lowercase hex specifier and prints
 void	process_low_hex(t_data *data)
