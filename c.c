@@ -56,5 +56,6 @@
 int main(void)
 {
     ft_printf_bonus("%5x\n", 15);
+    ft_printf_bonus("%5X\n", 15);
     return (0);
 }
