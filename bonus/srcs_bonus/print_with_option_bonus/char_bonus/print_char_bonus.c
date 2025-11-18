@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 19:27:39 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:28:44 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/18 21:00:30 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,8 @@ static void	fill_char_printdata(t_data *data)
 // prints char with spaces before it
 static void	print_char_with_spaces_in_front(t_data *data)
 {
-	space_padding(data, data->printdata.print_space_amount);
+	if (data->printdata.processed_spaces == false)
+		space_padding(data, data->printdata.print_space_amount);
 	ft_modified_putchar(data, data->spec.uc.value);
 }
 
@@ -41,7 +42,8 @@ static void	print_char_with_spaces_in_front(t_data *data)
 static void	print_char_with_spaces_after(t_data *data)
 {
 	ft_modified_putchar(data, data->spec.uc.value);
-	space_padding(data, data->printdata.print_space_amount);
+	if (data->printdata.processed_spaces == false)
+		space_padding(data, data->printdata.print_space_amount);
 }
 
 // prints char according to width and minus flag

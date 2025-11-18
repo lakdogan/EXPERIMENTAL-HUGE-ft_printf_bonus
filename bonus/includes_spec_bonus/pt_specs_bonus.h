@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:50:28 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:38:12 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/18 20:08:08 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,5 +28,8 @@ void	reset_all_specs(t_data *data);
 int		is_specifier(t_data *data);
 
 void	specifier_validation(t_data *data);
+
+bool	upp_hex_value_is_zero(t_data *data);
+bool	low_hex_value_is_zero(t_data *data);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 12:23:33 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/15 21:57:30 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/18 21:03:39 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,12 @@
 #include "../../includes_spec_bonus/specs_bonus.h"
 #include "../../includes_options_bonus/options_bonus.h"
 #include "../../includes_bonus/print_bonus/print_bonus.h"
+
+// resets specifier flag after printing
+static void	reset_specifier_flag(t_data *data)
+{
+	data->specifier.type = REMOVE_FLAG;
+}
 
 // iterates through format string and prints
 void	loop_format_string(t_data *data)
@@ -35,15 +41,19 @@ void	loop_format_string(t_data *data)
 			// printf("width value %i\n", data->opt_format.width.value);
 			// printf("precision value %i\n", data->opt_format.precision.value);
 			// printf("decimal value %i\n", data->spec.decimal.value);
+			// printf("hex low value %i\n", data->spec.low_hex.value);
+			// printf("hex upp value %i\n", data->spec.upp_hex.value);
 			// printf("specifier type no: %i\n", data->specifier.type);
 			// printf("-----------DEBUG--------------------\n");
 			if (!variadic_argument_already_printed(data))
 				print_with_options(data);
+			reset_variadic_argument_printed(data);
 		}
 		else
 			print_char(data);
 		if (data->count == WRITE_ERROR)
 			return ;
 		increment_format_string(data);
+		reset_specifier_flag(data);
 	}
 }

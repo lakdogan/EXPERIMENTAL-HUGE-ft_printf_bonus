@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 21:13:44 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/18 18:29:20 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/18 20:57:46 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,11 @@
 // processes lowercase hex specifier and prints
 void	process_low_hex(t_data *data)
 {
-	extract_lowercase_hex_va_arg(data);
-	fill_low_hex_buffer(data);
+	if (!options_are_processed(data))
+	{
+		extract_lowercase_hex_va_arg(data);
+		fill_low_hex_buffer(data);
+	}
 	if (any_flag_is_active(data) || any_format_is_active(data))
 		return ;
 	print_low_hex(data);

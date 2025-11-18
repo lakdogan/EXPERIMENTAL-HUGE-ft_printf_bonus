@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 21:17:45 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:33:12 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/18 20:19:47 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,11 @@
 // prints lowercase hex digits from buffer and updates count
 void	print_low_hex_from_buffer(t_data *data)
 {
+	if (low_hex_value_is_zero(data))
+	{
+		ft_modified_putchar(data, HEXA_LOWER[0]);
+		return ;
+	}
 	while (data->spec.low_hex.pidx--)
 		ft_modified_putchar(data,
 			data->spec.low_hex.print_buffer[data->spec.low_hex.pidx]);
@@ -29,7 +34,7 @@ void	fill_low_hex_buffer(t_data *data)
 	n = data->spec.low_hex.value;
 	if (n == 0)
 	{
-		ft_modified_putchar(data, HEXA_LOWER[0]);
+		data->spec.low_hex.len = 1;
 		return ;
 	}
 	data->spec.low_hex.pidx = 0;
@@ -46,6 +51,5 @@ void	fill_low_hex_buffer(t_data *data)
 // prints lowercase hex value using buffer
 void	print_low_hex(t_data *data)
 {
-	fill_low_hex_buffer(data);
 	print_low_hex_from_buffer(data);
 }

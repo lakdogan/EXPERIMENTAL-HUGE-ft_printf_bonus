@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/17 22:34:07 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/18 21:06:48 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -129,6 +129,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 										$(BONUS_COMBINATIONS_DIR)combinations_b_bonus.c \
 										$(BONUS_COMBINATIONS_DIR)combinations_c_bonus.c \
 										$(BONUS_COMBINATIONS_DIR)combinations_d_bonus.c \
+										$(BONUS_COMBINATIONS_DIR)combinations_f_bonus.c \
 										$(BONUS_FLAGS_DIR)init_all_flags_ds_bonus.c \
 										$(BONUS_FLAGS_DIR)validate_all_flags_bonus.c \
 											$(BONUS_FLAG_UTILS_DIR)check_all_flag_status_bonus.c \
@@ -203,14 +204,15 @@ FT_PRINTF_BONUS_FILES 		:= \
 										$(BONUS_DECIMAL_DIR)print_dec_b_bonus.c \
 										$(BONUS_DECIMAL_DIR)process_dec_bonus.c \
 										$(BONUS_DECIMAL_DIR)set_dec_flags_bonus.c \
-										$(BONUS_LOWERCASE_HEX_DIR)init_low_hex_ds_bonus.c \
-										$(BONUS_LOWERCASE_HEX_DIR)parse_low_hex_bonus.c \
-										$(BONUS_LOWERCASE_HEX_DIR)print_low_hex_bonus.c \
-										$(BONUS_LOWERCASE_HEX_DIR)process_low_hex_bonus.c \
-										$(BONUS_UPPERCASE_HEX_DIR)init_upp_hex_ds_bonus.c \
-										$(BONUS_UPPERCASE_HEX_DIR)parse_upp_hex_bonus.c \
-										$(BONUS_UPPERCASE_HEX_DIR)print_upp_hex_bonus.c \
-										$(BONUS_UPPERCASE_HEX_DIR)process_upp_hex_bonus.c \
+										$(BONUS_HEXADECIMAL_DIR)hex_utils_bonus.c \
+											$(BONUS_LOWERCASE_HEX_DIR)init_low_hex_ds_bonus.c \
+											$(BONUS_LOWERCASE_HEX_DIR)parse_low_hex_bonus.c \
+											$(BONUS_LOWERCASE_HEX_DIR)print_low_hex_bonus.c \
+											$(BONUS_LOWERCASE_HEX_DIR)process_low_hex_bonus.c \
+											$(BONUS_UPPERCASE_HEX_DIR)init_upp_hex_ds_bonus.c \
+											$(BONUS_UPPERCASE_HEX_DIR)parse_upp_hex_bonus.c \
+											$(BONUS_UPPERCASE_HEX_DIR)print_upp_hex_bonus.c \
+											$(BONUS_UPPERCASE_HEX_DIR)process_upp_hex_bonus.c \
 										$(BONUS_LITERAL_DIR)process_literal_bonus.c \
 										$(BONUS_POINTER_DIR)check_pointer_bonus.c \
 										$(BONUS_POINTER_DIR)init_pointer_ds_bonus.c \

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 21:20:20 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/18 19:08:16 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/18 20:24:24 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,28 @@
 #include "../../../../includes_options_bonus/options_bonus.h"
 #include "../../../../includes_spec_bonus/specs_bonus.h"
 
-void    process_hex_width(t_data *data)
+void	process_low_hex_width(t_data *data)
 {
-    
-    set_amount_for_width_low_hex(data);
-    printf("efhueiuwfh3uih423hu412ihdha9da0dhs0wh segmentation fault IRL euhuehruehr\n");
+	set_amount_for_width_low_hex(data);
+	space_padding(data, data->opt_format.width.print_amount);
+	deactivate_width(data);
+	set_options_are_processed(data);
+	process_low_hex(data);
+}
+
+void	process_upp_hex_width(t_data *data)
+{
+	set_amount_for_width_upp_hex(data);
+	space_padding(data, data->opt_format.width.print_amount);
+	deactivate_width(data);
+	set_options_are_processed(data);
+	process_upp_hex(data);
+}
+
+void	process_hex_width(t_data *data)
+{
+	if (data->specifier.type == LOWERCASE_HEX)
+		process_low_hex_width(data);
+	if (data->specifier.type == UPPERCASE_HEX)
+		process_upp_hex_width(data);
 }

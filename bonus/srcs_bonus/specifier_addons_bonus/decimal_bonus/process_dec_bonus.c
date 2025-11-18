@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:26:21 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/14 22:23:51 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/18 21:06:16 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@
 // processes decimal specifier, handles option continuation, and prints value
 void	process_decimal(t_data *data)
 {
+	if (only_minus_is_active(data))
+		deactivate_minus(data);
 	if (!options_are_processed(data))
 		extract_decimal_va_arg(data);
 	if ((any_flag_is_active(data) && !options_are_processed(data)
