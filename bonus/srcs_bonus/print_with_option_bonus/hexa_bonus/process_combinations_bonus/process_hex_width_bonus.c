@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 21:20:20 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/18 20:24:24 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/18 21:29:43 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 #include "../../../../includes_options_bonus/options_bonus.h"
 #include "../../../../includes_spec_bonus/specs_bonus.h"
 
+// handles lowercase hexadecimal formatting when only width is active
 void	process_low_hex_width(t_data *data)
 {
 	set_amount_for_width_low_hex(data);
@@ -25,6 +26,7 @@ void	process_low_hex_width(t_data *data)
 	process_low_hex(data);
 }
 
+// handles uppercase hexadecimal formatting when only width is active
 void	process_upp_hex_width(t_data *data)
 {
 	set_amount_for_width_upp_hex(data);
@@ -34,6 +36,7 @@ void	process_upp_hex_width(t_data *data)
 	process_upp_hex(data);
 }
 
+// dispatches width-only handling based on lowercase/uppercase hex specifier
 void	process_hex_width(t_data *data)
 {
 	if (data->specifier.type == LOWERCASE_HEX)
