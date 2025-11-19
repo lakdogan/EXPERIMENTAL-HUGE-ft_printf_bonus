@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 21:47:39 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/14 22:37:00 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/19 20:30:23 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize)
 }
 
 // extracts numeric value from string
-void	extract_value(const char *src, int *dst)
+void	extract_value(const char *src, size_t *dst)
 {
 	size_t		n;
 	const char	*ptr_start;
@@ -47,30 +47,23 @@ void	extract_value(const char *src, int *dst)
 	if (!num)
 		return ;
 	ft_strlcpy(num, src, n + 1);
-	*dst = ft_atoi(num);
+	*dst = ft_atozu(num);
 	free(num);
 }
 
-// converts string to integer
-int	ft_atoi(const char *str)
+// converts string 0 <= numbers to size_t
+size_t	ft_atozu(const char *str)
 {
-	int	result;
-	int	sign;
+	size_t	result;
 
 	result = 0;
-	sign = 1;
 	while (*str == ' ' || (*str >= 9 && *str <= 13))
 		str++;
-	if (*str == '-')
-	{
-		sign = -1;
-		str++;
-	}
-	else if (*str == '+')
+	if (*str == '+')
 		str++;
 	while (*str >= '0' && *str <= '9')
 		result = result * 10 + (*str++ - '0');
-	return (result * sign);
+	return (result);
 }
 
 // returns length of integer value

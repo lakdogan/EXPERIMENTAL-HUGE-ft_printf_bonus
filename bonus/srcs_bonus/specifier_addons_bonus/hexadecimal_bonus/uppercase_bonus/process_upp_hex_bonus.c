@@ -6,14 +6,13 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 21:29:09 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/18 19:48:27 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/19 21:41:03 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../../includes_bonus/print_bonus/print_bonus.h"
 #include "../../../../includes_options_bonus/options_bonus.h"
 #include "../../../../includes_spec_bonus/specs_bonus.h"
-
 
 // processes uppercase hex specifier and prints
 void	process_upp_hex(t_data *data)

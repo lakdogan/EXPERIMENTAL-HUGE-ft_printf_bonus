@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:51:19 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 19:42:53 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/19 19:41:32 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@ typedef struct s_width_flag
 
 typedef struct s_width
 {
-	int				value;
-	int				print_amount;
+	size_t			value;
+	size_t			print_amount;
 	t_width_flag	flag;
 
 }					t_width;

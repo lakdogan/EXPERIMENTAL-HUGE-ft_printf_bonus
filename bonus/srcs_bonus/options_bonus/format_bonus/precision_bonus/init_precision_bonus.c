@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 22:45:51 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:34:42 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/19 20:48:12 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 // sets precision value to default
 void	init_precision_value(t_data *data)
 {
-	data->opt_format.precision.value = NOT_EXISTING;
+	data->opt_format.precision.value = ZERO_VALUE;
 }
 
 // initializes precision format data
@@ -23,7 +23,7 @@ void	init_precision(t_data *data)
 {
 	deactivate_precision(data);
 	init_precision_value(data);
-	data->opt_format.precision.print_amount = 0;
+	data->opt_format.precision.print_amount = ZERO_VALUE;
 }
 
 // resets precision format data

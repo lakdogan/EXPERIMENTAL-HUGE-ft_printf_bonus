@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 20:26:37 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:27:53 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/19 20:05:24 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,13 @@
 // returns true if decimal length is greater than precision value
 bool	precision_value_is_equal_dec_len(t_data *data)
 {
-	return ((int)data->spec.decimal.len == data->opt_format.precision.value);
+	return (data->spec.decimal.len == data->opt_format.precision.value);
 }
 
 // returns true if width is greater than decimal length
 bool	width_is_greater_than_dec_len(t_data *data)
 {
-	return (data->opt_format.width.value > (int)data->spec.decimal.len);
+	return (data->opt_format.width.value > data->spec.decimal.len);
 }
 
 // adjusts width print amount when

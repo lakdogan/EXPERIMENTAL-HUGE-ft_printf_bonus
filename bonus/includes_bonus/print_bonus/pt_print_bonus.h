@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/18 21:44:30 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/19 21:43:11 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,8 @@ bool	width_value_is_greater_then_precision_value(t_data *data);
 bool	width_value_is_greater_then_decimal_len(t_data *data);
 bool	is_space_for_width_option(t_data *data);
 bool	precision_value_is_greater_then_decimal_len(t_data *data);
+
+void	calculate_print_amounts_a(t_data *data);
 
 void	process_only_width(t_data *data);
 
@@ -112,7 +114,7 @@ void	process_only_minus_space_width(t_data *data);
 void	process_only_space_zero_width(t_data *data);
 // dec end
 // hex start
-int print_hex_with_options(t_data *data);
+int		print_hex_with_options(t_data *data);
 int		print_low_hex_with_options(t_data *data);
 
 int		print_upp_hex_with_options(t_data *data);

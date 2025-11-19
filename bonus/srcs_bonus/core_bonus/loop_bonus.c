@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 12:23:33 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/18 21:03:39 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/19 21:13:38 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,5 +55,6 @@ void	loop_format_string(t_data *data)
 			return ;
 		increment_format_string(data);
 		reset_specifier_flag(data);
+		reset_print_ds(data);
 	}
 }

@@ -6,13 +6,14 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 21:11:10 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/18 21:05:38 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/19 21:41:39 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../includes_options_bonus/options_bonus.h"
 
-// returns true if '#', '-', and width are active without other flags or precision
+// returns true if '#', '-',
+//	and width are active without other flags or precision
 bool	only_hash_minus_width(t_data *data)
 {
 	return (width_is_active(data) && !precision_is_active(data)

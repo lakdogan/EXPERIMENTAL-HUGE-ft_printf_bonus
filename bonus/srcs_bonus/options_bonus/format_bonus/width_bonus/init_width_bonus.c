@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 22:48:29 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:34:19 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/19 20:49:01 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 // sets width value to default
 void	init_width_value(t_data *data)
 {
-	data->opt_format.width.value = NOT_EXISTING;
+	data->opt_format.width.value = ZERO_VALUE;
 }
 
 // initializes width format data
@@ -23,7 +23,7 @@ void	init_width(t_data *data)
 {
 	deactivate_width(data);
 	init_width_value(data);
-	data->opt_format.width.print_amount = 0;
+	data->opt_format.width.print_amount = ZERO_VALUE;
 }
 
 // resets width format data
