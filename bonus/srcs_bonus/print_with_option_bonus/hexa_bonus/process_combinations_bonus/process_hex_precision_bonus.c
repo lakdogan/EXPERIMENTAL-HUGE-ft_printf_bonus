@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 21:36:31 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/19 21:45:24 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/20 21:26:15 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,8 @@ static void	process_low_hex_precision(t_data *data)
 {
 	set_amount_for_precision_low_hex(data);
 	zero_padding(data, data->opt_format.precision.print_amount);
-	deactivate_precision(data);
 	set_options_are_processed(data);
-	process_low_hex(data);
+	print_low_hex(data);
 }
 
 // handles uppercase hexadecimal formatting when only precision is active
@@ -36,9 +35,8 @@ static void	process_upp_hex_precision(t_data *data)
 {
 	set_amount_for_precision_upp_hex(data);
 	zero_padding(data, data->opt_format.precision.print_amount);
-	deactivate_precision(data);
 	set_options_are_processed(data);
-	process_upp_hex(data);
+	print_upp_hex(data);
 }
 
 // dispatches precision-only handling

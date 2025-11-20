@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/20 20:46:17 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/20 20:58:29 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -136,6 +136,8 @@ void	process_hex_precision(t_data *data);
 void    print_low_hex_prefix(t_data *data);
 void    print_upp_hex_prefix(t_data *data);
 void    process_hex_hash(t_data *data);
+
+void    process_hex_width_precision(t_data *data);
 
 
 // option cases dec

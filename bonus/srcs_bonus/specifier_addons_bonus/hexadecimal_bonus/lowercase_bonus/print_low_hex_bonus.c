@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 21:17:45 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/20 19:09:41 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/20 22:33:24 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,11 @@
 // prints lowercase hex digits from buffer and updates count
 void	print_low_hex_from_buffer(t_data *data)
 {
+	if (low_hex_value_is_zero(data) && precision_is_active(data)
+		&& precision_value_is_zero(data))
+	{
+		return ;
+	}
 	if (low_hex_value_is_zero(data))
 	{
 		ft_modified_putchar(data, HEXA_LOWER[0]);

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 21:20:20 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/20 19:15:31 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/20 21:28:17 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,11 @@
 static void	process_low_hex_width(t_data *data)
 {
 	set_amount_for_width_low_hex(data);
-
 	space_padding(data, data->opt_format.width.print_amount);
+	print_low_hex(data);
 	deactivate_width(data);
 	set_options_are_processed(data);
-	process_low_hex(data);
+	set_variadic_argument_printed_true(data);
 }
 
 // handles uppercase hexadecimal formatting when only width is active
@@ -32,9 +32,10 @@ static void	process_upp_hex_width(t_data *data)
 {
 	set_amount_for_width_upp_hex(data);
 	space_padding(data, data->opt_format.width.print_amount);
+	print_upp_hex(data);
 	deactivate_width(data);
 	set_options_are_processed(data);
-	process_upp_hex(data);
+	set_variadic_argument_printed_true(data);
 }
 
 // dispatches width-only handling based on lowercase/uppercase hex specifier
