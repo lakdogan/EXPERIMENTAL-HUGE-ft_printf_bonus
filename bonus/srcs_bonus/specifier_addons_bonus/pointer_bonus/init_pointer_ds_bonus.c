@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 22:05:46 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:29:49 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/20 19:19:46 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ void	reset_pointer_flag(t_data *data)
 // initializes pointer specifier data struct
 void	init_pointer_ds(t_data *data)
 {
+	data->spec.pointer.value = 0;
 	data->spec.pointer.len = 0;
 	data->spec.pointer.pidx = 0;
 	reset_pointer_flag(data);

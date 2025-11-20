@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 22:03:39 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:30:07 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/20 19:19:16 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,9 @@ void	reset_upp_hex_flag(t_data *data)
 }
 
 // initializes uppercase hex specifier data
-void	init_up_hex_ds(t_data *data)
+void	init_upp_hex_ds(t_data *data)
 {
+	data->spec.upp_hex.value = 0;
 	data->spec.upp_hex.len = 0;
 	data->spec.upp_hex.pidx = 0;
 	reset_upp_hex_flag(data);

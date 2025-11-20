@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/18 21:43:16 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/19 21:38:36 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -177,7 +177,8 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_width_bonus.c \
 											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_width_precision_bonus.c \
 											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_zero_width_bonus.c \
-												$(BONUS_PROCESS_DEC_UTILS_DIR)calculate_print_amounts_bonus.c \
+												$(BONUS_PROCESS_DEC_UTILS_DIR)calculate_print_amounts_a_bonus.c \
+												$(BONUS_PROCESS_DEC_UTILS_DIR)calculate_print_amounts_b_bonus.c \
 												$(BONUS_PROCESS_DEC_UTILS_DIR)check_dec_opt_a_bonus.c \
 												$(BONUS_PROCESS_DEC_UTILS_DIR)option_cases_a_bonus.c \
 												$(BONUS_PROCESS_DEC_UTILS_DIR)option_cases_b_bonus.c \

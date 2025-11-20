@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 22:01:28 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:30:21 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/20 19:20:04 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ void	reset_low_hex_flag(t_data *data)
 // initializes lowercase hex specifier data
 void	init_low_hex_ds(t_data *data)
 {
+	data->spec.low_hex.value = 0;
 	data->spec.low_hex.len = 0;
 	data->spec.low_hex.pidx = 0;
 	reset_low_hex_flag(data);

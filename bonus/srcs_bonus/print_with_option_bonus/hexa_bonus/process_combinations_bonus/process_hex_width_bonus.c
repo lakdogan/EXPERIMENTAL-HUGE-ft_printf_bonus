@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 21:20:20 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/18 21:42:11 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/20 19:15:31 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 static void	process_low_hex_width(t_data *data)
 {
 	set_amount_for_width_low_hex(data);
+
 	space_padding(data, data->opt_format.width.print_amount);
 	deactivate_width(data);
 	set_options_are_processed(data);

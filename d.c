@@ -205,8 +205,8 @@ int main(void)
     printf("bonus:%i VS org %i\n\n", rv, rv1);
 
     printf("Test No 3\n");
-    rv = ft_printf_bonus("WIDTH ONLY (c): |%5c| |%10c|\n", c, c);
-    rv1 = printf("WIDTH ONLY (c): |%5c| |%10c|\n", c, c);
+    rv = ft_printf_bonus("WIDTH ONLY (c): |%5c| |%-10c|\n", c, c);
+    rv1 = printf("WIDTH ONLY (c): |%5c| |%-10c|\n", c, c);
     printf("bonus:%i VS org %i\n\n", rv, rv1);
 
     /* ============ WIDTH + PRECISION (no -) ========== */

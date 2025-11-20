@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:33:18 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/19 21:46:25 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/20 19:16:09 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,10 @@
 
 static void	get_precision_print_amount(t_data *data)
 {
-	if (data->opt_format.precision.value > data->spec.decimal.len)
+	if (data->opt_format.precision.value >= data->spec.decimal.len)
 		data->opt_format.precision.print_amount
 			= data->opt_format.precision.value
 			- data->spec.decimal.len;
-	else
-		data->opt_format.precision.print_amount = ZERO_VALUE;
 	if (data->spec.decimal.flag.is_negative == true)
 		data->opt_format.precision.print_amount += 1;
 }

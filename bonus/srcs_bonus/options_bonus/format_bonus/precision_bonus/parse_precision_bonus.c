@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 21:52:25 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:34:34 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/20 19:33:50 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static void	skip_precision_value(t_data *data)
 
 	i = 0;
 	data->opt_format.precision.digitcount
-		= int_len(data->opt_format.precision.value);
+		= size_t_len(data->opt_format.precision.value);
 	while (i < data->opt_format.precision.digitcount)
 	{
 		increment_format_string(data);
