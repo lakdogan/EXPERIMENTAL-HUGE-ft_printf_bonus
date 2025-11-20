@@ -58,16 +58,20 @@ int main(void)
     // int a = ft_printf_bonus("%5x, %x, %24x, %15x, %10x\n", 0, 444, 4214, 555, 333);
     // int a = ft_printf_bonus("%s - %-i, %d, %15d, %24d, %15d, %22d, %+4.2i, %55c, %c, %6x, %x, %15x \n" ,"qwrijqw$!@$eru",666, 0, 444, 4214, 555, 333, 514,15, 'v', 'e', 15, 4444124);
     // int b = printf("%s - %-i, %d, %15d, %24d, %15d, %22d, %+4.2i, %55c, %c, %6x, %x, %15x \n","qwrijqw$!@$eru",666, 0, 444, 4214, 555, 333, 514,15, 'v', 'e', 15, 4444124);
-    // int a = ft_printf_bonus("%.4294967295x\n", 2000);
-    int b = printf("%.4294967295x\n", 2000);
+    int a = ft_printf_bonus("%#x\n", 2000);
+    int b = printf("%#x\n", 2000);
 
 
     // int b = printf("%d, %15d, %24d, %15d, %22d\n", 0, 444, 4214, 555, 333);
     // int aa =ft_printf_bonus("%5X\n", 0);
     // int b = printf("%5x, %10x, %x, %15X,7676 %10x\n", 0, 444, 4214, 555, 333);
     // int bb =printf("%5X\n", 0);
-    // printf("a: %i \n", a);
-    // printf("b: %i \n", b);
+    printf("a: %i \n", a);
+    printf("b: %i \n", b);
+    a = ft_printf_bonus("%#X\n", 2324000);
+    b = printf("%#X\n", 2324000);
+    printf("a: %i \n", a);
+    printf("b: %i \n", b);
     // printf("b: %i \n", b);
     // printf("a: %i -- A: %i\n", a, aa);
     // printf("b: %i -- B: %i\n", b, bb);

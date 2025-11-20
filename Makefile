@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/19 21:38:36 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/20 20:49:38 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -129,6 +129,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 										$(BONUS_COMBINATIONS_DIR)combinations_b_bonus.c \
 										$(BONUS_COMBINATIONS_DIR)combinations_c_bonus.c \
 										$(BONUS_COMBINATIONS_DIR)combinations_d_bonus.c \
+										$(BONUS_COMBINATIONS_DIR)combinations_e_bonus.c \
 										$(BONUS_COMBINATIONS_DIR)combinations_f_bonus.c \
 										$(BONUS_FLAGS_DIR)init_all_flags_ds_bonus.c \
 										$(BONUS_FLAGS_DIR)validate_all_flags_bonus.c \
@@ -190,6 +191,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_OP_HEX_UTILS_DIR)set_hex_precision_bonus.c \
 											$(BONUS_OP_HEX_UTILS_DIR)set_hex_width_bonus.c \
 											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_combinations_bonus.c \
+											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_hash_bonus.c \
 											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_width_bonus.c \
 											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_precision_bonus.c \
 											$(BONUS_OP_UPP_HEX_DIR)print_upp_hex_bonus.c \

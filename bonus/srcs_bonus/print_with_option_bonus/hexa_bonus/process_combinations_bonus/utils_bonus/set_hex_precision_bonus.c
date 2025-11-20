@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 21:22:19 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/19 21:44:54 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/20 20:32:43 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,21 +19,17 @@
 // sets amount of zero padding for lowercase hex
 void	set_amount_for_precision_low_hex(t_data *data)
 {
-	if (data->opt_format.precision.value > data->spec.low_hex.len)
+	if (data->opt_format.precision.value >= data->spec.low_hex.len)
 		data->opt_format.precision.print_amount
 			= data->opt_format.precision.value
 			- data->spec.low_hex.len;
-	else
-		data->opt_format.precision.print_amount = ZERO_VALUE;
 }
 
 // sets amount of zero padding for uppercase hex
 void	set_amount_for_precision_upp_hex(t_data *data)
 {
-	if (data->opt_format.precision.value > data->spec.upp_hex.len)
+	if (data->opt_format.precision.value >= data->spec.upp_hex.len)
 		data->opt_format.precision.print_amount
 			= data->opt_format.precision.value
 			- data->spec.upp_hex.len;
-	else
-		data->opt_format.precision.print_amount = ZERO_FLAG;
 }
