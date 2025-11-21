@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 21:53:05 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/21 22:10:06 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/21 22:30:20 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,8 @@ void	override_width_precision_low_hex(t_data *data)
 		data->opt_format.width.print_amount = data->opt_format.width.value
 			- data->spec.low_hex.len;
 	else if (width_value_is_greater_then_precision_value(data)
-		&& width_is_active(data) && precision_is_active(data))
+		&& width_is_active(data) && precision_is_active(data)
+		&& data->opt_format.precision.value > data->spec.low_hex.len)
 		data->opt_format.width.print_amount = data->opt_format.width.value
 			- data->opt_format.precision.value;
 }

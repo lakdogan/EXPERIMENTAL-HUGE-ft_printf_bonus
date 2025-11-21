@@ -1,0 +1,169 @@
+#include <stdio.h>
+#include "bonus/includes_bonus/ft_printf_bonus.h"
+
+static void	test_width_precision_upper_hex(void)
+{
+	int	org;
+	int	bonus;
+
+	printf("=========== UPPERCASE HEX (%%X) TESTS ===========\n\n");
+
+	// WIDTH + PRECISION - width > precision < len
+	printf("WIDTH + PRECISION - width > precision < len (UPP)\n");
+	org = printf("HPU3: |%8.3X| |%8.3X| |%8.3X|\n", 0x12345u, 0xabcdefu, 0xfffffu);
+	bonus = ft_printf_bonus("HPU3: |%8.3X| |%8.3X| |%8.3X|\n", 0x12345u, 0xabcdefu, 0xfffffu);
+	printf("HPU3: bonus:%d VS org %d\n\n", bonus, org);
+
+	// WIDTH + PRECISION - precision > width, precision > len
+	printf("WIDTH + PRECISION - precision > width, precision > len (UPP)\n");
+	org = printf("HPU4: |%4.6X| |%4.6X| |%4.6X|\n", 0x2au, 0x123u, 0x7ffu);
+	bonus = ft_printf_bonus("HPU4: |%4.6X| |%4.6X| |%4.6X|\n", 0x2au, 0x123u, 0x7ffu);
+	printf("HPU4: bonus:%d VS org %d\n\n", bonus, org);
+
+	// WIDTH + PRECISION - precision > width, len >= precision
+	printf("WIDTH + PRECISION - precision > width, len >= precision (UPP)\n");
+	org = printf("HPU5: |%4.6X| |%4.6X| |%4.6X|\n", 0x123456u, 0xffffffu, 0xabcdefu);
+	bonus = ft_printf_bonus("HPU5: |%4.6X| |%4.6X| |%4.6X|\n", 0x123456u, 0xffffffu, 0xabcdefu);
+	printf("HPU5: bonus:%d VS org %d\n\n", bonus, org);
+
+	// WIDTH + PRECISION - width == precision
+	printf("WIDTH + PRECISION - width == precision (UPP)\n");
+	org = printf("HPU6: |%6.6X| |%6.6X| |%6.6X|\n", 0x1u, 0x123u, 0x123456u);
+	bonus = ft_printf_bonus("HPU6: |%6.6X| |%6.6X| |%6.6X|\n", 0x1u, 0x123u, 0x123456u);
+	printf("HPU6: bonus:%d VS org %d\n\n", bonus, org);
+
+	// WIDTH + PRECISION - precision = 0 (zero vs non-zero)
+	printf("WIDTH + PRECISION - precision = 0 (zero vs non-zero) (UPP)\n");
+	org = printf("HPU7: |%8.0X| |%8.0X| |%8.0X|\n", 0u, 0x2au, 0u);
+	bonus = ft_printf_bonus("HPU7: |%8.0X| |%8.0X| |%8.0X|\n", 0u, 0x2au, 0u);
+	printf("HPU7: bonus:%d VS org %d\n\n", bonus, org);
+
+	// WIDTH + PRECISION - width < len
+	printf("WIDTH + PRECISION - width < len (UPP)\n");
+	org = printf("HPU8: |%4.2X| |%4.4X| |%4.6X|\n", 0x1234u, 0x1234u, 0x1234u);
+	bonus = ft_printf_bonus("HPU8: |%4.2X| |%4.4X| |%4.6X|\n", 0x1234u, 0x1234u, 0x1234u);
+	printf("HPU8: bonus:%d VS org %d\n\n", bonus, org);
+
+	// WIDTH + PRECISION - mixed values (incl. large)
+	printf("WIDTH + PRECISION - mixed values (incl. large) (UPP)\n");
+	org = printf("HPU9: |%10.8X| |%10.8X| |%10.8X|\n",
+		0u, 42u, 0xffffffffu);
+	bonus = ft_printf_bonus("HPU9: |%10.8X| |%10.8X| |%10.8X|\n",
+		0u, 42u, 0xffffffffu);
+	printf("HPU9: bonus:%d VS org %d\n\n", bonus, org);
+
+	// WIDTH + PRECISION - all zeros, precision = 0
+	printf("WIDTH + PRECISION - all zeros, precision = 0 (UPP)\n");
+	org = printf("HPU10: |%1.0X| |%3.0X| |%5.0X|\n", 0u, 0u, 0u);
+	bonus = ft_printf_bonus("HPU10: |%1.0X| |%3.0X| |%5.0X|\n", 0u, 0u, 0u);
+	printf("HPU10: bonus:%d VS org %d\n\n", bonus, org);
+
+	// WIDTH + PRECISION - very large precision
+	printf("WIDTH + PRECISION - very large precision (UPP)\n");
+	org = printf("HPU11: |%5.20X| |%5.20X| |%5.20X|\n", 1u, 42u, 0xffffu);
+	bonus = ft_printf_bonus("HPU11: |%5.20X| |%5.20X| |%5.20X|\n", 1u, 42u, 0xffffu);
+	printf("HPU11: bonus:%d VS org %d\n\n", bonus, org);
+
+	// WIDTH + PRECISION - width == len, precision < len
+	printf("WIDTH + PRECISION - width == len, precision < len (UPP)\n");
+	org = printf("HPU12: |%4.2X| |%4.3X| |%4.1X|\n", 0x1234u, 0x1234u, 0x1234u);
+	bonus = ft_printf_bonus("HPU12: |%4.2X| |%4.3X| |%4.1X|\n", 0x1234u, 0x1234u, 0x1234u);
+	printf("HPU12: bonus:%d VS org %d\n\n", bonus, org);
+
+	// WIDTH + PRECISION - boundary values (hex digit changes)
+	printf("WIDTH + PRECISION - boundary values (UPP)\n");
+	org = printf("HPU13: |%4.2X| |%4.2X| |%4.2X| |%4.2X|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	bonus = ft_printf_bonus("HPU13: |%4.2X| |%4.2X| |%4.2X| |%4.2X|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	printf("HPU13: bonus:%d VS org %d\n\n", bonus, org);
+}
+
+int main(void)
+{
+	int	org;
+	int	bonus;
+
+
+	// width > precision < len(value)
+	printf("WIDTH + PRECISION - width > precision < len\n");
+	org = printf("HP3: |%8.3x| |%8.3x| |%8.3x|\n", 0x12345, 0xabcdef, 0xfffff);
+	bonus = ft_printf_bonus("HP3: |%8.3x| |%8.3x| |%8.3x|\n", 0x12345, 0xabcdef, 0xfffff);
+	printf("bonus:%d VS org %d\n\n", bonus, org);
+
+	// precision > width, precision > len(value)
+	printf("WIDTH + PRECISION - precision > width, precision > len\n");
+	org = printf("HP4: |%4.6x| |%4.6x| |%4.6x|\n", 0x2a, 0x123, 0x7ff);
+	bonus = ft_printf_bonus("HP4: |%4.6x| |%4.6x| |%4.6x|\n", 0x2a, 0x123, 0x7ff);
+	printf("bonus:%d VS org %d\n\n", bonus, org);
+
+	// precision > width, len(value) already big
+	printf("WIDTH + PRECISION - precision > width, len >= precision\n");
+	org = printf("HP5: |%4.6x| |%4.6x| |%4.6x|\n", 0x123456, 0xffffff, 0xabcdef);
+	bonus = ft_printf_bonus("HP5: |%4.6x| |%4.6x| |%4.6x|\n", 0x123456, 0xffffff, 0xabcdef);
+	printf("bonus:%d VS org %d\n\n", bonus, org);
+
+	// width == precision
+	printf("WIDTH + PRECISION - width == precision\n");
+	org = printf("HP6: |%6.6x| |%6.6x| |%6.6x|\n", 0x1, 0x123, 0x123456);
+	bonus = ft_printf_bonus("HP6: |%6.6x| |%6.6x| |%6.6x|\n", 0x1, 0x123, 0x123456);
+	printf("bonus:%d VS org %d\n\n", bonus, org);
+
+	// precision = 0, value 0 and non-zero
+	printf("WIDTH + PRECISION - precision = 0 (zero vs non-zero)\n");
+	org = printf("HP7: |%8.0x| |%8.0x| |%8.0x|\n", 0u, 0x2a, 0u);
+	bonus = ft_printf_bonus("HP7: |%8.0x| |%8.0x| |%8.0x|\n", 0u, 0x2a, 0u);
+	printf("bonus:%d VS org %d\n\n", bonus, org);
+
+	// width < len(value), various precisions
+	printf("WIDTH + PRECISION - width < len\n");
+	org = printf("HP8: |%4.2x| |%4.4x| |%4.6x|\n", 0x1234, 0x1234, 0x1234);
+	bonus = ft_printf_bonus("HP8: |%4.2x| |%4.4x| |%4.6x|\n", 0x1234, 0x1234, 0x1234);
+	printf("bonus:%d VS org %d\n\n", bonus, org);
+
+	// mixed values including "large" ones
+	printf("WIDTH + PRECISION - mixed values (incl. large)\n");
+	org = printf("HP9: |%10.8x| |%10.8x| |%10.8x|\n",
+		0u, 42u, 0xffffffffu);
+	bonus = ft_printf_bonus("HP9: |%10.8x| |%10.8x| |%10.8x|\n",
+		0u, 42u, 0xffffffffu);
+	printf("bonus:%d VS org %d\n\n", bonus, org);
+
+    	/* WIDTH + PRECISION - all zeros with precision = 0 */
+	printf("WIDTH + PRECISION - all zeros, precision = 0\n");
+	org = printf("HP10: |%1.0x| |%3.0x| |%5.0x|\n", 0u, 0u, 0u);
+	bonus = ft_printf_bonus("HP10: |%1.0x| |%3.0x| |%5.0x|\n", 0u, 0u, 0u);
+	printf("HP10: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* WIDTH + PRECISION - very large precision (stress zero padding) */
+	printf("WIDTH + PRECISION - very large precision\n");
+	org = printf("HP11: |%5.20x| |%5.20x| |%5.20x|\n", 1u, 42u, 0xffffu);
+	bonus = ft_printf_bonus("HP11: |%5.20x| |%5.20x| |%5.20x|\n", 1u, 42u, 0xffffu);
+	printf("HP11: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* WIDTH + PRECISION - width == len(value), precision < len(value) */
+	printf("WIDTH + PRECISION - width == len, precision < len\n");
+	// 0x1234 = "1234" (len 4)
+	org = printf("HP12: |%4.2x| |%4.3x| |%4.1x|\n", 0x1234u, 0x1234u, 0x1234u);
+	bonus = ft_printf_bonus("HP12: |%4.2x| |%4.3x| |%4.1x|\n", 0x1234u, 0x1234u, 0x1234u);
+	printf("HP12: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* WIDTH + PRECISION - values around hex digit boundaries (0xF, 0x10, 0xFF, 0x100, ...) */
+	printf("WIDTH + PRECISION - boundary values (hex digit changes)\n");
+	org = printf("HP13: |%4.2x| |%4.2x| |%4.2x| |%4.2x|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	bonus = ft_printf_bonus("HP13: |%4.2x| |%4.2x| |%4.2x| |%4.2x|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	printf("HP13: bonus:%d VS org %d\n\n", bonus, org);
+
+    	// WIDTH + PRECISION - boundary values (hex digit changes)
+	printf("WIDTH + PRECISION - boundary values (UPP)\n");
+	org = printf("HPU13: |%4.2X| |%4.2X| |%4.2X| |%4.2X|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	bonus = ft_printf_bonus("HPU13: |%4.2X| |%4.2X| |%4.2X| |%4.2X|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	printf("HPU13: bonus:%d VS org %d\n\n", bonus, org);
+
+    test_width_precision_upper_hex();
+	return (0);
+}
