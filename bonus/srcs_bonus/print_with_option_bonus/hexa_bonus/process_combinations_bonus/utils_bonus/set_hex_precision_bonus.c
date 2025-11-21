@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 21:22:19 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/20 22:45:03 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/21 21:46:29 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@
 // sets amount of zero padding for lowercase hex
 void	set_amount_for_precision_low_hex(t_data *data)
 {
-	printf("LOWheX LeN :%zu\n", data->spec.low_hex.len);
 	if (data->opt_format.precision.value >= data->spec.low_hex.len)
 		data->opt_format.precision.print_amount
 			= data->opt_format.precision.value

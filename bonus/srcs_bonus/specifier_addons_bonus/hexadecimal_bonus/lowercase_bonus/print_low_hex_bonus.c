@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 21:17:45 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/20 22:33:24 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/21 22:10:40 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,8 @@ void	fill_low_hex_buffer(t_data *data)
 	while (n > 0)
 	{
 		idx = (n % HEXA_BASE);
-		data->spec.low_hex.print_buffer[data->spec.low_hex.pidx++] = HEXA_LOWER[idx];
+		data->spec.low_hex.print_buffer[data->spec.low_hex.pidx++]
+			= HEXA_LOWER[idx];
 		n = n / HEXA_BASE;
 	}
 	data->spec.low_hex.len = data->spec.low_hex.pidx;

@@ -58,8 +58,8 @@ int main(void)
     // int a = ft_printf_bonus("%5x, %x, %24x, %15x, %10x\n", 0, 444, 4214, 555, 333);
     // int a = ft_printf_bonus("%s - %-i, %d, %15d, %24d, %15d, %22d, %+4.2i, %55c, %c, %6x, %x, %15x \n" ,"qwrijqw$!@$eru",666, 0, 444, 4214, 555, 333, 514,15, 'v', 'e', 15, 4444124);
     // int b = printf("%s - %-i, %d, %15d, %24d, %15d, %22d, %+4.2i, %55c, %c, %6x, %x, %15x \n","qwrijqw$!@$eru",666, 0, 444, 4214, 555, 333, 514,15, 'v', 'e', 15, 4444124);
-    int a = ft_printf_bonus("%115.Xs\n", 0);
-    int b = printf("%115.Xs\n", 0);
+    int a = ft_printf_bonus("%Xs\n", 3330);
+    int b = printf("%Xs\n", 3330);
 
 
     // int b = printf("%d, %15d, %24d, %15d, %22d\n", 0, 444, 4214, 555, 333);

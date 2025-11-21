@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 21:34:02 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/20 22:33:31 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/21 22:10:29 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,8 @@ void	fill_upp_hex_buffer(t_data *data)
 	while (n > 0)
 	{
 		idx = (n % HEXA_BASE);
-		data->spec.upp_hex.print_buffer[data->spec.upp_hex.pidx++] = HEXA_UPPER[idx];
+		data->spec.upp_hex.print_buffer[data->spec.upp_hex.pidx++]
+			= HEXA_UPPER[idx];
 		n = n / HEXA_BASE;
 	}
 	data->spec.upp_hex.len = data->spec.upp_hex.pidx;

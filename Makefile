@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/20 20:58:00 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/21 22:06:14 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -188,6 +188,8 @@ FT_PRINTF_BONUS_FILES 		:= \
 												$(BONUS_PROCESS_DEC_UTILS_DIR)set_dec_width_bonus.c \
 										$(BONUS_OP_HEX_DIR)print_hex_bonus.c \
 											$(BONUS_OP_LOW_HEX_DIR)print_low_hex_bonus.c \
+											$(BONUS_OP_HEX_UTILS_DIR)set_amount_for_width_low_hex_bonus.c \
+											$(BONUS_OP_HEX_UTILS_DIR)set_amount_for_width_upp_hex_bonus.c \
 											$(BONUS_OP_HEX_UTILS_DIR)set_hex_precision_bonus.c \
 											$(BONUS_OP_HEX_UTILS_DIR)set_hex_width_bonus.c \
 											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_combinations_bonus.c \
