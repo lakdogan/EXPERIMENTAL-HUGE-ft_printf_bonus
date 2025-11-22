@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/22 21:35:58 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/22 22:01:36 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -85,6 +85,9 @@ BONUS_PROCESS_DEC_UTILS_DIR	:=	$(BONUS_PROCESS_DEC_COMB_DIR)utils_bonus/
 BONUS_OP_HEX_DIR			:=	$(BONUS_PRINT_WITH_OPTIONS_DIR)hexa_bonus/
 BONUS_PROCESS_HEX_COMB_DIR	:=	$(BONUS_OP_HEX_DIR)process_combinations_bonus/
 BONUS_OP_HEX_UTILS_DIR		:=	$(BONUS_PROCESS_HEX_COMB_DIR)utils_bonus/
+
+BONUS_OP_LITERAL_DIR		:=	$(BONUS_PRINT_WITH_OPTIONS_DIR)literal_bonus/
+BONUS_PROCESS_LIT_COMB_DIR	:=	$(BONUS_OP_LITERAL_DIR)process_combinations_bonus/
 	
 BONUS_OPTIONS_DIR			:=	$(BONUS_SRCS_DIR)options_bonus/
 BONUS_COMBINATIONS_DIR		:=	$(BONUS_OPTIONS_DIR)combinations_bonus/
@@ -203,6 +206,8 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_precision_bonus.c \
 											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_zero_width_bonus.c \
 											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_zero_width_hash_bonus.c \
+										$(BONUS_OP_LITERAL_DIR)print_literal_bonus.c \
+											$(BONUS_PROCESS_LIT_COMB_DIR)process_literal_combinations_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)check_all_specifiers_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)init_spec_ds_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)validate_specifier_bonus.c \
