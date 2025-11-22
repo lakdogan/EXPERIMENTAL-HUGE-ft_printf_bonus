@@ -1425,9 +1425,95 @@ static void test_suite_for_hex(void)
 	test_hex_stress();
 }
 
+static void	test_percent_literal_all_options(void)
+{
+	int	org;
+	int	bonus;
+
+	printf("============================================================\n");
+	printf("==============  PERCENT LITERAL (%%) STRESS  ================\n");
+	printf("============================================================\n\n");
+
+	/* 1) Einfaches '%%' */
+	printf("P1: plain %%\n");
+	org = printf("P1: |%%|\n");
+	bonus = ft_printf_bonus("P1: |%%|\n");
+	printf("P1: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 2) Mehrere %% in einer Zeile */
+	printf("P2: multiple %% in one format\n");
+	org = printf("P2: |%%%%| |%%test%%| |ABC%%%%DEF|\n");
+	bonus = ft_printf_bonus("P2: |%%%%| |%%test%%| |ABC%%%%DEF|\n");
+	printf("P2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 3) Nur width */
+	printf("P3: width only\n");
+	org = printf("P3: |%5%%| |%1%%| |%10%%|\n");
+	bonus = ft_printf_bonus("P3: |%5%%| |%1%%| |%10%%|\n");
+	printf("P3: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 4) Minus + width */
+	printf("P4: minus + width\n");
+	org = printf("P4: |%-5%%| |%-1%%| |%-10%%|\n");
+	bonus = ft_printf_bonus("P4: |%-5%%| |%-1%%| |%-10%%|\n");
+	printf("P4: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 5) Zero + width */
+	printf("P5: zero + width\n");
+	org = printf("P5: |%05%%| |%01%%| |%010%%|\n");
+	bonus = ft_printf_bonus("P5: |%05%%| |%01%%| |%010%%|\n");
+	printf("P5: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 6) Minus + zero + width (0 muss von printf ignoriert werden) */
+	printf("P6: minus + zero + width (0 ignored)\n");
+	org = printf("P6: |%-05%%| |%-010%%| |%-02%%|\n");
+	bonus = ft_printf_bonus("P6: |%-05%%| |%-010%%| |%-02%%|\n");
+	printf("P6: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 7) Space / Plus / Hash – werden bei %% ignoriert */
+	printf("P7: #, +, space with %% (should be ignored)\n");
+	org = printf("P7: |%#%%| |%+%%| |% %%|\n");
+	bonus = ft_printf_bonus("P7: |%#%%| |%+%%| |% %%|\n");
+	printf("P7: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 8) Kombination aus Flags: - + # 0 space + width */
+	printf("P8: crazy flag combos\n");
+	org = printf("P8: |%-#0 5%%| |%+#05%%| |%- 10%%|\n");
+	bonus = ft_printf_bonus("P8: |%-#0 5%%| |%+#05%%| |%- 10%%|\n");
+	printf("P8: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 9) Width mit Text davor/dahinter */
+	printf("P9: width with surrounding text\n");
+	org = printf("P9: |XXX%5%%YYY| |A%-5%%B| |__%10%%__|\n");
+	bonus = ft_printf_bonus("P9: |XXX%5%%YYY| |A%-5%%B| |__%10%%__|\n");
+	printf("P9: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 10) „Pseudo-Precision“ – printf akzeptiert oft %.x bei %% und ignoriert es */
+	printf("P10: precision with %% (implementation-defined, but glibc ignores)\n");
+	org = printf("P10: |%.0%%| |%.1%%| |%5.3%%| |%-5.3%%| |%05.3%%|\n");
+	bonus = ft_printf_bonus("P10: |%.0%%| |%.1%%| |%5.3%%| |%-5.3%%| |%05.3%%|\n");
+	printf("P10: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 11) Kombos width + precision + Flags */
+	printf("P11: flags + width + precision mix\n");
+	org = printf("P11: |%-#08.3%%| |%+05.2%%| |%- 10.4%%|\n");
+	bonus = ft_printf_bonus("P11: |%-#08.3%%| |%+05.2%%| |%- 10.4%%|\n");
+	printf("P11: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 12) Extreme width */
+	printf("P12: big width\n");
+	org = printf("P12: |%20%%| |%-20%%| |%020%%|\n");
+	bonus = ft_printf_bonus("P12: |%20%%| |%-20%%| |%020%%|\n");
+	printf("P12: bonus:%d VS org %d\n\n", bonus, org);
+
+	printf("==============  END OF PERCENT STRESS TEST  =================\n\n");
+}
+
+
 int main(void)
 {
-	test_suite_for_hex();
+	// test_suite_for_hex();
+	test_percent_literal_all_options();
 
 	return (0);
 }

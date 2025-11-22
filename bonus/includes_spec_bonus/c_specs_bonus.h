@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:50:24 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 20:11:54 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/22 22:21:45 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,5 +20,7 @@
 # include "string_bonus/c_string_bonus.h"
 # include "unsigned_int_bonus/c_unsigned_int_bonus.h"
 # include "upp_hex_bonus/c_upp_hex_bonus.h"
+
+# define LITERAL_LENGTH 1
 
 #endif

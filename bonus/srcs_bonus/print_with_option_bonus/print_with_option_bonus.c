@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 19:23:06 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 22:08:55 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/22 22:11:20 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,5 +28,8 @@ void	print_with_options(t_data *data)
 	if (data->specifier.type == LOWERCASE_HEX
 		|| data->specifier.type == UPPERCASE_HEX)
 		if (print_hex_with_options(data))
+			return ;
+	if (data->specifier.type == LITERAL)
+		if (print_literal_with_options(data))
 			return ;
 }
