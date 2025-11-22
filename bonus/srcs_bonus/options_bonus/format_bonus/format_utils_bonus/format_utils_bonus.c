@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 13:21:23 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/11 20:02:09 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/22 21:22:43 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,8 @@ bool	is_precision_indicator(t_data *data)
 	if (*data->format == PRECISION_SPECIFIER)
 	{
 		set_precision_active(data);
+		if (zero_is_active(data))
+			deactivate_zero(data);
 		return (true);
 	}
 	return (false);

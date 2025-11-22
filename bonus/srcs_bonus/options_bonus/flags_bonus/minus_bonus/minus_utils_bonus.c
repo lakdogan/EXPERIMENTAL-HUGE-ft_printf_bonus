@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 22:27:04 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:35:09 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/22 21:25:26 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,8 @@ void	validate_minus(t_data *data)
 	if (*data->format == MINUS_FLAG)
 	{
 		set_minus_active(data);
+		if (zero_is_active(data))
+			deactivate_zero(data);
 		increment_format_string(data);
 		validate_flags(data);
 	}

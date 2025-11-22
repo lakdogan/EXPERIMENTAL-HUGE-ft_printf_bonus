@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 20:34:43 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/20 20:52:28 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/22 21:13:50 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,8 @@ void	print_upp_hex_prefix(t_data *data)
 // handles '#' flag for lowercase hex without width/precision
 static void	process_low_hex_hash(t_data *data)
 {
-	print_low_hex_prefix(data);
+	if (data->spec.low_hex.value != ZERO_VALUE)
+		print_low_hex_prefix(data);
 	deactivate_hashtag(data);
 	set_options_are_processed(data);
 	process_low_hex(data);
@@ -48,7 +49,8 @@ static void	process_low_hex_hash(t_data *data)
 // handles '#' flag for uppercase hex without width/precision
 static void	process_upp_hex_hash(t_data *data)
 {
-	print_upp_hex_prefix(data);
+	if (data->spec.upp_hex.value != ZERO_VALUE)
+		print_upp_hex_prefix(data);
 	deactivate_hashtag(data);
 	set_options_are_processed(data);
 	process_upp_hex(data);
