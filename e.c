@@ -610,6 +610,119 @@ static void	test_zero_width_uppercase_hex(void)
 	printf("ZWU7: bonus:%d VS org %d\n\n", bonus, org);
 }
 
+static void	test_minus_width_lowercase_hex(void)
+{
+	int	org;
+	int	bonus;
+
+	printf("=========== MINUS + WIDTH ONLY (%%-x) TESTS (lowercase) ===========\n\n");
+
+	// MINUS + WIDTH - width > len
+	printf("MINUS + WIDTH - width > len (LOW)\n");
+	org = printf("MW1: |%-8x| |%-8x| |%-8x|\n", 0x2au, 0x123u, 0x7ffu);
+	bonus = ft_printf_bonus("MW1: |%-8x| |%-8x| |%-8x|\n", 0x2au, 0x123u, 0x7ffu);
+	printf("MW1: bonus:%d VS org %d\n\n", bonus, org);
+
+	// MINUS + WIDTH - verschiedene widths
+	printf("MINUS + WIDTH - various widths (LOW)\n");
+	org = printf("MW2: |%-3x| |%-5x| |%-9x|\n", 0x2au, 0x2au, 0x2au);
+	bonus = ft_printf_bonus("MW2: |%-3x| |%-5x| |%-9x|\n", 0x2au, 0x2au, 0x2au);
+	printf("MW2: bonus:%d VS org %d\n\n", bonus, org);
+
+	// MINUS + WIDTH - width < len
+	printf("MINUS + WIDTH - width < len (LOW)\n");
+	org = printf("MW3: |%-3x| |%-4x| |%-5x|\n", 0x1234u, 0x12345u, 0xfffffu);
+	bonus = ft_printf_bonus("MW3: |%-3x| |%-4x| |%-5x|\n", 0x1234u, 0x12345u, 0xfffffu);
+	printf("MW3: bonus:%d VS org %d\n\n", bonus, org);
+
+	// MINUS + WIDTH - value == 0
+	printf("MINUS + WIDTH - value == 0 (LOW)\n");
+	org = printf("MW4: |%-1x| |%-4x| |%-8x|\n", 0u, 0u, 0u);
+	bonus = ft_printf_bonus("MW4: |%-1x| |%-4x| |%-8x|\n", 0u, 0u, 0u);
+	printf("MW4: bonus:%d VS org %d\n\n", bonus, org);
+
+	// MINUS + WIDTH - mixed values
+	printf("MINUS + WIDTH - mixed values (LOW)\n");
+	org = printf("MW5: |%-10x| |%-10x| |%-10x|\n",
+		0u, 42u, 0xffffffffu);
+	bonus = ft_printf_bonus("MW5: |%-10x| |%-10x| |%-10x|\n",
+		0u, 42u, 0xffffffffu);
+	printf("MW5: bonus:%d VS org %d\n\n", bonus, org);
+
+	// MINUS + WIDTH - boundary values
+	printf("MINUS + WIDTH - boundary values (LOW)\n");
+	org = printf("MW6: |%-6x| |%-6x| |%-6x| |%-6x|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	bonus = ft_printf_bonus("MW6: |%-6x| |%-6x| |%-6x| |%-6x|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	printf("MW6: bonus:%d VS org %d\n\n", bonus, org);
+
+	// MINUS + WIDTH - big width
+	printf("MINUS + WIDTH - big width (LOW)\n");
+	org = printf("MW7: |%-20x| |%-20x| |%-20x|\n",
+		1u, 0x1234u, 0xabcdefu);
+	bonus = ft_printf_bonus("MW7: |%-20x| |%-20x| |%-20x|\n",
+		1u, 0x1234u, 0xabcdefu);
+	printf("MW7: bonus:%d VS org %d\n\n", bonus, org);
+}
+
+static void	test_minus_width_uppercase_hex(void)
+{
+	int	org;
+	int	bonus;
+
+	printf("=========== MINUS + WIDTH ONLY (%%-X) TESTS (UPPERCASE) ===========\n\n");
+
+	// MINUS + WIDTH - width > len
+	printf("MINUS + WIDTH - width > len (UPP)\n");
+	org = printf("MWU1: |%-8X| |%-8X| |%-8X|\n", 0x2au, 0x123u, 0x7ffu);
+	bonus = ft_printf_bonus("MWU1: |%-8X| |%-8X| |%-8X|\n", 0x2au, 0x123u, 0x7ffu);
+	printf("MWU1: bonus:%d VS org %d\n\n", bonus, org);
+
+	// MINUS + WIDTH - various widths
+	printf("MINUS + WIDTH - various widths (UPP)\n");
+	org = printf("MWU2: |%-3X| |%-5X| |%-9X|\n", 0x2au, 0x2au, 0x2au);
+	bonus = ft_printf_bonus("MWU2: |%-3X| |%-5X| |%-9X|\n", 0x2au, 0x2au, 0x2au);
+	printf("MWU2: bonus:%d VS org %d\n\n", bonus, org);
+
+	// MINUS + WIDTH - width < len
+	printf("MINUS + WIDTH - width < len (UPP)\n");
+	org = printf("MWU3: |%-3X| |%-4X| |%-5X|\n", 0x1234u, 0x12345u, 0xfffffu);
+	bonus = ft_printf_bonus("MWU3: |%-3X| |%-4X| |%-5X|\n", 0x1234u, 0x12345u, 0xfffffu);
+	printf("MWU3: bonus:%d VS org %d\n\n", bonus, org);
+
+	// MINUS + WIDTH - value == 0
+	printf("MINUS + WIDTH - value == 0 (UPP)\n");
+	org = printf("MWU4: |%-1X| |%-4X| |%-8X|\n", 0u, 0u, 0u);
+	bonus = ft_printf_bonus("MWU4: |%-1X| |%-4X| |%-8X|\n", 0u, 0u, 0u);
+	printf("MWU4: bonus:%d VS org %d\n\n", bonus, org);
+
+	// MINUS + WIDTH - mixed values
+	printf("MINUS + WIDTH - mixed values (UPP)\n");
+	org = printf("MWU5: |%-10X| |%-10X| |%-10X|\n",
+		0u, 42u, 0xffffffffu);
+	bonus = ft_printf_bonus("MWU5: |%-10X| |%-10X| |%-10X|\n",
+		0u, 42u, 0xffffffffu);
+	printf("MWU5: bonus:%d VS org %d\n\n", bonus, org);
+
+	// MINUS + WIDTH - boundary values
+	printf("MINUS + WIDTH - boundary values (UPP)\n");
+	org = printf("MWU6: |%-6X| |%-6X| |%-6X| |%-6X|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	bonus = ft_printf_bonus("MWU6: |%-6X| |%-6X| |%-6X| |%-6X|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	printf("MWU6: bonus:%d VS org %d\n\n", bonus, org);
+
+	// MINUS + WIDTH - big width
+	printf("MINUS + WIDTH - big width (UPP)\n");
+	org = printf("MWU7: |%-20X| |%-20X| |%-20X|\n",
+		1u, 0x1234u, 0xABCDEFu);
+	bonus = ft_printf_bonus("MWU7: |%-20X| |%-20X| |%-20X|\n",
+		1u, 0x1234u, 0xABCDEFu);
+	printf("MWU7: bonus:%d VS org %d\n\n", bonus, org);
+}
+
+
 int main(void)
 {
 
@@ -627,5 +740,8 @@ int main(void)
 
 	test_zero_width_lowercase_hex();
 	test_zero_width_uppercase_hex();
+
+	test_minus_width_lowercase_hex();
+	test_minus_width_uppercase_hex();
 	return (0);
 }
