@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/22 20:09:27 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/22 20:34:55 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -199,6 +199,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_hash_width_precision_bonus.c \
 											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_minus_width_bonus.c \
 											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_minus_width_precision_bonus.c \
+											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_minush_hash_width.c \
 											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_width_bonus.c \
 											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_width_precision_bonus.c \
 											$(BONUS_PROCESS_HEX_COMB_DIR)process_hex_precision_bonus.c \

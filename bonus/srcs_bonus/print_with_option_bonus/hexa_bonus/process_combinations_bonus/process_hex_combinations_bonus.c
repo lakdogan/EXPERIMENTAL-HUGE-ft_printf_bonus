@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 20:04:36 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/22 20:08:24 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/22 20:47:40 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,10 +30,10 @@ static void	process_combinations_b(t_data *data)
 		process_hex_minus_width_precision(data);
 	else if (only_hash_width_precision(data))
     	process_hex_hash_width_precision(data);
-	// else if (only_minus_hash_width(data))
-    // 	process_hex_minus_hash_width(data);
-	// else if (only_minus_hash_width_precision(data))
-    // 	process_hex_minus_hash_width_precision(data);
+	else if (only_minus_hash_width(data))
+    	process_hex_minus_hash_width(data);
+	else if (only_minus_hash_width_precision(data))
+    	process_hex_minus_hash_width_precision(data);
 }
 
 // top-level dispatcher for all hex formatting combinations
