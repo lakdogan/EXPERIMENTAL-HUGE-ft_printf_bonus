@@ -1098,9 +1098,300 @@ static void	test_minus_hash_width_uppercase_hex(void)
 	printf("MHWU7: bonus:%d VS org %d\n\n", bonus, org);
 }
 
-int main(void)
+static void	test_minus_hash_width_precision_lowercase_hex(void)
 {
+	int	org;
+	int	bonus;
 
+	printf("=========== MINUS + HASH + WIDTH + PRECISION (%%-#w.px) TESTS (lowercase) ===========\n\n");
+
+	// - # w p: width > precision > len
+	printf("MHWP1: width > precision > len (LOW)\n");
+	org = printf("MHWP1: |%-#8.4x| |%-#8.4x| |%-#10.6x|\n", 0x2a, 0x123, 0x7ff);
+	bonus = ft_printf_bonus("MHWP1: |%-#8.4x| |%-#8.4x| |%-#10.6x|\n", 0x2a, 0x123, 0x7ff);
+	printf("MHWP1: bonus:%d VS org %d\n\n", bonus, org);
+
+	// precision > width (precision dominates)
+	printf("MHWP2: precision > width (LOW)\n");
+	org = printf("MHWP2: |%-#4.8x| |%-#3.6x| |%-#2.5x|\n", 0x2a, 0x123, 0x7ff);
+	bonus = ft_printf_bonus("MHWP2: |%-#4.8x| |%-#3.6x| |%-#2.5x|\n", 0x2a, 0x123, 0x7ff);
+	printf("MHWP2: bonus:%d VS org %d\n\n", bonus, org);
+
+	// len >= precision, width bigger
+	printf("MHWP3: len >= precision (LOW)\n");
+	org = printf("MHWP3: |%-#10.4x| |%-#10.4x| |%-#10.4x|\n", 0x1234, 0x12345, 0xfffff);
+	bonus = ft_printf_bonus("MHWP3: |%-#10.4x| |%-#10.4x| |%-#10.4x|\n", 0x1234, 0x12345, 0xfffff);
+	printf("MHWP3: bonus:%d VS org %d\n\n", bonus, org);
+
+	// width == precision
+	printf("MHWP4: width == precision (LOW)\n");
+	org = printf("MHWP4: |%-#6.6x| |%-#6.6x| |%-#6.6x|\n", 1, 0x123, 0x123456);
+	bonus = ft_printf_bonus("MHWP4: |%-#6.6x| |%-#6.6x| |%-#6.6x|\n", 1, 0x123, 0x123456);
+	printf("MHWP4: bonus:%d VS org %d\n\n", bonus, org);
+
+	// precision = 0 → value 0 prints NOTHING (except width), no prefix
+	printf("MHWP5: precision = 0 (zero vs non-zero, LOW)\n");
+	org = printf("MHWP5: |%-#8.0x| |%-#8.0x| |%-#8.0x|\n", 0, 0x2a, 0);
+	bonus = ft_printf_bonus("MHWP5: |%-#8.0x| |%-#8.0x| |%-#8.0x|\n", 0, 0x2a, 0);
+	printf("MHWP5: bonus:%d VS org %d\n\n", bonus, org);
+
+	// width < len
+	printf("MHWP6: width < len (LOW)\n");
+	org = printf("MHWP6: |%-#4.2x| |%-#4.4x| |%-#4.6x|\n", 0x1234, 0x1234, 0x1234);
+	bonus = ft_printf_bonus("MHWP6: |%-#4.2x| |%-#4.4x| |%-#4.6x|\n", 0x1234, 0x1234, 0x1234);
+	printf("MHWP6: bonus:%d VS org %d\n\n", bonus, org);
+
+	// mixed values including max unsigned
+	printf("MHWP7: mixed values (LOW)\n");
+	org = printf("MHWP7: |%-#10.8x| |%-#10.8x| |%-#10.8x|\n", 0, 42, 0xffffffff);
+	bonus = ft_printf_bonus("MHWP7: |%-#10.8x| |%-#10.8x| |%-#10.8x|\n", 0, 42, 0xffffffff);
+	printf("MHWP7: bonus:%d VS org %d\n\n", bonus, org);
+
+	// boundary values (0xF, 0x10, 0xFF, 0x100…)
+	printf("MHWP8: boundary values (LOW)\n");
+	org = printf("MHWP8: |%-#6.2x| |%-#6.2x| |%-#6.2x| |%-#6.3x|\n",
+		0x0f, 0x10, 0xff, 0x100);
+	bonus = ft_printf_bonus("MHWP8: |%-#6.2x| |%-#6.2x| |%-#6.2x| |%-#6.3x|\n",
+		0x0f, 0x10, 0xff, 0x100);
+	printf("MHWP8: bonus:%d VS org %d\n\n", bonus, org);
+
+	// very large precision test
+	printf("MHWP9: very large precision (LOW)\n");
+	org = printf("MHWP9: |%-#5.20x| |%-#5.20x| |%-#5.20x|\n", 1u, 42u, 0xffffu);
+	bonus = ft_printf_bonus("MHWP9: |%-#5.20x| |%-#5.20x| |%-#5.20x|\n", 1u, 42u, 0xffffu);
+	printf("MHWP9: bonus:%d VS org %d\n\n", bonus, org);
+}
+
+static void	test_minus_hash_width_precision_uppercase_hex(void)
+{
+	int	org;
+	int	bonus;
+
+	printf("=========== MINUS + HASH + WIDTH + PRECISION (%%-#w.pX) TESTS (UPPERCASE) ===========\n\n");
+
+	// width > precision > len
+	printf("MHWPX1: width > precision > len (UPP)\n");
+	org = printf("MHWPX1: |%-#8.4X| |%-#8.4X| |%-#10.6X|\n", 0x2a, 0x123, 0x7ff);
+	bonus = ft_printf_bonus("MHWPX1: |%-#8.4X| |%-#8.4X| |%-#10.6X|\n", 0x2a, 0x123, 0x7ff);
+	printf("MHWPX1: bonus:%d VS org %d\n\n", bonus, org);
+
+	// precision > width
+	printf("MHWPX2: precision > width (UPP)\n");
+	org = printf("MHWPX2: |%-#4.8X| |%-#3.6X| |%-#2.5X|\n", 0x2a, 0x123, 0x7ff);
+	bonus = ft_printf_bonus("MHWPX2: |%-#4.8X| |%-#3.6X| |%-#2.5X|\n", 0x2a, 0x123, 0x7ff);
+	printf("MHWPX2: bonus:%d VS org %d\n\n", bonus, org);
+
+	// len >= precision
+	printf("MHWPX3: len >= precision (UPP)\n");
+	org = printf("MHWPX3: |%-#10.4X| |%-#10.4X| |%-#10.4X|\n", 0x1234, 0x12345, 0xfffff);
+	bonus = ft_printf_bonus("MHWPX3: |%-#10.4X| |%-#10.4X| |%-#10.4X|\n", 0x1234, 0x12345, 0xfffff);
+	printf("MHWPX3: bonus:%d VS org %d\n\n", bonus, org);
+
+	// width == precision
+	printf("MHWPX4: width == precision (UPP)\n");
+	org = printf("MHWPX4: |%-#6.6X| |%-#6.6X| |%-#6.6X|\n", 1, 0x123, 0x123456);
+	bonus = ft_printf_bonus("MHWPX4: |%-#6.6X| |%-#6.6X| |%-#6.6X|\n", 1, 0x123, 0x123456);
+	printf("MHWPX4: bonus:%d VS org %d\n\n", bonus, org);
+
+	// precision = 0
+	printf("MHWPX5: precision = 0 (zero vs non-zero, UPP)\n");
+	org = printf("MHWPX5: |%-#8.0X| |%-#8.0X| |%-#8.0X|\n", 0, 0x2a, 0);
+	bonus = ft_printf_bonus("MHWPX5: |%-#8.0X| |%-#8.0X| |%-#8.0X|\n", 0, 0x2a, 0);
+	printf("MHWPX5: bonus:%d VS org %d\n\n", bonus, org);
+
+	// width < len
+	printf("MHWPX6: width < len (UPP)\n");
+	org = printf("MHWPX6: |%-#4.2X| |%-#4.4X| |%-#4.6X|\n", 0x1234, 0x1234, 0x1234);
+	bonus = ft_printf_bonus("MHWPX6: |%-#4.2X| |%-#4.4X| |%-#4.6X|\n", 0x1234, 0x1234, 0x1234);
+	printf("MHWPX6: bonus:%d VS org %d\n\n", bonus, org);
+
+	// mixed
+	printf("MHWPX7: mixed values (UPP)\n");
+	org = printf("MHWPX7: |%-#10.8X| |%-#10.8X| |%-#10.8X|\n", 0, 42, 0xffffffff);
+	bonus = ft_printf_bonus("MHWPX7: |%-#10.8X| |%-#10.8X| |%-#10.8X|\n", 0, 42, 0xffffffff);
+	printf("MHWPX7: bonus:%d VS org %d\n\n", bonus, org);
+
+	// boundary
+	printf("MHWPX8: boundary (UPP)\n");
+	org = printf("MHWPX8: |%-#6.2X| |%-#6.2X| |%-#6.2X| |%-#6.3X|\n",
+		0x0f, 0x10, 0xff, 0x100);
+	bonus = ft_printf_bonus("MHWPX8: |%-#6.2X| |%-#6.2X| |%-#6.2X| |%-#6.3X|\n",
+		0x0f, 0x10, 0xff, 0x100);
+	printf("MHWPX8: bonus:%d VS org %d\n\n", bonus, org);
+
+	// large precision
+	printf("MHWPX9: very large precision (UPP)\n");
+	org = printf("MHWPX9: |%-#5.20X| |%-#5.20X| |%-#5.20X|\n", 1u, 42u, 0xffffu);
+	bonus = ft_printf_bonus("MHWPX9: |%-#5.20X| |%-#5.20X| |%-#5.20X|\n", 1u, 42u, 0xffffu);
+	printf("MHWPX9: bonus:%d VS org %d\n\n", bonus, org);
+}
+
+static void	test_hex_stress(void)
+{
+	int	org;
+	int	bonus;
+
+	printf("============================================================\n");
+	printf("==============  HEX STRESS TEST (x / X)  ===================\n");
+	printf("============================================================\n\n");
+
+	/* 1) Plain no flags, no width, no precision */
+	printf("ST1: plain %%x / %%X (no flags)\n");
+	org = printf("ST1: |%x| |%x| |%x| |%X| |%X| |%X|\n",
+		0u, 1u, 0x2au, 0u, 1u, 0x2au);
+	bonus = ft_printf_bonus("ST1: |%x| |%x| |%x| |%X| |%X| |%X|\n",
+		0u, 1u, 0x2au, 0u, 1u, 0x2au);
+	printf("ST1: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 2) Width only */
+	printf("ST2: width only\n");
+	org = printf("ST2: |%8x| |%4x| |%2x| |%8X| |%4X| |%2X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	bonus = ft_printf_bonus("ST2: |%8x| |%4x| |%2x| |%8X| |%4X| |%2X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	printf("ST2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 3) Precision only */
+	printf("ST3: precision only\n");
+	org = printf("ST3: |%.0x| |%.1x| |%.5x| |%.0X| |%.1X| |%.5X|\n",
+		0u, 0x2au, 0x2au, 0u, 0x2au, 0x2au);
+	bonus = ft_printf_bonus("ST3: |%.0x| |%.1x| |%.5x| |%.0X| |%.1X| |%.5X|\n",
+		0u, 0x2au, 0x2au, 0u, 0x2au, 0x2au);
+	printf("ST3: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 4) Hash only */
+	printf("ST4: hash only (%%#x / %%#X)\n");
+	org = printf("ST4: |%#x| |%#x| |%#x| |%#X| |%#X| |%#X|\n",
+		0u, 0x2au, 0xffffu, 0u, 0x2au, 0xffffu);
+	bonus = ft_printf_bonus("ST4: |%#x| |%#x| |%#x| |%#X| |%#X| |%#X|\n",
+		0u, 0x2au, 0xffffu, 0u, 0x2au, 0xffffu);
+	printf("ST4: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 5) Zero only */
+	printf("ST5: zero flag only (%%0wx / %%0wX)\n");
+	org = printf("ST5: |%08x| |%04x| |%02x| |%08X| |%04X| |%02X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	bonus = ft_printf_bonus("ST5: |%08x| |%04x| |%02x| |%08X| |%04X| |%02X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	printf("ST5: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 6) Minus only */
+	printf("ST6: minus only (%%-wx / %%-wX)\n");
+	org = printf("ST6: |%-8x| |%-4x| |%-2x| |%-8X| |%-4X| |%-2X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	bonus = ft_printf_bonus("ST6: |%-8x| |%-4x| |%-2x| |%-8X| |%-4X| |%-2X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	printf("ST6: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 7) Hash + width */
+	printf("ST7: hash + width\n");
+	org = printf("ST7: |%#8x| |%#4x| |%#2x| |%#8X| |%#4X| |%#2X|\n",
+		0x2au, 0x10u, 0xffu, 0x2au, 0x10u, 0xffu);
+	bonus = ft_printf_bonus("ST7: |%#8x| |%#4x| |%#2x| |%#8X| |%#4X| |%#2X|\n",
+		0x2au, 0x10u, 0xffu, 0x2au, 0x10u, 0xffu);
+	printf("ST7: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 8) Zero + width */
+	printf("ST8: zero + width\n");
+	org = printf("ST8: |%08x| |%010x| |%04x| |%08X| |%010X| |%04X|\n",
+		0x2au, 0x1234u, 0xffffu, 0x2au, 0x1234u, 0xffffu);
+	bonus = ft_printf_bonus("ST8: |%08x| |%010x| |%04x| |%08X| |%010X| |%04X|\n",
+		0x2au, 0x1234u, 0xffffu, 0x2au, 0x1234u, 0xffffu);
+	printf("ST8: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 9) Minus + width */
+	printf("ST9: minus + width\n");
+	org = printf("ST9: |%-8x| |%-10x| |%-4x| |%-8X| |%-10X| |%-4X|\n",
+		0x2au, 0x1234u, 0xffffu, 0x2au, 0x1234u, 0xffffu);
+	bonus = ft_printf_bonus("ST9: |%-8x| |%-10x| |%-4x| |%-8X| |%-10X| |%-4X|\n",
+		0x2au, 0x1234u, 0xffffu, 0x2au, 0x1234u, 0xffffu);
+	printf("ST9: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 10) Hash + precision */
+	printf("ST10: hash + precision\n");
+	org = printf("ST10: |%#.4x| |%#.1x| |%#.0x| |%#.4X| |%#.1X| |%#.0X|\n",
+		0x2au, 0x2au, 0u, 0x2au, 0x2au, 0u);
+	bonus = ft_printf_bonus("ST10: |%#.4x| |%#.1x| |%#.0x| |%#.4X| |%#.1X| |%#.0X|\n",
+		0x2au, 0x2au, 0u, 0x2au, 0x2au, 0u);
+	printf("ST10: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 11) Zero + precision (0 MUST be ignored when precision present) */
+	printf("ST11: zero + precision (0 ignored by precision)\n");
+	org = printf("ST11: |%08.4x| |%010.6x| |%04.2x| |%08.4X| |%010.6X| |%04.2X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	bonus = ft_printf_bonus("ST11: |%08.4x| |%010.6x| |%04.2x| |%08.4X| |%010.6X| |%04.2X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	printf("ST11: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 12) Minus + precision */
+	printf("ST12: minus + precision\n");
+	org = printf("ST12: |%-8.4x| |%-10.6x| |%-4.2x| |%-8.4X| |%-10.6X| |%-4.2X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	bonus = ft_printf_bonus("ST12: |%-8.4x| |%-10.6x| |%-4.2x| |%-8.4X| |%-10.6X| |%-4.2X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	printf("ST12: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 13) Hash + width + precision */
+	printf("ST13: hash + width + precision\n");
+	org = printf("ST13: |%#8.4x| |%#10.6x| |%#4.2x| |%#8.4X| |%#10.6X| |%#4.2X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	bonus = ft_printf_bonus("ST13: |%#8.4x| |%#10.6x| |%#4.2x| |%#8.4X| |%#10.6X| |%#4.2X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	printf("ST13: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 14) Zero + hash + width (classics like %#08x) */
+	printf("ST14: zero + hash + width (no precision)\n");
+	org = printf("ST14: |%#08x| |%#010x| |%#06x| |%#08X| |%#010X| |%#06X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	bonus = ft_printf_bonus("ST14: |%#08x| |%#010x| |%#06x| |%#08X| |%#010X| |%#06X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	printf("ST14: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 15) Minus + hash + width */
+	printf("ST15: minus + hash + width\n");
+	org = printf("ST15: |%-#8x| |%-#10x| |%-#4x| |%-#8X| |%-#10X| |%-#4X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	bonus = ft_printf_bonus("ST15: |%-#8x| |%-#10x| |%-#4x| |%-#8X| |%-#10X| |%-#4X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	printf("ST15: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 16) Minus + hash + width + precision (King combo) */
+	printf("ST16: minus + hash + width + precision\n");
+	org = printf("ST16: |%-#8.4x| |%-#10.6x| |%-#6.0x| |%-#8.4X| |%-#10.6X| |%-#6.0X|\n",
+		0x2au, 0x123u, 0u, 0x2au, 0x123u, 0u);
+	bonus = ft_printf_bonus("ST16: |%-#8.4x| |%-#10.6x| |%-#6.0x| |%-#8.4X| |%-#10.6X| |%-#6.0X|\n",
+		0x2au, 0x123u, 0u, 0x2au, 0x123u, 0u);
+	printf("ST16: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 17) Conflicting flags: - and 0 together (0 must be ignored) */
+	printf("ST17: minus + zero + width (0 ignored)\n");
+	org = printf("ST17: |%-08x| |%-010x| |%-04x| |%-08X| |%-010X| |%-04X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	bonus = ft_printf_bonus("ST17: |%-08x| |%-010x| |%-04x| |%-08X| |%-010X| |%-04X|\n",
+		0x2au, 0x123u, 0xffffu, 0x2au, 0x123u, 0xffffu);
+	printf("ST17: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 18) Everything on: 0 + # + - + width + precision */
+	printf("ST18: minus + zero + hash + width + precision (0 ignored by -/precision)\n");
+	org = printf("ST18: |%-#08.4x| |%-#010.6x| |%-#06.0x| |%-#08.4X| |%-#010.6X| |%-#06.0X|\n",
+		0x2au, 0x123u, 0u, 0x2au, 0x123u, 0u);
+	bonus = ft_printf_bonus("ST18: |%-#08.4x| |%-#010.6x| |%-#06.0x| |%-#08.4X| |%-#010.6X| |%-#06.0X|\n",
+		0x2au, 0x123u, 0u, 0x2au, 0x123u, 0u);
+	printf("ST18: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 19) Extreme values: boundaries + max uint */
+	printf("ST19: extreme values and boundaries\n");
+	org = printf("ST19: |%#10.8x| |%#10.8x| |%#10.8x| |%#10.8x| |%#10.8x|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u, 0xffffffffu);
+	bonus = ft_printf_bonus("ST19: |%#10.8x| |%#10.8x| |%#10.8x| |%#10.8x| |%#10.8x|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u, 0xffffffffu);
+	printf("ST19: bonus:%d VS org %d\n\n", bonus, org);
+
+	printf("==============  END OF HEX STRESS TEST  ====================\n\n");
+}
+
+static void test_suite_for_hex(void)
+{
 	test_width_precision_lower_hex();
     test_width_precision_upper_hex();
 
@@ -1127,5 +1418,16 @@ int main(void)
 
 	test_minus_hash_width_lowercase_hex();
 	test_minus_hash_width_uppercase_hex();
+
+	test_minus_hash_width_precision_lowercase_hex();
+	test_minus_hash_width_precision_uppercase_hex();
+
+	test_hex_stress();
+}
+
+int main(void)
+{
+	test_suite_for_hex();
+
 	return (0);
 }
