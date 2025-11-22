@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   set_amount_for_width_literal_bonus.c               :+:      :+:    :+:   */
+/*   set_print_amount_literal_bonus.c                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 22:39:10 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/22 23:13:06 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/22 23:38:46 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static void    set_only_width(t_data *data)
 
 void    set_amount_print_amount_literal(t_data *data)
 {
-    if (only_width(data))
+    if (only_width(data) || only_minus_width(data))
         set_only_width(data);
     
 }
