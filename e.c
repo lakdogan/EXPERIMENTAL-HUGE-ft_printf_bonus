@@ -722,6 +722,138 @@ static void	test_minus_width_uppercase_hex(void)
 	printf("MWU7: bonus:%d VS org %d\n\n", bonus, org);
 }
 
+static void	test_minus_width_precision_lowercase_hex(void)
+{
+	int	org;
+	int	bonus;
+
+	printf("=========== MINUS + WIDTH + PRECISION (%%-w.px) TESTS (lowercase) ===========\n\n");
+
+	// - + WIDTH + PREC - width > precision > len
+	printf("MINUS + WIDTH + PREC - width > precision > len (LOW)\n");
+	org = printf("MWP1: |%-8.4x| |%-8.4x| |%-10.6x|\n", 0x2au, 0x123u, 0x7ffu);
+	bonus = ft_printf_bonus("MWP1: |%-8.4x| |%-8.4x| |%-10.6x|\n", 0x2au, 0x123u, 0x7ffu);
+	printf("MWP1: bonus:%d VS org %d\n\n", bonus, org);
+
+	// - + WIDTH + PREC - width > len >= precision
+	printf("MINUS + WIDTH + PREC - width > len >= precision (LOW)\n");
+	org = printf("MWP2: |%-10.3x| |%-10.4x| |%-10.5x|\n", 0x1234u, 0x12345u, 0xfffffu);
+	bonus = ft_printf_bonus("MWP2: |%-10.3x| |%-10.4x| |%-10.5x|\n", 0x1234u, 0x12345u, 0xfffffu);
+	printf("MWP2: bonus:%d VS org %d\n\n", bonus, org);
+
+	// - + WIDTH + PREC - precision >= len, width knapp größer
+	printf("MINUS + WIDTH + PREC - precision >= len (LOW)\n");
+	org = printf("MWP3: |%-8.6x| |%-8.6x| |%-8.6x|\n", 0x12u, 0x123u, 0x1234u);
+	bonus = ft_printf_bonus("MWP3: |%-8.6x| |%-8.6x| |%-8.6x|\n", 0x12u, 0x123u, 0x1234u);
+	printf("MWP3: bonus:%d VS org %d\n\n", bonus, org);
+
+	// - + WIDTH + PREC - width == precision
+	printf("MINUS + WIDTH + PREC - width == precision (LOW)\n");
+	org = printf("MWP4: |%-6.6x| |%-6.6x| |%-6.6x|\n", 0x1u, 0x123u, 0x123456u);
+	bonus = ft_printf_bonus("MWP4: |%-6.6x| |%-6.6x| |%-6.6x|\n", 0x1u, 0x123u, 0x123456u);
+	printf("MWP4: bonus:%d VS org %d\n\n", bonus, org);
+
+	// - + WIDTH + PREC - precision = 0, zero vs non-zero
+	printf("MINUS + WIDTH + PREC - precision = 0 (zero vs non-zero, LOW)\n");
+	org = printf("MWP5: |%-8.0x| |%-8.0x| |%-8.0x|\n", 0u, 0x2au, 0u);
+	bonus = ft_printf_bonus("MWP5: |%-8.0x| |%-8.0x| |%-8.0x|\n", 0u, 0x2au, 0u);
+	printf("MWP5: bonus:%d VS org %d\n\n", bonus, org);
+
+	// - + WIDTH + PREC - width < len, verschiedene precisions
+	printf("MINUS + WIDTH + PREC - width < len (LOW)\n");
+	org = printf("MWP6: |%-4.2x| |%-4.4x| |%-4.6x|\n", 0x1234u, 0x1234u, 0x1234u);
+	bonus = ft_printf_bonus("MWP6: |%-4.2x| |%-4.4x| |%-4.6x|\n", 0x1234u, 0x1234u, 0x1234u);
+	printf("MWP6: bonus:%d VS org %d\n\n", bonus, org);
+
+	// - + WIDTH + PREC - mixed values incl. large
+	printf("MINUS + WIDTH + PREC - mixed values (LOW)\n");
+	org = printf("MWP7: |%-10.8x| |%-10.8x| |%-10.8x|\n",
+		0u, 42u, 0xffffffffu);
+	bonus = ft_printf_bonus("MWP7: |%-10.8x| |%-10.8x| |%-10.8x|\n",
+		0u, 42u, 0xffffffffu);
+	printf("MWP7: bonus:%d VS org %d\n\n", bonus, org);
+
+	// - + WIDTH + PREC - boundary Werte (0xF, 0x10, 0xFF, 0x100)
+	printf("MINUS + WIDTH + PREC - boundary values (LOW)\n");
+	org = printf("MWP8: |%-6.2x| |%-6.2x| |%-6.2x| |%-6.3x|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	bonus = ft_printf_bonus("MWP8: |%-6.2x| |%-6.2x| |%-6.2x| |%-6.3x|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	printf("MWP8: bonus:%d VS org %d\n\n", bonus, org);
+
+	// - + WIDTH + PREC - very large precision
+	printf("MINUS + WIDTH + PREC - very large precision (LOW)\n");
+	org = printf("MWP9: |%-5.20x| |%-5.20x| |%-5.20x|\n", 1u, 42u, 0xffffu);
+	bonus = ft_printf_bonus("MWP9: |%-5.20x| |%-5.20x| |%-5.20x|\n", 1u, 42u, 0xffffu);
+	printf("MWP9: bonus:%d VS org %d\n\n", bonus, org);
+}
+
+static void	test_minus_width_precision_uppercase_hex(void)
+{
+	int	org;
+	int	bonus;
+
+	printf("=========== MINUS + WIDTH + PRECISION (%%-w.pX) TESTS (UPPERCASE) ===========\n\n");
+
+	// - + WIDTH + PREC - width > precision > len
+	printf("MINUS + WIDTH + PREC - width > precision > len (UPP)\n");
+	org = printf("MWPU1: |%-8.4X| |%-8.4X| |%-10.6X|\n", 0x2au, 0x123u, 0x7ffu);
+	bonus = ft_printf_bonus("MWPU1: |%-8.4X| |%-8.4X| |%-10.6X|\n", 0x2au, 0x123u, 0x7ffu);
+	printf("MWPU1: bonus:%d VS org %d\n\n", bonus, org);
+
+	// - + WIDTH + PREC - width > len >= precision
+	printf("MINUS + WIDTH + PREC - width > len >= precision (UPP)\n");
+	org = printf("MWPU2: |%-10.3X| |%-10.4X| |%-10.5X|\n", 0x1234u, 0x12345u, 0xfffffu);
+	bonus = ft_printf_bonus("MWPU2: |%-10.3X| |%-10.4X| |%-10.5X|\n", 0x1234u, 0x12345u, 0xfffffu);
+	printf("MWPU2: bonus:%d VS org %d\n\n", bonus, org);
+
+	// - + WIDTH + PREC - precision >= len
+	printf("MINUS + WIDTH + PREC - precision >= len (UPP)\n");
+	org = printf("MWPU3: |%-8.6X| |%-8.6X| |%-8.6X|\n", 0x12u, 0x123u, 0x1234u);
+	bonus = ft_printf_bonus("MWPU3: |%-8.6X| |%-8.6X| |%-8.6X|\n", 0x12u, 0x123u, 0x1234u);
+	printf("MWPU3: bonus:%d VS org %d\n\n", bonus, org);
+
+	// - + WIDTH + PREC - width == precision
+	printf("MINUS + WIDTH + PREC - width == precision (UPP)\n");
+	org = printf("MWPU4: |%-6.6X| |%-6.6X| |%-6.6X|\n", 0x1u, 0x123u, 0x123456u);
+	bonus = ft_printf_bonus("MWPU4: |%-6.6X| |%-6.6X| |%-6.6X|\n", 0x1u, 0x123u, 0x123456u);
+	printf("MWPU4: bonus:%d VS org %d\n\n", bonus, org);
+
+	// - + WIDTH + PREC - precision = 0, zero vs non-zero
+	printf("MINUS + WIDTH + PREC - precision = 0 (zero vs non-zero, UPP)\n");
+	org = printf("MWPU5: |%-8.0X| |%-8.0X| |%-8.0X|\n", 0u, 0x2au, 0u);
+	bonus = ft_printf_bonus("MWPU5: |%-8.0X| |%-8.0X| |%-8.0X|\n", 0u, 0x2au, 0u);
+	printf("MWPU5: bonus:%d VS org %d\n\n", bonus, org);
+
+	// - + WIDTH + PREC - width < len
+	printf("MINUS + WIDTH + PREC - width < len (UPP)\n");
+	org = printf("MWPU6: |%-4.2X| |%-4.4X| |%-4.6X|\n", 0x1234u, 0x1234u, 0x1234u);
+	bonus = ft_printf_bonus("MWPU6: |%-4.2X| |%-4.4X| |%-4.6X|\n", 0x1234u, 0x1234u, 0x1234u);
+	printf("MWPU6: bonus:%d VS org %d\n\n", bonus, org);
+
+	// - + WIDTH + PREC - mixed values incl. large
+	printf("MINUS + WIDTH + PREC - mixed values (UPP)\n");
+	org = printf("MWPU7: |%-10.8X| |%-10.8X| |%-10.8X|\n",
+		0u, 42u, 0xffffffffu);
+	bonus = ft_printf_bonus("MWPU7: |%-10.8X| |%-10.8X| |%-10.8X|\n",
+		0u, 42u, 0xffffffffu);
+	printf("MWPU7: bonus:%d VS org %d\n\n", bonus, org);
+
+	// - + WIDTH + PREC - boundary values
+	printf("MINUS + WIDTH + PREC - boundary values (UPP)\n");
+	org = printf("MWPU8: |%-6.2X| |%-6.2X| |%-6.2X| |%-6.3X|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	bonus = ft_printf_bonus("MWPU8: |%-6.2X| |%-6.2X| |%-6.2X| |%-6.3X|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	printf("MWPU8: bonus:%d VS org %d\n\n", bonus, org);
+
+	// - + WIDTH + PREC - very large precision
+	printf("MINUS + WIDTH + PREC - very large precision (UPP)\n");
+	org = printf("MWPU9: |%-5.20X| |%-5.20X| |%-5.20X|\n", 1u, 42u, 0xffffu);
+	bonus = ft_printf_bonus("MWPU9: |%-5.20X| |%-5.20X| |%-5.20X|\n", 1u, 42u, 0xffffu);
+	printf("MWPU9: bonus:%d VS org %d\n\n", bonus, org);
+}
+
 
 int main(void)
 {
@@ -743,5 +875,8 @@ int main(void)
 
 	test_minus_width_lowercase_hex();
 	test_minus_width_uppercase_hex();
+
+	test_minus_width_precision_lowercase_hex();
+	test_minus_width_precision_uppercase_hex();
 	return (0);
 }
