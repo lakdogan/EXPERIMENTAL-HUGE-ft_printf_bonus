@@ -276,6 +276,115 @@ static void	test_hash_width_uppercase_hex(void)
 	printf("HWHU7: bonus:%d VS org %d\n\n", bonus, org);
 }
 
+static void	test_hash_precision_lowercase_hex(void)
+{
+	int	org;
+	int	bonus;
+
+	printf("=========== HASH + PRECISION (%%#x) TESTS (lowercase) ===========\n\n");
+
+	// HASH + PRECISION - precision > len (normale Werte)
+	printf("HASH + PRECISION - precision > len (LOW)\n");
+	org = printf("HPH1: |%#.4x| |%#.4x| |%#.6x|\n", 0x2au, 0x123u, 0x7ffu);
+	bonus = ft_printf_bonus("HPH1: |%#.4x| |%#.4x| |%#.6x|\n", 0x2au, 0x123u, 0x7ffu);
+	printf("HPH1: bonus:%d VS org %d\n\n", bonus, org);
+
+	// HASH + PRECISION - precision == len
+	// 0x2a => "2a" (len 2), 0x1234 => "1234" (len 4)
+	printf("HASH + PRECISION - precision == len (LOW)\n");
+	org = printf("HPH2: |%#.2x| |%#.4x| |%#.3x|\n", 0x2au, 0x1234u, 0x123u);
+	bonus = ft_printf_bonus("HPH2: |%#.2x| |%#.4x| |%#.3x|\n", 0x2au, 0x1234u, 0x123u);
+	printf("HPH2: bonus:%d VS org %d\n\n", bonus, org);
+
+	// HASH + PRECISION - precision < len
+	printf("HASH + PRECISION - precision < len (LOW)\n");
+	org = printf("HPH3: |%#.2x| |%#.3x| |%#.4x|\n", 0x1234u, 0x12345u, 0xfffffu);
+	bonus = ft_printf_bonus("HPH3: |%#.2x| |%#.3x| |%#.4x|\n", 0x1234u, 0x12345u, 0xfffffu);
+	printf("HPH3: bonus:%d VS org %d\n\n", bonus, org);
+
+	// HASH + PRECISION - precision = 0 (zero vs non-zero)
+	printf("HASH + PRECISION - precision = 0 (zero vs non-zero, LOW)\n");
+	org = printf("HPH4: |%#.0x| |%#.0x| |%#.0x|\n", 0u, 0x2au, 0u);
+	bonus = ft_printf_bonus("HPH4: |%#.0x| |%#.0x| |%#.0x|\n", 0u, 0x2au, 0u);
+	printf("HPH4: bonus:%d VS org %d\n\n", bonus, org);
+
+	// HASH + PRECISION - gemischte Werte inkl. großer
+	printf("HASH + PRECISION - mixed values (LOW)\n");
+	org = printf("HPH5: |%#.8x| |%#.8x| |%#.8x|\n",
+		0u, 42u, 0xffffffffu);
+	bonus = ft_printf_bonus("HPH5: |%#.8x| |%#.8x| |%#.8x|\n",
+		0u, 42u, 0xffffffffu);
+	printf("HPH5: bonus:%d VS org %d\n\n", bonus, org);
+
+	// HASH + PRECISION - boundary values (0xF, 0x10, 0xFF, 0x100 ...)
+	printf("HASH + PRECISION - boundary values (LOW)\n");
+	org = printf("HPH6: |%#.2x| |%#.2x| |%#.2x| |%#.3x|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	bonus = ft_printf_bonus("HPH6: |%#.2x| |%#.2x| |%#.2x| |%#.3x|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	printf("HPH6: bonus:%d VS org %d\n\n", bonus, org);
+
+	// HASH + PRECISION - sehr große precision (Stress-Test Zero-Padding)
+	printf("HASH + PRECISION - very large precision (LOW)\n");
+	org = printf("HPH7: |%#.20x| |%#.20x| |%#.20x|\n", 1u, 42u, 0xffffu);
+	bonus = ft_printf_bonus("HPH7: |%#.20x| |%#.20x| |%#.20x|\n", 1u, 42u, 0xffffu);
+	printf("HPH7: bonus:%d VS org %d\n\n", bonus, org);
+}
+
+static void	test_hash_precision_uppercase_hex(void)
+{
+	int	org;
+	int	bonus;
+
+	printf("=========== HASH + PRECISION (%%#X) TESTS (UPPERCASE) ===========\n\n");
+
+	// HASH + PRECISION - precision > len
+	printf("HASH + PRECISION - precision > len (UPP)\n");
+	org = printf("HPHU1: |%#.4X| |%#.4X| |%#.6X|\n", 0x2au, 0x123u, 0x7ffu);
+	bonus = ft_printf_bonus("HPHU1: |%#.4X| |%#.4X| |%#.6X|\n", 0x2au, 0x123u, 0x7ffu);
+	printf("HPHU1: bonus:%d VS org %d\n\n", bonus, org);
+
+	// HASH + PRECISION - precision == len
+	printf("HASH + PRECISION - precision == len (UPP)\n");
+	org = printf("HPHU2: |%#.2X| |%#.4X| |%#.3X|\n", 0x2au, 0x1234u, 0x123u);
+	bonus = ft_printf_bonus("HPHU2: |%#.2X| |%#.4X| |%#.3X|\n", 0x2au, 0x1234u, 0x123u);
+	printf("HPHU2: bonus:%d VS org %d\n\n", bonus, org);
+
+	// HASH + PRECISION - precision < len
+	printf("HASH + PRECISION - precision < len (UPP)\n");
+	org = printf("HPHU3: |%#.2X| |%#.3X| |%#.4X|\n", 0x1234u, 0x12345u, 0xfffffu);
+	bonus = ft_printf_bonus("HPHU3: |%#.2X| |%#.3X| |%#.4X|\n", 0x1234u, 0x12345u, 0xfffffu);
+	printf("HPHU3: bonus:%d VS org %d\n\n", bonus, org);
+
+	// HASH + PRECISION - precision = 0 (zero vs non-zero)
+	printf("HASH + PRECISION - precision = 0 (zero vs non-zero, UPP)\n");
+	org = printf("HPHU4: |%#.0X| |%#.0X| |%#.0X|\n", 0u, 0x2au, 0u);
+	bonus = ft_printf_bonus("HPHU4: |%#.0X| |%#.0X| |%#.0X|\n", 0u, 0x2au, 0u);
+	printf("HPHU4: bonus:%d VS org %d\n\n", bonus, org);
+
+	// HASH + PRECISION - mixed values
+	printf("HASH + PRECISION - mixed values (UPP)\n");
+	org = printf("HPHU5: |%#.8X| |%#.8X| |%#.8X|\n",
+		0u, 42u, 0xffffffffu);
+	bonus = ft_printf_bonus("HPHU5: |%#.8X| |%#.8X| |%#.8X|\n",
+		0u, 42u, 0xffffffffu);
+	printf("HPHU5: bonus:%d VS org %d\n\n", bonus, org);
+
+	// HASH + PRECISION - boundary values
+	printf("HASH + PRECISION - boundary values (UPP)\n");
+	org = printf("HPHU6: |%#.2X| |%#.2X| |%#.2X| |%#.3X|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	bonus = ft_printf_bonus("HPHU6: |%#.2X| |%#.2X| |%#.2X| |%#.3X|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	printf("HPHU6: bonus:%d VS org %d\n\n", bonus, org);
+
+	// HASH + PRECISION - very large precision
+	printf("HASH + PRECISION - very large precision (UPP)\n");
+	org = printf("HPHU7: |%#.20X| |%#.20X| |%#.20X|\n", 1u, 42u, 0xffffu);
+	bonus = ft_printf_bonus("HPHU7: |%#.20X| |%#.20X| |%#.20X|\n", 1u, 42u, 0xffffu);
+	printf("HPHU7: bonus:%d VS org %d\n\n", bonus, org);
+}
+
 
 int main(void)
 {
@@ -286,5 +395,7 @@ int main(void)
 	test_hash_width_lowercase_hex();
 	test_hash_width_uppercase_hex();
 
+	test_hash_precision_lowercase_hex();
+	test_hash_precision_uppercase_hex();
 	return (0);
 }

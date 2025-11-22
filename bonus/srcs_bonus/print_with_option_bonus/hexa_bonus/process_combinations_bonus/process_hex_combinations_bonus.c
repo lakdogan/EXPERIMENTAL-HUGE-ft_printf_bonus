@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 20:04:36 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/22 17:21:32 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/22 18:13:35 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,8 +49,8 @@ void	process_hex_combinations_a(t_data *data)
 		process_hex_width_precision(data);
 	else if (only_hash_width(data))
 	    process_hex_hash_width(data);
-	// else if (only_hash_precision(data))
-	//     process_hex_hash_precision(data);
+	else if (only_hash_precision(data))
+	    process_hex_hash_precision(data);
 	// else
 	// 	process_combinations_b(data);
 	reset_all(data);
