@@ -385,6 +385,117 @@ static void	test_hash_precision_uppercase_hex(void)
 	printf("HPHU7: bonus:%d VS org %d\n\n", bonus, org);
 }
 
+static void	test_zero_hash_width_lowercase_hex(void)
+{
+	int	org;
+	int	bonus;
+
+	printf("=========== ZERO + HASH + WIDTH (%%#0x) TESTS (lowercase) ===========\n\n");
+
+	// 0 + # + width - width > len (normale Werte)
+	printf("ZERO + HASH + WIDTH - width > len (LOW)\n");
+	org = printf("ZHWH1: |%#08x| |%#08x| |%#08x|\n", 0x2au, 0x123u, 0x7ffu);
+	bonus = ft_printf_bonus("ZHWH1: |%#08x| |%#08x| |%#08x|\n", 0x2au, 0x123u, 0x7ffu);
+	printf("ZHWH1: bonus:%d VS org %d\n\n", bonus, org);
+
+	// 0 + # + width - verschiedene widths (klein/mittel/groß)
+	printf("ZERO + HASH + WIDTH - various widths (LOW)\n");
+	org = printf("ZHWH2: |%#04x| |%#06x| |%#010x|\n", 0x2au, 0x2au, 0x2au);
+	bonus = ft_printf_bonus("ZHWH2: |%#04x| |%#06x| |%#010x|\n", 0x2au, 0x2au, 0x2au);
+	printf("ZHWH2: bonus:%d VS org %d\n\n", bonus, org);
+
+	// 0 + # + width - width < len (Wert länger als Breite)
+	printf("ZERO + HASH + WIDTH - width < len (LOW)\n");
+	org = printf("ZHWH3: |%#04x| |%#06x| |%#08x|\n", 0x1234u, 0x12345u, 0xfffffu);
+	bonus = ft_printf_bonus("ZHWH3: |%#04x| |%#06x| |%#08x|\n", 0x1234u, 0x12345u, 0xfffffu);
+	printf("ZHWH3: bonus:%d VS org %d\n\n", bonus, org);
+
+	// 0 + # + width - value == 0 (kein '0x' Prefix, aber Zero-Padding aktiv)
+	printf("ZERO + HASH + WIDTH - value == 0 (LOW)\n");
+	org = printf("ZHWH4: |%#01x| |%#04x| |%#08x|\n", 0u, 0u, 0u);
+	bonus = ft_printf_bonus("ZHWH4: |%#01x| |%#04x| |%#08x|\n", 0u, 0u, 0u);
+	printf("ZHWH4: bonus:%d VS org %d\n\n", bonus, org);
+
+	// 0 + # + width - mixed values inkl. sehr großer
+	printf("ZERO + HASH + WIDTH - mixed values (LOW)\n");
+	org = printf("ZHWH5: |%#010x| |%#010x| |%#010x|\n",
+		0u, 42u, 0xffffffffu);
+	bonus = ft_printf_bonus("ZHWH5: |%#010x| |%#010x| |%#010x|\n",
+		0u, 42u, 0xffffffffu);
+	printf("ZHWH5: bonus:%d VS org %d\n\n", bonus, org);
+
+	// 0 + # + width - boundary values (0xF, 0x10, 0xFF, 0x100 ...)
+	printf("ZERO + HASH + WIDTH - boundary values (LOW)\n");
+	org = printf("ZHWH6: |%#06x| |%#06x| |%#06x| |%#06x|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	bonus = ft_printf_bonus("ZHWH6: |%#06x| |%#06x| |%#06x| |%#06x|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	printf("ZHWH6: bonus:%d VS org %d\n\n", bonus, org);
+
+	// 0 + # + width - sehr große width (schönes Padding)
+	printf("ZERO + HASH + WIDTH - big width (LOW)\n");
+	org = printf("ZHWH7: |%#020x| |%#020x| |%#020x|\n",
+		1u, 0x1234u, 0xabcdefu);
+	bonus = ft_printf_bonus("ZHWH7: |%#020x| |%#020x| |%#020x|\n",
+		1u, 0x1234u, 0xabcdefu);
+	printf("ZHWH7: bonus:%d VS org %d\n\n", bonus, org);
+}
+
+static void	test_zero_hash_width_uppercase_hex(void)
+{
+	int	org;
+	int	bonus;
+
+	printf("=========== ZERO + HASH + WIDTH (%%#0X) TESTS (UPPERCASE) ===========\n\n");
+
+	// 0 + # + width - width > len
+	printf("ZERO + HASH + WIDTH - width > len (UPP)\n");
+	org = printf("ZHWHU1: |%#08X| |%#08X| |%#08X|\n", 0x2au, 0x123u, 0x7ffu);
+	bonus = ft_printf_bonus("ZHWHU1: |%#08X| |%#08X| |%#08X|\n", 0x2au, 0x123u, 0x7ffu);
+	printf("ZHWHU1: bonus:%d VS org %d\n\n", bonus, org);
+
+	// 0 + # + width - verschiedene widths
+	printf("ZERO + HASH + WIDTH - various widths (UPP)\n");
+	org = printf("ZHWHU2: |%#04X| |%#06X| |%#010X|\n", 0x2au, 0x2au, 0x2au);
+	bonus = ft_printf_bonus("ZHWHU2: |%#04X| |%#06X| |%#010X|\n", 0x2au, 0x2au, 0x2au);
+	printf("ZHWHU2: bonus:%d VS org %d\n\n", bonus, org);
+
+	// 0 + # + width - width < len
+	printf("ZERO + HASH + WIDTH - width < len (UPP)\n");
+	org = printf("ZHWHU3: |%#04X| |%#06X| |%#08X|\n", 0x1234u, 0x12345u, 0xfffffu);
+	bonus = ft_printf_bonus("ZHWHU3: |%#04X| |%#06X| |%#08X|\n", 0x1234u, 0x12345u, 0xfffffu);
+	printf("ZHWHU3: bonus:%d VS org %d\n\n", bonus, org);
+
+	// 0 + # + width - value == 0
+	printf("ZERO + HASH + WIDTH - value == 0 (UPP)\n");
+	org = printf("ZHWHU4: |%#01X| |%#04X| |%#08X|\n", 0u, 0u, 0u);
+	bonus = ft_printf_bonus("ZHWHU4: |%#01X| |%#04X| |%#08X|\n", 0u, 0u, 0u);
+	printf("ZHWHU4: bonus:%d VS org %d\n\n", bonus, org);
+
+	// 0 + # + width - mixed values
+	printf("ZERO + HASH + WIDTH - mixed values (UPP)\n");
+	org = printf("ZHWHU5: |%#010X| |%#010X| |%#010X|\n",
+		0u, 42u, 0xffffffffu);
+	bonus = ft_printf_bonus("ZHWHU5: |%#010X| |%#010X| |%#010X|\n",
+		0u, 42u, 0xffffffffu);
+	printf("ZHWHU5: bonus:%d VS org %d\n\n", bonus, org);
+
+	// 0 + # + width - boundary values
+	printf("ZERO + HASH + WIDTH - boundary values (UPP)\n");
+	org = printf("ZHWHU6: |%#06X| |%#06X| |%#06X| |%#06X|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	bonus = ft_printf_bonus("ZHWHU6: |%#06X| |%#06X| |%#06X| |%#06X|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	printf("ZHWHU6: bonus:%d VS org %d\n\n", bonus, org);
+
+	// 0 + # + width - big width
+	printf("ZERO + HASH + WIDTH - big width (UPP)\n");
+	org = printf("ZHWHU7: |%#020X| |%#020X| |%#020X|\n",
+		1u, 0x1234u, 0xABCDEFu);
+	bonus = ft_printf_bonus("ZHWHU7: |%#020X| |%#020X| |%#020X|\n",
+		1u, 0x1234u, 0xABCDEFu);
+	printf("ZHWHU7: bonus:%d VS org %d\n\n", bonus, org);
+}
 
 int main(void)
 {
@@ -397,5 +508,8 @@ int main(void)
 
 	test_hash_precision_lowercase_hex();
 	test_hash_precision_uppercase_hex();
+
+	test_zero_hash_width_lowercase_hex();
+	test_zero_hash_width_uppercase_hex();
 	return (0);
 }
