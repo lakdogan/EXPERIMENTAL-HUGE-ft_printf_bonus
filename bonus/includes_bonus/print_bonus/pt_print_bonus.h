@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/22 18:49:12 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/22 19:49:12 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -156,6 +156,8 @@ void	process_hex_hash_width(t_data *data);
 void	process_hex_hash_precision(t_data *data);
 
 void	process_hex_zero_hash_width(t_data *data);
+
+void	process_hex_zero_width(t_data *data);
 
 // option cases dec
 void	adjust_when_precision_greater_than_width(t_data *data);

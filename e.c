@@ -497,6 +497,119 @@ static void	test_zero_hash_width_uppercase_hex(void)
 	printf("ZHWHU7: bonus:%d VS org %d\n\n", bonus, org);
 }
 
+
+static void	test_zero_width_lowercase_hex(void)
+{
+	int	org;
+	int	bonus;
+
+	printf("=========== ZERO + WIDTH ONLY (%%0x) TESTS (lowercase) ===========\n\n");
+
+	// ZERO + WIDTH - width > len
+	printf("ZERO + WIDTH - width > len (LOW)\n");
+	org = printf("ZW1: |%08x| |%010x| |%06x|\n", 0x2au, 0x123u, 0x7ffu);
+	bonus = ft_printf_bonus("ZW1: |%08x| |%010x| |%06x|\n", 0x2au, 0x123u, 0x7ffu);
+	printf("ZW1: bonus:%d VS org %d\n\n", bonus, org);
+
+	// ZERO + WIDTH - verschiedene widths
+	printf("ZERO + WIDTH - various widths (LOW)\n");
+	org = printf("ZW2: |%03x| |%05x| |%09x|\n", 0x2au, 0x2au, 0x2au);
+	bonus = ft_printf_bonus("ZW2: |%03x| |%05x| |%09x|\n", 0x2au, 0x2au, 0x2au);
+	printf("ZW2: bonus:%d VS org %d\n\n", bonus, org);
+
+	// ZERO + WIDTH - width < len
+	printf("ZERO + WIDTH - width < len (LOW)\n");
+	org = printf("ZW3: |%03x| |%04x| |%05x|\n", 0x1234u, 0x12345u, 0xfffffu);
+	bonus = ft_printf_bonus("ZW3: |%03x| |%04x| |%05x|\n", 0x1234u, 0x12345u, 0xfffffu);
+	printf("ZW3: bonus:%d VS org %d\n\n", bonus, org);
+
+	// ZERO + WIDTH - value == 0
+	printf("ZERO + WIDTH - value == 0 (LOW)\n");
+	org = printf("ZW4: |%01x| |%04x| |%08x|\n", 0u, 0u, 0u);
+	bonus = ft_printf_bonus("ZW4: |%01x| |%04x| |%08x|\n", 0u, 0u, 0u);
+	printf("ZW4: bonus:%d VS org %d\n\n", bonus, org);
+
+	// ZERO + WIDTH - mixed values
+	printf("ZERO + WIDTH - mixed values (LOW)\n");
+	org = printf("ZW5: |%010x| |%010x| |%010x|\n",
+		0u, 42u, 0xffffffffu);
+	bonus = ft_printf_bonus("ZW5: |%010x| |%010x| |%010x|\n",
+		0u, 42u, 0xffffffffu);
+	printf("ZW5: bonus:%d VS org %d\n\n", bonus, org);
+
+	// ZERO + WIDTH - boundary values
+	printf("ZERO + WIDTH - boundary values (LOW)\n");
+	org = printf("ZW6: |%06x| |%06x| |%06x| |%06x|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	bonus = ft_printf_bonus("ZW6: |%06x| |%06x| |%06x| |%06x|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	printf("ZW6: bonus:%d VS org %d\n\n", bonus, org);
+
+	// ZERO + WIDTH - big width
+	printf("ZERO + WIDTH - big width (LOW)\n");
+	org = printf("ZW7: |%020x| |%020x| |%020x|\n",
+		1u, 0x1234u, 0xabcdefu);
+	bonus = ft_printf_bonus("ZW7: |%020x| |%020x| |%020x|\n",
+		1u, 0x1234u, 0xabcdefu);
+	printf("ZW7: bonus:%d VS org %d\n\n", bonus, org);
+}
+
+static void	test_zero_width_uppercase_hex(void)
+{
+	int	org;
+	int	bonus;
+
+	printf("=========== ZERO + WIDTH ONLY (%%0X) TESTS (UPPERCASE) ===========\n\n");
+
+	// ZERO + WIDTH - width > len
+	printf("ZERO + WIDTH - width > len (UPP)\n");
+	org = printf("ZWU1: |%08X| |%010X| |%06X|\n", 0x2au, 0x123u, 0x7ffu);
+	bonus = ft_printf_bonus("ZWU1: |%08X| |%010X| |%06X|\n", 0x2au, 0x123u, 0x7ffu);
+	printf("ZWU1: bonus:%d VS org %d\n\n", bonus, org);
+
+	// ZERO + WIDTH - various widths
+	printf("ZERO + WIDTH - various widths (UPP)\n");
+	org = printf("ZWU2: |%03X| |%05X| |%09X|\n", 0x2au, 0x2au, 0x2au);
+	bonus = ft_printf_bonus("ZWU2: |%03X| |%05X| |%09X|\n", 0x2au, 0x2au, 0x2au);
+	printf("ZWU2: bonus:%d VS org %d\n\n", bonus, org);
+
+	// ZERO + WIDTH - width < len
+	printf("ZERO + WIDTH - width < len (UPP)\n");
+	org = printf("ZWU3: |%03X| |%04X| |%05X|\n", 0x1234u, 0x12345u, 0xfffffu);
+	bonus = ft_printf_bonus("ZWU3: |%03X| |%04X| |%05X|\n", 0x1234u, 0x12345u, 0xfffffu);
+	printf("ZWU3: bonus:%d VS org %d\n\n", bonus, org);
+
+	// ZERO + WIDTH - value == 0
+	printf("ZERO + WIDTH - value == 0 (UPP)\n");
+	org = printf("ZWU4: |%01X| |%04X| |%08X|\n", 0u, 0u, 0u);
+	bonus = ft_printf_bonus("ZWU4: |%01X| |%04X| |%08X|\n", 0u, 0u, 0u);
+	printf("ZWU4: bonus:%d VS org %d\n\n", bonus, org);
+
+	// ZERO + WIDTH - mixed values
+	printf("ZERO + WIDTH - mixed values (UPP)\n");
+	org = printf("ZWU5: |%010X| |%010X| |%010X|\n",
+		0u, 42u, 0xffffffffu);
+	bonus = ft_printf_bonus("ZWU5: |%010X| |%010X| |%010X|\n",
+		0u, 42u, 0xffffffffu);
+	printf("ZWU5: bonus:%d VS org %d\n\n", bonus, org);
+
+	// ZERO + WIDTH - boundary values
+	printf("ZERO + WIDTH - boundary values (UPP)\n");
+	org = printf("ZWU6: |%06X| |%06X| |%06X| |%06X|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	bonus = ft_printf_bonus("ZWU6: |%06X| |%06X| |%06X| |%06X|\n",
+		0x0fu, 0x10u, 0xffu, 0x100u);
+	printf("ZWU6: bonus:%d VS org %d\n\n", bonus, org);
+
+	// ZERO + WIDTH - big width
+	printf("ZERO + WIDTH - big width (UPP)\n");
+	org = printf("ZWU7: |%020X| |%020X| |%020X|\n",
+		1u, 0x1234u, 0xABCDEFu);
+	bonus = ft_printf_bonus("ZWU7: |%020X| |%020X| |%020X|\n",
+		1u, 0x1234u, 0xABCDEFu);
+	printf("ZWU7: bonus:%d VS org %d\n\n", bonus, org);
+}
+
 int main(void)
 {
 
@@ -511,5 +624,8 @@ int main(void)
 
 	test_zero_hash_width_lowercase_hex();
 	test_zero_hash_width_uppercase_hex();
+
+	test_zero_width_lowercase_hex();
+	test_zero_width_uppercase_hex();
 	return (0);
 }
