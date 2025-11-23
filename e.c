@@ -1390,6 +1390,184 @@ static void	test_hex_stress(void)
 	printf("==============  END OF HEX STRESS TEST  ====================\n\n");
 }
 
+
+static void	test_decimal_all_options(void)
+{
+	int	org;
+	int	bonus;
+	int	n0      = 0;
+	int	n_pos   = 42;
+	int	n_neg   = -42;
+	int	n_big   = 123456;
+	int	n_max   = INT_MAX;
+	int	n_min   = INT_MIN;
+
+	printf("============================================================\n");
+	printf("===============        %%d STRESS TEST       ===============\n");
+	printf("============================================================\n\n");
+
+	/* 1) Plain %d – Basis */
+	printf("D1: plain %%d\n");
+	org = printf("D1: |%d| |%d| |%d|\n", n0, n_pos, n_neg);
+	bonus = ft_printf_bonus("D1: |%d| |%d| |%d|\n", n0, n_pos, n_neg);
+	printf("D1: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 2) Nur width */
+	printf("D2: width only\n");
+	org = printf("D2: |%5d| |%10d| |%1d|\n", n_pos, n_pos, n_pos);
+	bonus = ft_printf_bonus("D2: |%5d| |%10d| |%1d|\n", n_pos, n_pos, n_pos);
+	printf("D2: bonus:%d VS org %d\n\n", bonus, org);
+
+	org = printf("D2-2: negatives: |%5d| |%10d|\n", n_neg, n_neg);
+	bonus = ft_printf_bonus("D2-2: negatives: |%5d| |%10d|\n", n_neg, n_neg);
+	printf("D2-2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 3) Nur precision: %.Nd */
+	printf("D3: precision only\n");
+	org = printf("D3: |%.0d| (0) |%.1d| |%.5d|\n", n0, n_pos, n_pos);
+	bonus = ft_printf_bonus("D3: |%.0d| (0) |%.1d| |%.5d|\n", n0, n_pos, n_pos);
+	printf("D3: bonus:%d VS org %d\n\n", bonus, org);
+
+	org = printf("D3-2: negative: |%.5d| |%.1d|\n", n_neg, n_neg);
+	bonus = ft_printf_bonus("D3-2: negative: |%.5d| |%.1d|\n", n_neg, n_neg);
+	printf("D3-2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 4) Width + precision */
+	printf("D4: width + precision\n");
+	org = printf("D4: |%8.5d| |%8.3d| |%3.5d|\n", n_pos, n_pos, n_pos);
+	bonus = ft_printf_bonus("D4: |%8.5d| |%8.3d| |%3.5d|\n", n_pos, n_pos, n_pos);
+	printf("D4: bonus:%d VS org %d\n\n", bonus, org);
+
+	org = printf("D4-2: negative: |%8.5d| |%8.3d| |%3.5d|\n", n_neg, n_neg, n_neg);
+	bonus = ft_printf_bonus("D4-2: negative: |%8.5d| |%8.3d| |%3.5d|\n", n_neg, n_neg, n_neg);
+	printf("D4-2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 5) Plus-Flag */
+	printf("D5: plus flag (+)\n");
+	org = printf("D5: |%+d| |%+d| |%+d|\n", n0, n_pos, n_neg);
+	bonus = ft_printf_bonus("D5: |%+d| |%+d| |%+d|\n", n0, n_pos, n_neg);
+	printf("D5: bonus:%d VS org %d\n\n", bonus, org);
+
+	org = printf("D5-2: + mit width: |%+5d| |%+10d| |%+5d|\n", n_pos, n_pos, n_neg);
+	bonus = ft_printf_bonus("D5-2: + mit width: |%+5d| |%+10d| |%+5d|\n", n_pos, n_pos, n_neg);
+	printf("D5-2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 6) Space-Flag */
+	printf("D6: space flag ( )\n");
+	org = printf("D6: |% d| |% d| |% d|\n", n0, n_pos, n_neg);
+	bonus = ft_printf_bonus("D6: |% d| |% d| |% d|\n", n0, n_pos, n_neg);
+	printf("D6: bonus:%d VS org %d\n\n", bonus, org);
+
+	org = printf("D6-2: space + width: |% 5d| |% 10d| |% 5d|\n", n_pos, n_pos, n_neg);
+	bonus = ft_printf_bonus("D6-2: space + width: |% 5d| |% 10d| |% 5d|\n", n_pos, n_pos, n_neg);
+	printf("D6-2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 7) Plus vs Space – plus gewinnt */
+	printf("D7: plus vs space (+' gewinnt)\n");
+	org = printf("D7: |%+ d| |% +d| |%+ 5d| |%  +10d|\n", n_pos, n_pos, n_pos, n_pos);
+	bonus = ft_printf_bonus("D7: |%+ d| |% +d| |%+ 5d| |%  +10d|\n", n_pos, n_pos, n_pos, n_pos);
+	printf("D7: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 8) Zero + width (kein precision) */
+	printf("D8: zero + width\n");
+	org = printf("D8: |%05d| |%010d| |%08d|\n", n_pos, n_pos, n_neg);
+	bonus = ft_printf_bonus("D8: |%05d| |%010d| |%08d|\n", n_pos, n_pos, n_neg);
+	printf("D8: bonus:%d VS org %d\n\n", bonus, org);
+
+	org = printf("D8-2: zero+width Edge (0, INT_MAX, INT_MIN): |%08d| |%08d| |%08d|\n",
+		n0, n_max, n_min);
+	bonus = ft_printf_bonus("D8-2: zero+width Edge (0, INT_MAX, INT_MIN): |%08d| |%08d| |%08d|\n",
+		n0, n_max, n_min);
+	printf("D8-2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 9) Zero + width + precision -> precision gewinnt, zero wird ignoriert */
+	printf("D9: zero + width + precision (precision overrides zero)\n");
+	org = printf("D9: |%08.5d| |%010.3d| |%08.5d|\n", n_pos, n_pos, n_neg);
+	bonus = ft_printf_bonus("D9: |%08.5d| |%010.3d| |%08.5d|\n", n_pos, n_pos, n_neg);
+	printf("D9: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 10) Minus + width */
+	printf("D10: minus + width\n");
+	org = printf("D10: |%-5d| |%-10d| |%-5d|\n", n_pos, n_pos, n_neg);
+	bonus = ft_printf_bonus("D10: |%-5d| |%-10d| |%-5d|\n", n_pos, n_pos, n_neg);
+	printf("D10: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 11) Minus + zero + width -> zero wird ignoriert */
+	printf("D11: minus + zero + width (zero ignored)\n");
+	org = printf("D11: |%-05d| |%-010d| |%-08d|\n", n_pos, n_pos, n_neg);
+	bonus = ft_printf_bonus("D11: |%-05d| |%-010d| |%-08d|\n", n_pos, n_pos, n_neg);
+	printf("D11: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 12) Plus + zero + width */
+	printf("D12: plus + zero + width\n");
+	org = printf("D12: |%+05d| |%+010d| |%+08d|\n", n_pos, n_pos, n_neg);
+	bonus = ft_printf_bonus("D12: |%+05d| |%+010d| |%+08d|\n", n_pos, n_pos, n_neg);
+	printf("D12: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 13) Space + zero + width */
+	printf("D13: space + zero + width\n");
+	org = printf("D13: |% 05d| |% 010d| |% 08d|\n", n_pos, n_pos, n_neg);
+	bonus = ft_printf_bonus("D13: |% 05d| |% 010d| |% 08d|\n", n_pos, n_pos, n_neg);
+	printf("D13: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 14) Plus + space + zero + width + precision */
+	printf("D14: + space 0 width precision mix\n");
+	org = printf("D14: |%+ 08.5d| |% +010.3d| |%+ 08.5d|\n", n_pos, n_pos, n_neg);
+	bonus = ft_printf_bonus("D14: |%+ 08.5d| |% +010.3d| |%+ 08.5d|\n", n_pos, n_pos, n_neg);
+	printf("D14: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 15) Minus + plus + width + precision */
+	printf("D15: - + width precision mix\n");
+	org = printf("D15: |%-+8.5d| |%-+10.3d| |%-+8.5d|\n", n_pos, n_pos, n_neg);
+	bonus = ft_printf_bonus("D15: |%-+8.5d| |%-+10.3d| |%-+8.5d|\n", n_pos, n_pos, n_neg);
+	printf("D15: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 16) Minus + space + width + precision */
+	printf("D16: - space width precision mix\n");
+	org = printf("D16: |%- 8.5d| |%- 10.3d| |%- 8.5d|\n", n_pos, n_pos, n_neg);
+	bonus = ft_printf_bonus("D16: |%- 8.5d| |%- 10.3d| |%- 8.5d|\n", n_pos, n_pos, n_neg);
+	printf("D16: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 17) „Hash“ für d – laut Spec ohne Effekt, aber wir testen, dass nichts crasht */
+	printf("D17: # flag with %%d (should be ignored)\n");
+	org = printf("D17: |%#d| |%#8d| |%#08.5d|\n", n_pos, n_pos, n_neg);
+	bonus = ft_printf_bonus("D17: |%#d| |%#8d| |%#08.5d|\n", n_pos, n_pos, n_neg);
+	printf("D17: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 18) Precision mit 0: Spezialfall %.0d und 0 */
+	printf("D18: precision with 0 (%%.0d and 0)\n");
+	org = printf("D18: |%.0d| (0) |%.d| (0) |%5.0d| (0) |%5.0d| (42)\n",
+		n0, n0, n0, n_pos);
+	bonus = ft_printf_bonus("D18: |%.0d| (0) |%.d| (0) |%5.0d| (0) |%5.0d| (42)\n",
+		n0, n0, n0, n_pos);
+	printf("D18: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 19) Große Werte: INT_MAX, INT_MIN mit Optionen */
+	printf("D19: INT_MAX / INT_MIN with flags\n");
+	org = printf("D19: |%d| |%+d| |% d| |%08d| |%+08d|\n",
+		n_max, n_max, n_max, n_max, n_max);
+	bonus = ft_printf_bonus("D19: |%d| |%+d| |% d| |%08d| |%+08d|\n",
+		n_max, n_max, n_max, n_max, n_max);
+	printf("D19: bonus:%d VS org %d\n\n", bonus, org);
+
+	org = printf("D19-2: INT_MIN: |%d| |%+d| |% d| |%08d| |%+08d|\n",
+		n_min, n_min, n_min, n_min, n_min);
+	bonus = ft_printf_bonus("D19-2: INT_MIN: |%d| |%+d| |% d| |%08d| |%+08d|\n",
+		n_min, n_min, n_min, n_min, n_min);
+	printf("D19-2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 20) Komplett crazy Kombos: - + space # 0 width precision */
+	printf("D20: crazy flag combos\n");
+	org = printf("D20: |%-+ 08.5d| |%-+ 010.3d| |%-+ #08.5d|\n",
+		n_pos, n_neg, n_big);
+	bonus = ft_printf_bonus("D20: |%-+ 08.5d| |%-+ 010.3d| |%-+ #08.5d|\n",
+		n_pos, n_neg, n_big);
+	printf("D20: bonus:%d VS org %d\n\n", bonus, org);
+
+	printf("===============    END OF %%d STRESS TEST    ===============\n\n");
+}
+
+
 static void test_suite_for_hex(void)
 {
 	test_width_precision_lower_hex();
@@ -1423,6 +1601,8 @@ static void test_suite_for_hex(void)
 	test_minus_hash_width_precision_uppercase_hex();
 
 	test_hex_stress();
+
+
 }
 
 static void	test_percent_literal_all_options(void)
@@ -1622,12 +1802,111 @@ static void	test_char_all_options(void)
 	printf("===============   END OF %%c STRESS TEST   =================\n\n");
 }
 
+static void test_pointer_all_options(void)
+{
+    int org, bonus;
+
+    int a = 123;
+    char b = 'B';
+    long c = 0xABCDEF;
+    void *p1 = &a;
+    void *p2 = &b;
+    void *p3 = &c;
+    void *p_null = NULL;
+
+    printf("============================================================\n");
+    printf("====================      %%p STRESS TEST      ==============\n");
+    printf("============================================================\n\n");
+
+    /* 1) Plain %p */
+    printf("P1: plain %%p\n");
+    org = printf("P1: |%p| |%p| |%p|\n", p1, p2, p3);
+    bonus = ft_printf_bonus("P1: |%p| |%p| |%p|\n", p1, p2, p3);
+    printf("P1: bonus:%d VS org %d\n\n", bonus, org);
+
+    /* 2) NULL pointer */
+    printf("P2: NULL pointer\n");
+    org = printf("P2: |%p| |%p|\n", p_null, NULL);
+    bonus = ft_printf_bonus("P2: |%p| |%p|\n", p_null, NULL);
+    printf("P2: bonus:%d VS org %d\n\n", bonus, org);
+
+    /* 3) Width only */
+    printf("P3: width only\n");
+    org = printf("P3: |%20p| |%5p| |%1p|\n", p1, p1, p1);
+    bonus = ft_printf_bonus("P3: |%20p| |%5p| |%1p|\n", p1, p1, p1);
+    printf("P3: bonus:%d VS org %d\n\n", bonus, org);
+
+    /* 4) Minus + width */
+    printf("P4: minus + width\n");
+    org = printf("P4: |%-20p| |%-10p| |%-5p|\n", p1, p2, p3);
+    bonus = ft_printf_bonus("P4: |%-20p| |%-10p| |%-5p|\n", p1, p2, p3);
+    printf("P4: bonus:%d VS org %d\n\n", bonus, org);
+
+    /* 5) Zero + width (implementation dependent!) */
+    printf("P5: zero + width (glibc pads with zeros!)\n");
+    org = printf("P5: |%020p| |%010p| |%05p|\n", p1, p2, p3);
+    bonus = ft_printf_bonus("P5: |%020p| |%010p| |%05p|\n", p1, p2, p3);
+    printf("P5: bonus:%d VS org %d\n\n", bonus, org);
+
+    /* 6) Precision – unspecified for %p (glibc ignores) */
+    printf("P6: precision (usually ignored by printf)\n");
+    org = printf("P6: |%.p| |%.0p| |%.5p| |%10.5p|\n", p1, p2, p3, p1);
+    bonus = ft_printf_bonus("P6: |%.p| |%.0p| |%.5p| |%10.5p|\n", p1, p2, p3, p1);
+    printf("P6: bonus:%d VS org %d\n\n", bonus, org);
+
+    /* 7) Width + precision (precision ignored) */
+    printf("P7: width + precision (precision ignored)\n");
+    org = printf("P7: |%20.5p| |%5.3p| |%3.10p|\n", p1, p2, p3);
+    bonus = ft_printf_bonus("P7: |%20.5p| |%5.3p| |%3.10p|\n", p1, p2, p3);
+    printf("P7: bonus:%d VS org %d\n\n", bonus, org);
+
+    /* 8) Plus / space / hash – ignored */
+    printf("P8: +, space, # flags (ignored for %%p)\n");
+    org = printf("P8: |%+p| |% p| |%#p|\n", p1, p1, p1);
+    bonus = ft_printf_bonus("P8: |%+p| |% p| |%#p|\n", p1, p1, p1);
+    printf("P8: bonus:%d VS org %d\n\n", bonus, org);
+
+    /* 9) Minus + zero + width */
+    printf("P9: minus + zero + width (zero ignored)\n");
+    org = printf("P9: |%-020p| |%-010p|\n", p1, p2);
+    bonus = ft_printf_bonus("P9: |%-020p| |%-010p|\n", p1, p2);
+    printf("P9: bonus:%d VS org %d\n\n", bonus, org);
+
+    /* 10) Crazy flag combos */
+    printf("P10: crazy flag combos\n");
+    org = printf("P10: |%-+#0 20p| |% +#015p| |%- 020p|\n", p1, p2, p3);
+    bonus = ft_printf_bonus("P10: |%-+#0 20p| |% +#015p| |%- 020p|\n", p1, p2, p3);
+    printf("P10: bonus:%d VS org %d\n\n", bonus, org);
+
+    /* 11) NULL pointer mit allen Optionen */
+    printf("P11: NULL pointer with width/flags\n");
+    org = printf("P11: |%20p| |%-20p| |%020p| |%.5p| |%5.3p|\n", p_null, p_null, p_null, p_null, p_null);
+    bonus = ft_printf_bonus("P11: |%20p| |%-20p| |%020p| |%.5p| |%5.3p|\n", p_null, p_null, p_null, p_null, p_null);
+    printf("P11: bonus:%d VS org %d\n\n", bonus, org);
+
+    /* 12) Big width */
+    printf("P12: big width\n");
+    org = printf("P12: |%50p| |%-50p| |%050p|\n", p1, p1, p1);
+    bonus = ft_printf_bonus("P12: |%50p| |%-50p| |%050p|\n", p1, p1, p1);
+    printf("P12: bonus:%d VS org %d\n\n", bonus, org);
+
+    /* 13) Multiple %p in one line */
+    printf("P13: multiple pointers\n");
+    org = printf("P13: |%p| %p | %p |\n", p1, p2, p3);
+    bonus = ft_printf_bonus("P13: |%p| %p | %p |\n", p1, p2, p3);
+    printf("P13: bonus:%d VS org %d\n\n", bonus, org);
+
+    printf("=================== END OF %%p STRESS TEST ==================\n\n");
+}
+
+
 
 int main(void)
 {
 	test_suite_for_hex();
 	test_percent_literal_all_options();
 	test_char_all_options();
-
+	test_decimal_all_options();
+	test_pointer_all_options();
 	return (0);
 }

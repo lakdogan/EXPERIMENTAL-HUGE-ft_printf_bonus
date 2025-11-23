@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 20:34:43 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/22 21:13:50 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/23 06:25:22 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,11 @@ void	print_low_hex_prefix(t_data *data)
 	size_t	i;
 
 	i = 0;
+	if (data->printdata.low_hex_prefix_printed)
+		return ;
 	while (i < PREFIX_CHAR_LEN)
 		ft_modified_putchar(data, LOW_HEX_PREFIX[i++]);
+	data->printdata.low_hex_prefix_printed = true;
 }
 
 // prints the '0X' prefix for uppercase hex

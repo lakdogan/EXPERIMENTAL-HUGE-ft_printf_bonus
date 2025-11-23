@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/23 03:10:17 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/23 05:17:31 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -89,6 +89,8 @@ BONUS_OP_HEX_UTILS_DIR		:=	$(BONUS_PROCESS_HEX_COMB_DIR)utils_bonus/
 BONUS_OP_LITERAL_DIR		:=	$(BONUS_PRINT_WITH_OPTIONS_DIR)literal_bonus/
 BONUS_PROCESS_LIT_COMB_DIR	:=	$(BONUS_OP_LITERAL_DIR)process_combinations_bonus/
 BONUS_PROCESS_LIT_UTILS_DIR :=	$(BONUS_PROCESS_LIT_COMB_DIR)utils_bonus/
+
+BONUS_OP_POINTER_DIR		:=	$(BONUS_PRINT_WITH_OPTIONS_DIR)pointer_bonus/
 	
 BONUS_OPTIONS_DIR			:=	$(BONUS_SRCS_DIR)options_bonus/
 BONUS_COMBINATIONS_DIR		:=	$(BONUS_OPTIONS_DIR)combinations_bonus/
@@ -133,6 +135,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 										$(BONUS_COMBINATIONS_DIR)combinations_d_bonus.c \
 										$(BONUS_COMBINATIONS_DIR)combinations_e_bonus.c \
 										$(BONUS_COMBINATIONS_DIR)combinations_f_bonus.c \
+										$(BONUS_COMBINATIONS_DIR)combinations_g_bonus.c \
 										$(BONUS_FLAGS_DIR)init_all_flags_ds_bonus.c \
 										$(BONUS_FLAGS_DIR)validate_all_flags_bonus.c \
 											$(BONUS_FLAG_UTILS_DIR)check_all_flag_status_bonus.c \
@@ -164,7 +167,9 @@ FT_PRINTF_BONUS_FILES 		:= \
 										$(BONUS_OP_DECIMAL_DIR)print_dec_bonus.c \
 										$(BONUS_OP_DECIMAL_DIR)process_dec_op_combinations_bonus.c \
 											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_minus_plus_width_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_minus_space_width_precision_bonus.c\
 											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_minus_space_width_bonus.c \
+											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_minus_plus_width_precision_bonus.c \
 											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_minus_width_bonus.c \
 											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_minus_width_precision_bonus.c \
 											$(BONUS_PROCESS_DEC_COMB_DIR)process_only_plus_bonus.c \
@@ -214,6 +219,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_PROCESS_LIT_COMB_DIR)process_literal_width_bonus.c \
 											$(BONUS_PROCESS_LIT_COMB_DIR)process_literal_zero_width_bonus.c \
 												$(BONUS_PROCESS_LIT_UTILS_DIR)set_print_amount_literal_bonus.c \
+										$(BONUS_OP_POINTER_DIR)print_pointer_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)check_all_specifiers_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)init_spec_ds_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)validate_specifier_bonus.c \

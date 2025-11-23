@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 12:23:33 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/23 02:06:22 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/23 06:11:44 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ void	loop_format_string(t_data *data)
 			// printf("hex low value %i\n", data->spec.low_hex.value);
 			// printf("hex low len %zu\n", data->spec.low_hex.len);
 			// printf("hex upp value %i\n", data->spec.upp_hex.value);
+			// printf("pointer value %p\n", data->spec.pointer.value);
 			// printf("specifier type no: %i\n", data->specifier.type);
 			// printf("-----------DEBUG--------------------\n");
 			if (!variadic_argument_already_printed(data))

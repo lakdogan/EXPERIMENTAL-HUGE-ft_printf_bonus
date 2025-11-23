@@ -6,12 +6,13 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 20:44:46 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/20 20:44:19 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/23 06:28:49 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../includes_bonus/utils_bonus/utils_bonus.h"
 #include "../../../includes_spec_bonus/specs_bonus.h"
+#include "../../../includes_options_bonus/options_bonus.h"
 
 // prints pointer address from buffer and updates count
 void	print_pointer_from_buffer(t_data *data)
@@ -58,7 +59,8 @@ void	print_null_pointer_adress(t_data *data)
 // prints pointer address with hex format
 void	print_pointer_adress(t_data *data)
 {
-	print_hex_prefix(data);
+	if (!zero_is_active(data))
+		print_hex_prefix(data);
 	fill_pointer_buffer(data);
 	print_pointer_from_buffer(data);
 }

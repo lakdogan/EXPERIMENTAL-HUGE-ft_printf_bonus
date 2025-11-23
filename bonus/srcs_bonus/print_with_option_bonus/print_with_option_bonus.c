@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 19:23:06 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/22 22:11:20 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/23 06:11:18 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,4 +32,8 @@ void	print_with_options(t_data *data)
 	if (data->specifier.type == LITERAL)
 		if (print_literal_with_options(data))
 			return ;
+	if (data->specifier.type == POINTER)
+		if (print_pointer_with_options(data))
+			return ;
+	printf("DASDASDASDASDASDASDASDASDASDA\n");
 }
