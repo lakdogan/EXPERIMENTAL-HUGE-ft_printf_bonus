@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:20:35 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 22:23:55 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/23 04:50:36 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,15 @@ static void	process_combinations_d(t_data *data)
 		process_only_minus_space_width(data);
 	else if (only_space_zero_width(data))
 		process_only_space_zero_width(data);
+	else if (only_minus_plus_width_precision(data))
+		process_only_minus_plus_width_precision(data);
+	else if (only_space_minus_width_precision(data))
+		process_only_minus_space_width_precision_bonus(data);
+	else
+	{
+		set_options_are_processed(data);
+		process_decimal(data);
+	}
 }
 
 // handles extended decimal option combinations
@@ -61,9 +70,21 @@ static void	process_combinations_b(t_data *data)
 		process_combinations_c(data);
 }
 
+// disables flags that conflict with minus/plus/space/precision combinations
+static void	deactivate_unused_options(t_data *data)
+{
+	if (plus_is_active(data) && space_is_active(data))
+		deactivate_space(data);
+	if (precision_is_active(data) && zero_is_active(data))
+		deactivate_zero(data);
+	if (hashtag_is_active(data))
+		deactivate_hashtag(data);
+}
+
 // top-level decimal combination processor
 void	process_combinations_a(t_data *data)
 {
+	deactivate_unused_options(data);
 	if (only_width(data))
 		process_only_width(data);
 	else if (only_width_precision(data))

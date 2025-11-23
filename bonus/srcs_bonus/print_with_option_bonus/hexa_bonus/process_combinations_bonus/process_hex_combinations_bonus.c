@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 20:04:36 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/23 02:15:59 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/23 04:51:28 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,11 @@
 #include "../../../../includes_spec_bonus/specs_bonus.h"
 
 // deactivates all options that conflict with %x or %X formatting
-static void    deactivate_conflicting_options(t_data *data)
+static void	deactivate_conflicting_options(t_data *data)
 {
-    if (zero_is_active(data) && (precision_is_active(data) || minus_is_active(data)))
+	if (zero_is_active(data) && (precision_is_active(data)
+			|| minus_is_active(data)))
 		deactivate_zero(data);
-	
-
 }
 
 // dispatches secondary hex formatting combinations

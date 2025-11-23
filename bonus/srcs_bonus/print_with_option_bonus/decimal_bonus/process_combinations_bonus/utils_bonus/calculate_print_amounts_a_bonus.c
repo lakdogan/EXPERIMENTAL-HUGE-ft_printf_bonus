@@ -6,12 +6,14 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 12:14:22 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/19 21:46:33 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/23 04:52:58 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../../../includes_bonus/ft_printf_bonus.h"
 #include "../../../../../includes_bonus/print_bonus/print_bonus.h"
+#include "../../../../../includes_bonus/specifiers_bonus/specifiers_bonus.h"
+#include "../../../../../includes_options_bonus/options_bonus.h"
 #include "../../../../../includes_spec_bonus/specs_bonus.h"
 
 // Handles the special case for negative values when precision exceeds width
@@ -39,7 +41,8 @@ static void	calculate_print_amounts_b(t_data *data)
 // adjusting for negative sign
 static void	calculate_print_amounts_c(t_data *data)
 {
-	if (data->opt_format.precision.value >= data->spec.decimal.len)
+	if (data->opt_format.precision.value
+		>= data->spec.decimal.len)
 		data->opt_format.precision.print_amount
 			= data->opt_format.precision.value
 			- data->spec.decimal.len;
@@ -54,12 +57,20 @@ static void	calculate_print_amounts_c(t_data *data)
 void	adjust_prints(t_data *data)
 {
 	if (precision_value_is_greater_then_decimal_len(data))
+	{
 		calculate_print_amounts_a(data);
+		if (data->opt_format.precision.value
+			> data->spec.decimal.len
+			&& only_width_precision(data) && dec_is_negative_value(data))
+			data->opt_format.precision.print_amount
+				= data->opt_format.precision.value
+				- data->spec.decimal.len + SIGN;
+	}
 	if (width_value_is_greater_then_precision_value(data)
 		&& precision_value_is_equal_dec_len(data)
 		&& data->spec.decimal.flag.is_negative == true)
 		calculate_print_amounts_b(data);
-	if (width_value_is_greater_then_decimal_len(data)
+	else if (width_value_is_greater_then_decimal_len(data)
 		&& precision_value_is_greater_then_decimal_len(data))
 		calculate_print_amounts_c(data);
 }
