@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 20:37:10 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/23 05:48:51 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/23 14:12:02 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	process_pointer(t_data *data)
 		extract_pointer_adress_va_arg(data);
 		set_pointer_len(data);
 	}
-	if ((any_format_is_active(data) || any_flag_is_active(data)) && !options_are_processed(data))
+	if ((any_format_is_active(data) || any_flag_is_active(data)))
 		return ;
 	if (pointer_adress_is_null(data))
 		print_null_pointer_adress(data);

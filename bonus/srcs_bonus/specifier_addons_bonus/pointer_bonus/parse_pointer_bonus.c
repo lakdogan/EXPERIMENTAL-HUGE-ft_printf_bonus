@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 20:39:55 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:32:39 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/23 14:48:07 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ size_t	ft_get_pointer_adress_char_len(void *p)
 	n = 2;
 	ptadr = (unsigned long long)p;
 	if (ptadr == 0)
-		return (n);
+		return (n + 1);
 	while (ptadr > 0)
 	{
 		ptadr /= 16;
