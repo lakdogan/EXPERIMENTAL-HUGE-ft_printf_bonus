@@ -3,13 +3,13 @@
 
 int main(void)
 {
-    int a;
-    int b;
+    int org;
+    int bonus;
 
-    a = printf("|%5%%|\n");
-    b = ft_printf_bonus("|%5%%|\n");
-
-    printf("org: %i\n", a);
-    printf("bonus: %i\n", b);
+	/* 11) Kombos width + precision + Flags */
+	printf("P11: flags + width + precision mix\n");
+	// org = printf("P11: |%-#08.3%| |%+05.2%| |%- 10.4%|\n");
+	bonus = ft_printf_bonus("P11:|%+05.2%|\n");
+	// printf("P11: bonus:%d VS org %d\n\n", bonus, org);
     return (0);
 }

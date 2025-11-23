@@ -6,11 +6,12 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:18:26 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/22 23:29:29 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/23 02:19:44 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/specifiers_bonus/specifiers_bonus.h"
+#include "../../includes_options_bonus/options_bonus.h"
 
 // validates and sets current specifier type
 void	specifier_validation(t_data *data)
@@ -32,9 +33,5 @@ void	specifier_validation(t_data *data)
 	if (*data->format == UPPERCASE_HEX_SPECIFIER)
 		data->specifier.type = UPPERCASE_HEX;
 	if (*data->format == LITERAL_SPECIFIER)
-	{
 		data->specifier.type = LITERAL;
-		if (any_format_is_active(data) || any_format_is_active(data))
-			increment_format_string(data);
-	}
 }

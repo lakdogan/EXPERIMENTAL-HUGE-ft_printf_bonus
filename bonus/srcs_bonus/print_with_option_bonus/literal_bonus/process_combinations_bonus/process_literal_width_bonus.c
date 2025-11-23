@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 22:12:41 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/22 23:35:08 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/23 02:19:57 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,9 @@
 #include "../../../../includes_spec_bonus/specs_bonus.h"
 
 // handles literal '%' formatting when only width is active
-void    process_literal_width(t_data *data)
+void	process_literal_width(t_data *data)
 {
-    set_amount_print_amount_literal(data);
-    space_padding(data, data->opt_format.width.print_amount);
-    ft_modified_putchar(data, LITERAL_SPECIFIER);
+	set_amount_print_amount_literal(data);
+	space_padding(data, data->opt_format.width.print_amount);
+	ft_modified_putchar(data, LITERAL_SPECIFIER);
 }

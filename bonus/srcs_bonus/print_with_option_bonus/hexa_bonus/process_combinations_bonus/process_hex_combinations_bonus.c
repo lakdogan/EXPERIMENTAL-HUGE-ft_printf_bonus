@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 20:04:36 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/22 21:20:41 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/23 02:15:59 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,15 @@
 #include "../../../../includes_bonus/specifiers_bonus/specifiers_bonus.h"
 #include "../../../../includes_options_bonus/options_bonus.h"
 #include "../../../../includes_spec_bonus/specs_bonus.h"
+
+// deactivates all options that conflict with %x or %X formatting
+static void    deactivate_conflicting_options(t_data *data)
+{
+    if (zero_is_active(data) && (precision_is_active(data) || minus_is_active(data)))
+		deactivate_zero(data);
+	
+
+}
 
 // dispatches secondary hex formatting combinations
 // for width/precision/hash/minus cases
@@ -39,6 +48,7 @@ static void	process_combinations_b(t_data *data)
 // top-level dispatcher for all hex formatting combinations
 void	process_hex_combinations_a(t_data *data)
 {
+	deactivate_conflicting_options(data);
 	if (only_width(data))
 		process_hex_width(data);
 	else if (only_precision(data))

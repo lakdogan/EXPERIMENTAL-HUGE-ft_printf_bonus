@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/22 23:37:21 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/23 01:10:27 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -179,6 +179,8 @@ void    process_literal_width(t_data *data);
 void    set_amount_print_amount_literal(t_data *data);
 
 void    process_literal_minus_width(t_data *data);
+
+void    process_literal_zero_width(t_data *data);
 
 // end literal
 // option cases dec
