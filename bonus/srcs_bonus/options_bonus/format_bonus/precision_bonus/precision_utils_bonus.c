@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 12:15:47 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:34:25 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/23 02:35:22 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ bool	precision_value_is_zero(t_data *data)
 // prints zero padding of given amount
 void	zero_padding(t_data *data, size_t amount)
 {
+	data->printdata.processed_zeros = true;
 	while (amount--)
 		ft_modified_putchar(data, '0');
 }

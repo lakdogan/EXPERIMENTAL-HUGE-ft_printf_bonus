@@ -5,7 +5,7 @@ int main(void)
 {
     int org;
 
-    org = printf("P9: |XXX%5%%YYY| |A%-5%%B| |__%10%%__|\n");
+    org = printf("%06%\n");
     printf(" -> org returned: %d\n", org);
     return 0;
 }

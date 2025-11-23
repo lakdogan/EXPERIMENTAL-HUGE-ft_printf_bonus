@@ -1509,11 +1509,125 @@ static void	test_percent_literal_all_options(void)
 	printf("==============  END OF PERCENT STRESS TEST  =================\n\n");
 }
 
+static void	test_char_all_options(void)
+{
+	int		org;
+	int		bonus;
+	char	c1 = 'A';
+	char	c2 = '0';
+	char	c3 = 'Z';
+	char	c_null = '\0';
+
+	printf("============================================================\n");
+	printf("===============      %%c STRESS TEST       =================\n");
+	printf("============================================================\n\n");
+
+	/* 1) Einfaches %c */
+	printf("C1: plain %%c\n");
+	org = printf("C1: |%c| |%c| |%c|\n", c1, c2, c3);
+	bonus = ft_printf_bonus("C1: |%c| |%c| |%c|\n", c1, c2, c3);
+	printf("C1: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 2) Mehrere %c hintereinander / in einem String */
+	printf("C2: multiple %%c in one format\n");
+	org = printf("C2: |%c%c%c| |%c-%c-%c|\n", 'A', 'B', 'C', 'X', 'Y', 'Z');
+	bonus = ft_printf_bonus("C2: |%c%c%c| |%c-%c-%c|\n", 'A', 'B', 'C', 'X', 'Y', 'Z');
+	printf("C2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 3) Nur width */
+	printf("C3: width only\n");
+	org = printf("C3: |%5c| |%1c| |%10c|\n", c1, c1, c1);
+	bonus = ft_printf_bonus("C3: |%5c| |%1c| |%10c|\n", c1, c1, c1);
+	printf("C3: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 4) Minus + width */
+	printf("C4: minus + width\n");
+	org = printf("C4: |%-5c| |%-1c| |%-10c|\n", c1, c1, c1);
+	bonus = ft_printf_bonus("C4: |%-5c| |%-1c| |%-10c|\n", c1, c1, c1);
+	printf("C4: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 5) Zero + width  */
+	printf("C5: zero + width (0 ignored for %%c -> space padding)\n");
+	org = printf("C5: |%05c| |%01c| |%010c|\n", c1, c1, c1);
+	bonus = ft_printf_bonus("C5: |%05c| |%01c| |%010c|\n", c1, c1, c1);
+	printf("C5: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 6) Minus + zero + width (0 muss von printf ignoriert werden) */
+	printf("C6: minus + zero + width (0 ignored)\n");
+	org = printf("C6: |%-05c| |%-010c| |%-02c|\n", c1, c1, c1);
+	bonus = ft_printf_bonus("C6: |%-05c| |%-010c| |%-02c|\n", c1, c1, c1);
+	printf("C6: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 7) Space / Plus / Hash – werden bei %c ignoriert */
+	printf("C7: #, +, space with %%c (should be ignored)\n");
+	org = printf("C7: |%#c| |%+c| |% c|\n", c1, c1, c1);
+	bonus = ft_printf_bonus("C7: |%#c| |%+c| |% c|\n", c1, c1, c1);
+	printf("C7: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 8) Kombination aus Flags: - + # 0 space + width */
+	printf("C8: crazy flag combos\n");
+	org = printf("C8: |%-#0 5c| |%+#05c| |%- 10c|\n", c1, c1, c1);
+	bonus = ft_printf_bonus("C8: |%-#0 5c| |%+#05c| |%- 10c|\n", c1, c1, c1);
+	printf("C8: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 9) Width mit Text davor/dahinter */
+	printf("C9: width with surrounding text\n");
+	org = printf("C9: |XXX%5cYYY| |A%-5cB| |__%10c__|\n", c1, c1, c1);
+	bonus = ft_printf_bonus("C9: |XXX%5cYYY| |A%-5cB| |__%10c__|\n", c1, c1, c1);
+	printf("C9: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 10) Precision – für %%c eigentlich nicht definiert / meist ignoriert */
+	printf("C10: precision with %%c (usually ignored by printf)\n");
+	org = printf("C10: |%.c| |%.0c| |%.1c| |%5.3c| |%-5.3c| |%05.3c|\n",
+		c1, c1, c1, c1, c1, c1);
+	bonus = ft_printf_bonus("C10: |%.c| |%.0c| |%.1c| |%5.3c| |%-5.3c| |%05.3c|\n",
+		c1, c1, c1, c1, c1, c1);
+	printf("C10: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 11) Kombos width + precision + Flags */
+	printf("C11: flags + width + precision mix\n");
+	org = printf("C11: |%-#08.3c| |%+05.2c| |%- 10.4c|\n", c1, c1, c1);
+	bonus = ft_printf_bonus("C11: |%-#08.3c| |%+05.2c| |%- 10.4c|\n", c1, c1, c1);
+	printf("C11: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 12) Extreme width */
+	printf("C12: big width\n");
+	org = printf("C12: |%20c| |%-20c| |%020c|\n", c1, c1, c1);
+	bonus = ft_printf_bonus("C12: |%20c| |%-20c| |%020c|\n", c1, c1, c1);
+	printf("C12: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 13) Tests mit NUL-Char (%c == '\0') */
+	printf("C13: NUL character (\\0) with different options\n");
+
+	org = printf("C13-1: before|%c|after\n", c_null);
+	bonus = ft_printf_bonus("C13-1: before|%c|after\n", c_null);
+	printf("C13-1: bonus:%d VS org %d\n\n", bonus, org);
+
+	org = printf("C13-2: width: |%5c|\n", c_null);
+	bonus = ft_printf_bonus("C13-2: width: |%5c|\n", c_null);
+	printf("C13-2: bonus:%d VS org %d\n\n", bonus, org);
+
+	org = printf("C13-3: minus+width: |%-5c|\n", c_null);
+	bonus = ft_printf_bonus("C13-3: minus+width: |%-5c|\n", c_null);
+	printf("C13-3: bonus:%d VS org %d\n\n", bonus, org);
+
+	org = printf("C13-4: zero+width: |%05c|\n", c_null);
+	bonus = ft_printf_bonus("C13-4: zero+width: |%05c|\n", c_null);
+	printf("C13-4: bonus:%d VS org %d\n\n", bonus, org);
+
+	org = printf("C13-5: crazy flags: |%-#0 5c|\n", c_null);
+	bonus = ft_printf_bonus("C13-5: crazy flags: |%-#0 5c|\n", c_null);
+	printf("C13-5: bonus:%d VS org %d\n\n", bonus, org);
+
+	printf("===============   END OF %%c STRESS TEST   =================\n\n");
+}
+
 
 int main(void)
 {
 	test_suite_for_hex();
 	test_percent_literal_all_options();
+	test_char_all_options();
 
 	return (0);
 }
