@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/23 05:17:31 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/23 15:19:36 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -219,6 +219,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 											$(BONUS_PROCESS_LIT_COMB_DIR)process_literal_width_bonus.c \
 											$(BONUS_PROCESS_LIT_COMB_DIR)process_literal_zero_width_bonus.c \
 												$(BONUS_PROCESS_LIT_UTILS_DIR)set_print_amount_literal_bonus.c \
+										$(BONUS_OP_POINTER_DIR)process_pointer_with_options_bonus.c \
 										$(BONUS_OP_POINTER_DIR)print_pointer_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)check_all_specifiers_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)init_spec_ds_bonus.c \

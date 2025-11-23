@@ -12,10 +12,9 @@ int main(void)
     void *p2 = &b;
     void *p3 = &c;
     void *p_null = NULL;
-   /* 3) Width only */
-   printf("P3: width only\n");
-   org = printf("P3: |%20p|\n", p1);
-   bonus = ft_printf_bonus("P3: |%20p|\n", p1);
-   printf("P3: bonus:%d VS org %d\n\n", bonus, org);
+    printf("P8: +, space, # flags (ignored for %%p)\n");
+    org = printf("P8: |%+.17p| |% p| |%#p|\n", NULL, p1, p1);
+    bonus = ft_printf_bonus("P8: |%+20.17p| |% p| |%#p|\n", p1, p1, p1);
+    printf("P8: bonus:%d VS org %d\n\n", bonus, org);
     return (0);
 }
