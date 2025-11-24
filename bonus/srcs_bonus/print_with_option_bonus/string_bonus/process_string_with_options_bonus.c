@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 16:25:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/24 20:39:20 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/24 22:08:18 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 // handles '%s' formatting when only width is active
 void	process_string_width(t_data *data)
 {
+	printf("124125215125eqweqweqwE@#!@$!@$\n");
 	set_string_width_print_amount(data);
 	space_padding(data, data->opt_format.width.print_amount);
 	print_string(data);

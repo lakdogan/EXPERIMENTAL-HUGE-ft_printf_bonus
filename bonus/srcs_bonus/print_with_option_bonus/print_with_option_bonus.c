@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 19:23:06 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/24 21:20:01 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/24 22:19:01 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,6 @@ void	print_with_options(t_data *data)
 		if (print_string_with_options(data))
 			return ;
 	if (data->specifier.type == UNSIGNED)
-		if (print_string_with_options(data))
+		if (print_unsigned_with_options(data))
 			return ;
 }

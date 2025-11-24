@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/24 21:39:03 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/24 22:00:09 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -96,7 +96,7 @@ BONUS_OP_STRING_DIR			:=	$(BONUS_PRINT_WITH_OPTIONS_DIR)string_bonus/
 
 BONUS_OP_UNSIGNED_DIR		:=	$(BONUS_PRINT_WITH_OPTIONS_DIR)unsigned_bonus/
 BONUS_OP_UNSIGNED_COMB_DIR	:=	$(BONUS_OP_UNSIGNED_DIR)process_combinations_bonus/
-BONUS_OP_UNSIGNED_UTILS_DIR	:=	$(BONUS_OP_UNSIGNED_DIR)utils_bonus/
+BONUS_OP_UNSIGNED_UTILS_DIR	:=	$(BONUS_OP_UNSIGNED_COMB_DIR)utils_bonus/
 	
 BONUS_OPTIONS_DIR			:=	$(BONUS_SRCS_DIR)options_bonus/
 BONUS_COMBINATIONS_DIR		:=	$(BONUS_OPTIONS_DIR)combinations_bonus/

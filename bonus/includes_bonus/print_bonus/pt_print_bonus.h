@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/24 21:19:06 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/24 22:01:25 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -215,6 +215,15 @@ void	set_string_width_with_precision_print_amount(t_data *data);
 // start unsigned
 int print_unsigned_with_options(t_data *data);
 void	process_unsigned_combinations(t_data *data);
+
+void	set_unsigned_width_print_amount(t_data *data);
+
+bool	is_space_for_width_option_unsigned(t_data *data);
+bool	width_value_is_greater_then_unsigned_int_len(t_data *data);
+bool	precision_value_is_greater_then_unsigned_int_len(t_data *data);
+
+void    process_unsigned_width(t_data *data);
+
 // end unsigned
 // option cases dec
 void	adjust_when_precision_greater_than_width(t_data *data);
