@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/24 20:37:40 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/24 20:49:36 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -93,6 +93,8 @@ BONUS_PROCESS_LIT_UTILS_DIR :=	$(BONUS_PROCESS_LIT_COMB_DIR)utils_bonus/
 BONUS_OP_POINTER_DIR		:=	$(BONUS_PRINT_WITH_OPTIONS_DIR)pointer_bonus/
 
 BONUS_OP_STRING_DIR			:=	$(BONUS_PRINT_WITH_OPTIONS_DIR)string_bonus/
+
+BONUS_OP_UNSIGNED_DIR		:=	$(BONUS_PRINT_WITH_OPTIONS_DIR)unsigned_bonus/
 	
 BONUS_OPTIONS_DIR			:=	$(BONUS_SRCS_DIR)options_bonus/
 BONUS_COMBINATIONS_DIR		:=	$(BONUS_OPTIONS_DIR)combinations_bonus/
@@ -226,6 +228,7 @@ FT_PRINTF_BONUS_FILES 		:= \
 										$(BONUS_OP_STRING_DIR)print_string_option_utils_bonus.c \
 										$(BONUS_OP_STRING_DIR)process_string_with_options_bonus.c \
 										$(BONUS_OP_STRING_DIR)print_string_with_options_bonus.c \
+										$(BONUS_OP_UNSIGNED_DIR)process_unsigned_int_with_options_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)check_all_specifiers_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)init_spec_ds_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)validate_specifier_bonus.c \
