@@ -1,12 +1,6 @@
 #include <stdio.h>
 #include "bonus/includes_bonus/ft_printf_bonus.h"
 
-#include <stdio.h>
-#include "bonus/includes_bonus/ft_printf_bonus.h"
-
-#include <stdio.h>
-#include "bonus/includes_bonus/ft_printf_bonus.h"
-
 static void	test_char_valid_options(void)
 {
 	int		org;
@@ -372,6 +366,200 @@ static void	test_percent_literal_valid_options(void)
 	printf("===========  END OF PERCENT LITERAL VALID TEST  ============\n\n");
 }
 
+static void test_low_hex_valid_options(void)
+{
+	int org;
+	int bonus;
+
+	unsigned int h0   = 0;
+	// unsigned int h1   = 1;
+	unsigned int h42  = 42;
+	unsigned int h255 = 255;
+	unsigned int h4k  = 4096;
+	unsigned int hmax = UINT_MAX;
+
+	printf("============================================================\n");
+	printf("=================   %%x VALID OPTIONS TEST   ===============\n");
+	printf("============================================================\n\n");
+
+	/* 1) plain %x */
+	printf("X1: plain %%x\n");
+	org = printf("X1: |%x| |%x| |%x|\n", h0, h42, h255);
+	bonus = ft_printf_bonus("X1: |%x| |%x| |%x|\n", h0, h42, h255);
+	printf("X1: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 2) width only */
+	printf("X2: width only\n");
+	org = printf("X2: |%5x| |%10x| |%3x|\n", h42, h255, h4k);
+	bonus = ft_printf_bonus("X2: |%5x| |%10x| |%3x|\n", h42, h255, h4k);
+	printf("X2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 3) minus + width */
+	printf("X3: minus + width\n");
+	org = printf("X3: |%-5x| |%-10x| |%-3x|\n", h42, h255, h4k);
+	bonus = ft_printf_bonus("X3: |%-5x| |%-10x| |%-3x|\n", h42, h255, h4k);
+	printf("X3: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 4) precision only */
+	printf("X4: precision only\n");
+	org = printf("X4: |%.0x| |%.1x| |%.5x|\n", h0, h42, h42);
+	bonus = ft_printf_bonus("X4: |%.0x| |%.1x| |%.5x|\n", h0, h42, h42);
+	printf("X4: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 5) width + precision */
+	printf("X5: width + precision\n");
+	org = printf("X5: |%8.5x| |%10.4x| |%4.6x|\n", h42, h255, h4k);
+	bonus = ft_printf_bonus("X5: |%8.5x| |%10.4x| |%4.6x|\n", h42, h255, h4k);
+	printf("X5: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 6) hash flag (#) */
+	printf("X6: hash flag (#)\n");
+	org = printf("X6: |%#x| |%#x| |%#x|\n", h0, h42, h255);
+	bonus = ft_printf_bonus("X6: |%#x| |%#x| |%#x|\n", h0, h42, h255);
+	printf("X6: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 7) hash + width */
+	printf("X7: hash + width\n");
+	org = printf("X7: |%#6x| |%#10x| |%#4x|\n", h42, h255, h4k);
+	bonus = ft_printf_bonus("X7: |%#6x| |%#10x| |%#4x|\n", h42, h255, h4k);
+	printf("X7: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 8) hash + precision */
+	printf("X8: hash + precision\n");
+	org = printf("X8: |%#.5x| |%#.3x| |%#.1x|\n", h42, h255, h4k);
+	bonus = ft_printf_bonus("X8: |%#.5x| |%#.3x| |%#.1x|\n", h42, h255, h4k);
+	printf("X8: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 9) hash + width + precision */
+	printf("X9: hash + width + precision\n");
+	org = printf("X9: |%#10.5x| |%#8.3x| |%#6.4x|\n", h42, h255, h4k);
+	bonus = ft_printf_bonus("X9: |%#10.5x| |%#8.3x| |%#6.4x|\n", h42, h255, h4k);
+	printf("X9: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 10) zero + width (VALID because no '-' and no precision) */
+	printf("X10: zero + width\n");
+	org = printf("X10: |%05x| |%010x| |%08x|\n", h42, h255, h4k);
+	bonus = ft_printf_bonus("X10: |%05x| |%010x| |%08x|\n", h42, h255, h4k);
+	printf("X10: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 11) zero + width + hash (still valid, no '-') */
+	printf("X11: zero + width + hash\n");
+	org = printf("X11: |%#05x| |%#010x| |%#08x|\n", h42, h255, h4k);
+	bonus = ft_printf_bonus("X11: |%#05x| |%#010x| |%#08x|\n", h42, h255, h4k);
+	printf("X11: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 12) Big width */
+	printf("X12: big width\n");
+	org = printf("X12: |%20x| |%#20x| |%020x|\n", h42, h42, h42);
+	bonus = ft_printf_bonus("X12: |%20x| |%#20x| |%020x|\n", h42, h42, h42);
+	printf("X12: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 13) Multiple %x in one line */
+	printf("X13: multiple %%x in one format\n");
+	org = printf("X13: |%x| %x | %#x | %08x |\n", h42, h255, h4k, hmax);
+	bonus = ft_printf_bonus("X13: |%x| %x | %#x | %08x |\n", h42, h255, h4k, hmax);
+	printf("X13: bonus:%d VS org %d\n\n", bonus, org);
+
+	printf("=============  END OF %%x VALID OPTIONS TEST  ==============\n\n");
+}
+
+static void test_upp_hex_valid_options(void)
+{
+	int org;
+	int bonus;
+
+	unsigned int h0   = 0;
+	// unsigned int h1   = 1;
+	unsigned int h42  = 42;
+	unsigned int h255 = 255;
+	unsigned int h4k  = 4096;
+	unsigned int hmax = UINT_MAX;
+
+	printf("============================================================\n");
+	printf("=================   %%X VALID OPTIONS TEST   ===============\n");
+	printf("============================================================\n\n");
+
+	/* 1) plain %X */
+	printf("XU1: plain %%X\n");
+	org = printf("XU1: |%X| |%X| |%X|\n", h0, h42, h255);
+	bonus = ft_printf_bonus("XU1: |%X| |%X| |%X|\n", h0, h42, h255);
+	printf("XU1: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 2) width only */
+	printf("XU2: width only\n");
+	org = printf("XU2: |%5X| |%10X| |%3X|\n", h42, h255, h4k);
+	bonus = ft_printf_bonus("XU2: |%5X| |%10X| |%3X|\n", h42, h255, h4k);
+	printf("XU2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 3) minus + width */
+	printf("XU3: minus + width\n");
+	org = printf("XU3: |%-5X| |%-10X| |%-3X|\n", h42, h255, h4k);
+	bonus = ft_printf_bonus("XU3: |%-5X| |%-10X| |%-3X|\n", h42, h255, h4k);
+	printf("XU3: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 4) precision only */
+	printf("XU4: precision only\n");
+	org = printf("XU4: |%.0X| |%.1X| |%.5X|\n", h0, h42, h42);
+	bonus = ft_printf_bonus("XU4: |%.0X| |%.1X| |%.5X|\n", h0, h42, h42);
+	printf("XU4: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 5) width + precision */
+	printf("XU5: width + precision\n");
+	org = printf("XU5: |%8.5X| |%10.4X| |%4.6X|\n", h42, h255, h4k);
+	bonus = ft_printf_bonus("XU5: |%8.5X| |%10.4X| |%4.6X|\n", h42, h255, h4k);
+	printf("XU5: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 6) hash flag (#) */
+	printf("XU6: hash flag (#)\n");
+	org = printf("XU6: |%#X| |%#X| |%#X|\n", h0, h42, h255);
+	bonus = ft_printf_bonus("XU6: |%#X| |%#X| |%#X|\n", h0, h42, h255);
+	printf("XU6: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 7) hash + width */
+	printf("XU7: hash + width\n");
+	org = printf("XU7: |%#6X| |%#10X| |%#4X|\n", h42, h255, h4k);
+	bonus = ft_printf_bonus("XU7: |%#6X| |%#10X| |%#4X|\n", h42, h255, h4k);
+	printf("XU7: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 8) hash + precision */
+	printf("XU8: hash + precision\n");
+	org = printf("XU8: |%#.5X| |%#.3X| |%#.1X|\n", h42, h255, h4k);
+	bonus = ft_printf_bonus("XU8: |%#.5X| |%#.3X| |%#.1X|\n", h42, h255, h4k);
+	printf("XU8: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 9) hash + width + precision */
+	printf("XU9: hash + width + precision\n");
+	org = printf("XU9: |%#10.5X| |%#8.3X| |%#6.4X|\n", h42, h255, h4k);
+	bonus = ft_printf_bonus("XU9: |%#10.5X| |%#8.3X| |%#6.4X|\n", h42, h255, h4k);
+	printf("XU9: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 10) zero + width (VALID – no '-' and no precision) */
+	printf("XU10: zero + width\n");
+	org = printf("XU10: |%05X| |%010X| |%08X|\n", h42, h255, h4k);
+	bonus = ft_printf_bonus("XU10: |%05X| |%010X| |%08X|\n", h42, h255, h4k);
+	printf("XU10: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 11) zero + width + hash (still valid, no '-') */
+	printf("XU11: zero + width + hash\n");
+	org = printf("XU11: |%#05X| |%#010X| |%#08X|\n", h42, h255, h4k);
+	bonus = ft_printf_bonus("XU11: |%#05X| |%#010X| |%#08X|\n", h42, h255, h4k);
+	printf("XU11: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 12) Big width */
+	printf("XU12: big width\n");
+	org = printf("XU12: |%20X| |%#20X| |%020X|\n", h42, h42, h42);
+	bonus = ft_printf_bonus("XU12: |%20X| |%#20X| |%020X|\n", h42, h42, h42);
+	printf("XU12: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 13) Multiple %X in one line */
+	printf("XU13: multiple %%X in one format\n");
+	org = printf("XU13: |%X| %X | %#X | %08X |\n", h42, h255, h4k, hmax);
+	bonus = ft_printf_bonus("XU13: |%X| %X | %#X | %08X |\n", h42, h255, h4k, hmax);
+	printf("XU13: bonus:%d VS org %d\n\n", bonus, org);
+
+	printf("=============  END OF %%X VALID OPTIONS TEST  ==============\n\n");
+}
+
 
 
 int main(void)
@@ -380,5 +568,7 @@ int main(void)
 	test_pointer_valid_options();
 	test_decimal_valid_options();
 	test_percent_literal_valid_options();
+	test_low_hex_valid_options();
+	test_upp_hex_valid_options();
 	return (0);
 }
