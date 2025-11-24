@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 16:25:21 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/24 20:04:36 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/24 20:20:36 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,8 @@ int	print_string_with_options(t_data *data)
 		process_string_minus_width(data);
 	else if (only_precision(data))
 		process_string_precision(data);
-	// else if (only_width_precision(data))
-	// 	process_string_width_precision(data);
+	else if (only_width_precision(data))
+		process_string_width_precision(data);
 	// else if (only_minus_width_precision(data))
 	// 	process_string_minus_width_precision(data);
 	// else

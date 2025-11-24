@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/24 20:15:17 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/24 20:28:11 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -204,6 +204,7 @@ int	print_string_with_options(t_data *data);
 void	process_string_width(t_data *data);
 void    process_string_minus_width(t_data *data);
 void    process_string_precision(t_data *data);
+void	process_string_width_precision(t_data *data);
 // end string
 // option cases dec
 void	adjust_when_precision_greater_than_width(t_data *data);
