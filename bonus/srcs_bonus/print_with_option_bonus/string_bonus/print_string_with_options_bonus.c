@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 16:25:21 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/24 20:20:36 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/24 20:35:14 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ static void	deactivate_conflicting_options_for_string(t_data *data)
 	deactivate_plus(data);
 	deactivate_space(data);
 	deactivate_hashtag(data);
+	if (!width_is_active(data))
+		deactivate_minus(data);
 }
 
 // top-level dispatcher for '%s' handling with width, minus,
@@ -38,8 +40,8 @@ int	print_string_with_options(t_data *data)
 		process_string_precision(data);
 	else if (only_width_precision(data))
 		process_string_width_precision(data);
-	// else if (only_minus_width_precision(data))
-	// 	process_string_minus_width_precision(data);
+	else if (only_minus_width_precision(data))
+		process_string_minus_width_precision(data);
 	// else
 	// {
 	// 	set_options_are_processed(data);

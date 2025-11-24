@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 16:25:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/24 20:30:13 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/24 20:38:01 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,4 +83,13 @@ void	process_string_width_precision(t_data *data)
 	set_string_width_with_precision_print_amount(data);
     space_padding(data, data->opt_format.width.print_amount);
     print_string_by_precision(data, data->opt_format.precision.print_amount);
+}
+
+// handles '%s' formatting when '-' and precision+width are active together
+void    process_string_minus_width_precision(t_data *data)
+{
+    set_string_precision_print_amount(data);
+	set_string_width_with_precision_print_amount(data);
+    print_string_by_precision(data, data->opt_format.precision.print_amount);
+    space_padding(data, data->opt_format.width.print_amount);
 }
