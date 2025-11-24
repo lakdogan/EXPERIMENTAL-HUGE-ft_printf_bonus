@@ -1,0 +1,17 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   process_unsigned_minus_width_bonus.c               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/24 21:25:30 by lakdogan          #+#    #+#             */
+/*   Updated: 2025/11/24 21:25:31 by lakdogan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../../../includes_bonus/ft_printf_bonus.h"
+#include "../../../../includes_bonus/print_bonus/print_bonus.h"
+#include "../../../../includes_bonus/specifiers_bonus/specifiers_bonus.h"
+#include "../../../../includes_options_bonus/options_bonus.h"
+#include "../../../../includes_spec_bonus/specs_bonus.h"

@@ -35,20 +35,20 @@ void	process_unsigned_combinations(t_data *data)
 	deactivate_conflicting_options(data);
 	if (only_width(data))
 		process_unsigned_only_width(data);
-	else if (only_width_precision(data))
-		process_unsigned_only_width_precision(data);
-	else if (only_minus_width_precision(data))
-		process_unsigned_only_minus_width_precision(data);
-	else if (only_minus_width(data))
-		process_unsigned_only_minus_width(data);
-	else if (only_zero_width(data))
-		process_unsigned_only_zero_width(data);
-	else if (only_precision(data))
-		process_unsigned_only_precision(data);
-	else
-	{
-		set_options_are_processed(data);
-		process_unsigned_decimal(data);
-	}
+	// else if (only_width_precision(data))
+	// 	process_unsigned_width_precision(data);
+	// else if (only_minus_width_precision(data))
+	// 	process_unsigned_minus_width_precision(data);
+	// else if (only_minus_width(data))
+	// 	process_unsigned_minus_width(data);
+	// else if (only_zero_width(data))
+	// 	process_unsigned_zero_width(data);
+	// else if (only_precision(data))
+	// 	process_unsigned_precision(data);
+	// else
+	// {
+	// 	set_options_are_processed(data);
+	// 	process_unsigned_decimal(data);
+	// }
 	reset_all(data);
 }

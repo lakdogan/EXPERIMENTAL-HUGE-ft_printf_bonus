@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/24 21:08:48 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/24 21:39:03 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -95,6 +95,8 @@ BONUS_OP_POINTER_DIR		:=	$(BONUS_PRINT_WITH_OPTIONS_DIR)pointer_bonus/
 BONUS_OP_STRING_DIR			:=	$(BONUS_PRINT_WITH_OPTIONS_DIR)string_bonus/
 
 BONUS_OP_UNSIGNED_DIR		:=	$(BONUS_PRINT_WITH_OPTIONS_DIR)unsigned_bonus/
+BONUS_OP_UNSIGNED_COMB_DIR	:=	$(BONUS_OP_UNSIGNED_DIR)process_combinations_bonus/
+BONUS_OP_UNSIGNED_UTILS_DIR	:=	$(BONUS_OP_UNSIGNED_DIR)utils_bonus/
 	
 BONUS_OPTIONS_DIR			:=	$(BONUS_SRCS_DIR)options_bonus/
 BONUS_COMBINATIONS_DIR		:=	$(BONUS_OPTIONS_DIR)combinations_bonus/
@@ -228,9 +230,22 @@ FT_PRINTF_BONUS_FILES 		:= \
 										$(BONUS_OP_STRING_DIR)print_string_option_utils_bonus.c \
 										$(BONUS_OP_STRING_DIR)process_string_with_options_bonus.c \
 										$(BONUS_OP_STRING_DIR)print_string_with_options_bonus.c \
-										$(BONUS_OP_UNSIGNED_DIR)process_unsigned_int_with_options_bonus.c \
 										$(BONUS_OP_UNSIGNED_DIR)print_unsigned_with_options_bonus.c \
 										$(BONUS_OP_UNSIGNED_DIR)process_unsigned_with_options_bonus.c \
+											$(BONUS_OP_UNSIGNED_COMB_DIR)process_unsigned_minus_width_bonus.c \
+											$(BONUS_OP_UNSIGNED_COMB_DIR)process_unsigned_minus_width_precision_bonus.c \
+											$(BONUS_OP_UNSIGNED_COMB_DIR)process_unsigned_width_bonus.c \
+											$(BONUS_OP_UNSIGNED_COMB_DIR)process_unsigned_width_precision_bonus.c \
+											$(BONUS_OP_UNSIGNED_COMB_DIR)process_unsigned_zero_bonus.c \
+											$(BONUS_OP_UNSIGNED_COMB_DIR)process_unsigned_zero_width_bonus.c \
+												$(BONUS_OP_UNSIGNED_UTILS_DIR)calculate_unsigned_print_amounts_a_bonus.c \
+												$(BONUS_OP_UNSIGNED_UTILS_DIR)calculate_unsigned_print_amounts_b_bonus.c \
+												$(BONUS_OP_UNSIGNED_UTILS_DIR)check_hex_options_bonus.c \
+												$(BONUS_OP_UNSIGNED_UTILS_DIR)set_unsigned_prec_print_amount_bonus.c \
+												$(BONUS_OP_UNSIGNED_UTILS_DIR)set_unsigned_width_print_amount_bonus.c \
+												$(BONUS_OP_UNSIGNED_UTILS_DIR)unsigned_option_cases_a_bonus.c \
+												$(BONUS_OP_UNSIGNED_UTILS_DIR)unsigned_option_cases_b_bonus.c \
+												$(BONUS_OP_UNSIGNED_UTILS_DIR)unsigned_option_cases_c_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)check_all_specifiers_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)init_spec_ds_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)validate_specifier_bonus.c \

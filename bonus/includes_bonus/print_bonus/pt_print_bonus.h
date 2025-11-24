@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/24 21:16:19 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/24 21:19:06 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -213,6 +213,7 @@ void	set_string_precision_print_amount(t_data *data);
 void	set_string_width_with_precision_print_amount(t_data *data);
 // end string
 // start unsigned
+int print_unsigned_with_options(t_data *data);
 void	process_unsigned_combinations(t_data *data);
 // end unsigned
 // option cases dec
