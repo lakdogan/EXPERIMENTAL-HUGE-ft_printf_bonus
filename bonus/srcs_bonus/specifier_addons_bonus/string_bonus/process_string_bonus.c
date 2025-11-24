@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:09:18 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/24 19:50:01 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/24 19:55:40 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,11 @@ void	process_string(t_data *data)
 	if (!options_are_processed(data))
 	{
 		extract_string_va_arg(data);
-		get_str_len(data);
+		if (string_is_null(data))
+			initialize_string_with_null_string(data);
+		if (!string_is_null(data))
+			get_str_len(data);
 	}
-	if (string_is_null(data))
-		initialize_string_with_null_string(data);
 	if (any_format_is_active(data) || any_flag_is_active(data))
 		return ;
 	print_string(data);

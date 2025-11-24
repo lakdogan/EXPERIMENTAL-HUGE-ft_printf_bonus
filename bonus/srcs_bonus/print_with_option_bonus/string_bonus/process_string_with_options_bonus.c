@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 16:25:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/24 19:49:43 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/24 20:03:36 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,4 +30,12 @@ void	process_string_width(t_data *data)
 	set_string_width_print_amount(data);
 	space_padding(data, data->opt_format.width.print_amount);
 	print_string(data);
+}
+
+// handles '%s' formatting when '-' and width are active
+void    process_string_minus_width(t_data *data)
+{
+    set_string_width_print_amount(data);
+    print_string(data);
+    space_padding(data, data->opt_format.width.print_amount);
 }
