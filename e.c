@@ -560,6 +560,117 @@ static void test_upp_hex_valid_options(void)
 	printf("=============  END OF %%X VALID OPTIONS TEST  ==============\n\n");
 }
 
+static void test_string_valid_options(void)
+{
+	int   org;
+	int   bonus;
+
+	char *s1      = "Hello";
+	char *s2      = "";
+	char *s3      = "This is a longer string.";
+	char *s_short = "Hi";
+	char *s_null  = NULL;
+
+	printf("============================================================\n");
+	printf("=================   %%s VALID OPTIONS TEST   ===============\n");
+	printf("============================================================\n\n");
+
+	/* 1) plain %s */
+	printf("S1: plain %%s\n");
+	org = printf("S1: |%s| |%s| |%s|\n", s1, s2, s3);
+	bonus = ft_printf_bonus("S1: |%s| |%s| |%s|\n", s1, s2, s3);
+	printf("S1: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 2) NULL pointer */
+	printf("S2: NULL pointer\n");
+	org = printf("S2: |%s| |%s|\n", s_null, (char *)NULL);
+	bonus = ft_printf_bonus("S2: |%s| |%s|\n", s_null, (char *)NULL);
+	printf("S2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 3) width only */
+	printf("S3: width only\n");
+	org = printf("S3: |%5s| |%10s| |%2s|\n", s1, s1, s1);
+	bonus = ft_printf_bonus("S3: |%5s| |%10s| |%2s|\n", s1, s1, s1);
+	printf("S3: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 4) width only with different strings */
+	printf("S4: width only with different strings\n");
+	org = printf("S4: |%10s| |%10s| |%10s|\n", s1, s2, s3);
+	bonus = ft_printf_bonus("S4: |%10s| |%10s| |%10s|\n", s1, s2, s3);
+	printf("S4: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 5) minus + width */
+	printf("S5: minus + width\n");
+	org = printf("S5: |%-5s| |%-10s| |%-2s|\n", s1, s1, s1);
+	bonus = ft_printf_bonus("S5: |%-5s| |%-10s| |%-2s|\n", s1, s1, s1);
+	printf("S5: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 6) minus + width with different strings */
+	printf("S6: minus + width with different strings\n");
+	org = printf("S6: |%-10s| |%-10s| |%-10s|\n", s1, s2, s3);
+	bonus = ft_printf_bonus("S6: |%-10s| |%-10s| |%-10s|\n", s1, s2, s3);
+	printf("S6: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 7) precision only */
+	printf("S7: precision only\n");
+	org = printf("S7: |%.0s| |%.1s| |%.3s| |%.10s|\n", s1, s1, s1, s3);
+	bonus = ft_printf_bonus("S7: |%.0s| |%.1s| |%.3s| |%.10s|\n", s1, s1, s1, s3);
+	printf("S7: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 8) precision only with empty and short strings */
+	printf("S8: precision only (empty / short)\n");
+	org = printf("S8: |%.0s| |%.5s| |%.10s|\n", s2, s_short, s_short);
+	bonus = ft_printf_bonus("S8: |%.0s| |%.5s| |%.10s|\n", s2, s_short, s_short);
+	printf("S8: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 9) width + precision */
+	printf("S9: width + precision\n");
+	org = printf("S9: |%8.3s| |%8.5s| |%12.4s|\n", s1, s1, s3);
+	bonus = ft_printf_bonus("S9: |%8.3s| |%8.5s| |%12.4s|\n", s1, s1, s3);
+	printf("S9: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 10) width + precision with short strings */
+	printf("S10: width + precision (short / empty)\n");
+	org = printf("S10: |%8.5s| |%8.5s| |%8.0s|\n", s_short, s2, s1);
+	bonus = ft_printf_bonus("S10: |%8.5s| |%8.5s| |%8.0s|\n", s_short, s2, s1);
+	printf("S10: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 11) minus + width + precision */
+	printf("S11: minus + width + precision\n");
+	org = printf("S11: |%-8.3s| |%-8.5s| |%-12.4s|\n", s1, s1, s3);
+	bonus = ft_printf_bonus("S11: |%-8.3s| |%-8.5s| |%-12.4s|\n", s1, s1, s3);
+	printf("S11: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 12) minus + width + precision with NULL */
+	printf("S12: minus + width + precision (NULL)\n");
+	org = printf("S12: |%-10.3s| |%10.3s|\n", s_null, s_null);
+	bonus = ft_printf_bonus("S12: |%-10.3s| |%10.3s|\n", s_null, s_null);
+	printf("S12: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 13) width / precision with surrounding text */
+	printf("S13: width/precision with surrounding text\n");
+	org = printf("S13: [%-10.5s-END] [START-%8.3s] [__%5.2s__]\n",
+		s1, s3, s_short);
+	bonus = ft_printf_bonus("S13: [%-10.5s-END] [START-%8.3s] [__%5.2s__]\n",
+		s1, s3, s_short);
+	printf("S13: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 14) big width + precision */
+	printf("S14: big width + precision\n");
+	org = printf("S14: |%20.10s| |%-20.10s|\n", s3, s3);
+	bonus = ft_printf_bonus("S14: |%20.10s| |%-20.10s|\n", s3, s3);
+	printf("S14: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 15) multiple %%s in one format */
+	printf("S15: multiple %%s in one line\n");
+	org = printf("S15: a=%s b=%10.4s c=%-8.3s d=%s\n",
+		s1, s3, s3, s2);
+	bonus = ft_printf_bonus("S15: a=%s b=%10.4s c=%-8.3s d=%s\n",
+		s1, s3, s3, s2);
+	printf("S15: bonus:%d VS org %d\n\n", bonus, org);
+
+	printf("=============  END OF %%s VALID OPTIONS TEST  ==============\n\n");
+}
 
 
 int main(void)
@@ -570,5 +681,6 @@ int main(void)
 	test_percent_literal_valid_options();
 	test_low_hex_valid_options();
 	test_upp_hex_valid_options();
+	test_string_valid_options();
 	return (0);
 }
