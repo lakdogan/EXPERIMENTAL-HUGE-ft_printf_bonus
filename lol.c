@@ -4,14 +4,33 @@ int main(void)
 {
     int org;
     int bonus;
-    unsigned int x = 150;
 
 
-    bonus = ft_printf_bonus("%-0uf\n", x);
-    printf(" -> org returned: %d\n", bonus);
 
-    org = printf("%-0uf\n", x);
+    bonus = ft_printf("%--4s %s %------------------9s of %s of %-5s", "for", "the", "goooood", "aaall", "us");
+     printf(" -> org returned: %d\n", bonus);
+
+    // bonus = ft_printf("%014xc", -1);    printf(" -> org returned: %d\n", bonus);
+
+    // bonus = ft_printf("%020xs",  3);    printf(" -> org returned: %d\n", bonus);
+
+    // bonus = ft_printf("%02x", 30);    printf(" -> org returned: %d\n", bonus);
+
+    // bonus = ft_printf("%010xi", -11);
+    // printf(" -> org returned: %d\n", bonus);
+    // org = printf("%010xi", -11);
+    // printf(" -> org returned: %d\n", bonus);
+
+    org = printf("%--4s %s %------------------9s of %s of %-5s", "for", "the", "goooood", "aaall", "us");
+    // org = printf("%014xc%020xs%02xX%0xi", -1, 3, 30, -1);
+    // org = printf("%014xc%020xs%02xX%0xi", -1, 3, 30, -1);
+    // org = printf("%014xc%020xs%02xX%0xi", -1, 3, 30, -1);
+    // org = printf("%014xc%020xs%02xX%0xi", -1, 3, 30, -1);
     printf(" -> org returned: %d\n", org);
+
+    // printf("%010Xc%010Xi\n", -15, -1);
+    // ft_printf("%010Xc%010Xi", -15, -1);
+    
     return 0;
 }
  

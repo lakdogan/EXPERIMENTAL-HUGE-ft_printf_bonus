@@ -35,7 +35,7 @@ static void	deactivate_conflicting_options(t_data *data)
 void	process_unsigned_combinations(t_data *data)
 {
 	deactivate_conflicting_options(data);
-	if (only_width(data))
+	if (only_width(data) || only_zero_width(data))
 		process_unsigned_width(data);
 	else if (only_width_precision(data) || only_precision(data))
 		process_unsigned_width_precision(data);

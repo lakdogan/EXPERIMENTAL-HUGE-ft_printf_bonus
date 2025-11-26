@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/19 21:34:45 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/19 21:37:57 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/26 20:22:53 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ void	calculate_print_amounts_a(t_data *data)
 	size_t	space_print_amount;
 	size_t	zero_print_amount;
 
+	space_print_amount = 0;
 	total_print_amount = data->opt_format.width.value;
 	get_zero_print_amount(data, &zero_print_amount, total_print_amount);
 	if (precision_value_is_greater_then_decimal_len(data))

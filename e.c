@@ -768,6 +768,79 @@ static void test_unsigned_valid_options(void)
 	printf("=============  END OF %%u VALID OPTIONS TEST  ==============\n\n");
 }
 
+static void	test_all_in_one_valid(void)
+{
+	int				org;
+	int				bonus;
+	char			ch  = 'A';
+	char			ch2 = 'Z';
+	char			*str = "HelloWorld";
+	char			*short_str = "Hi";
+	char			*long_str = "This_is_a_long_string";
+	int				d_neg = -1234;
+	int				d_pos = 5678;
+	unsigned int	u_small = 42u;
+	unsigned int	u_big   = 123456u;
+	unsigned int	ux      = 0x2a;
+	unsigned int	ux_big  = 0xABCDEF;
+	void			*ptr1 = &d_neg;
+	void			*ptr2 = &u_big;
+
+	printf("============================================================\n");
+	printf("================  ALL-IN-ONE VALID TEST  ===================\n");
+	printf("======  c / s / d / u / x / X / p / %%  in Kombi  ==========\n");
+	printf("============================================================\n\n");
+
+	/* M1: komplett ohne Optionen – Basisvergleich */
+	printf("M1: plain specifiers\n");
+	org = printf(
+		"M1: c=%c s=%s d=%d u=%u x=%x X=%X p=%p %%=%%\n",
+		ch, str, d_neg, u_small, ux, ux_big, ptr1
+	);
+	bonus = ft_printf_bonus(
+		"M1: c=%c s=%s d=%d u=%u x=%x X=%X p=%p %%=%%\n",
+		ch, str, d_neg, u_small, ux, ux_big, ptr1
+	);
+	printf("M1: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* M2: viele Widths, Flags und ein bisschen Precision */
+	printf("M2: mixed width + flags + hash\n");
+	org = printf(
+		"M2: c=%5c s=%-10.5s d=%8.4d u=%010u x=%#8x X=%#08X p=%20p %%=%5%\n",
+		ch, str, d_pos, u_big, ux, ux_big, ptr1
+	);
+	bonus = ft_printf_bonus(
+		"M2: c=%5c s=%-10.5s d=%8.4d u=%010u x=%#8x X=%#08X p=%20p %%=%5%\n",
+		ch, str, d_pos, u_big, ux, ux_big, ptr1
+	);
+	printf("M2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* M3: mehr Precision, Left-Align, verschiedene Strings, Pointer-Align */
+	printf("M3: width + precision + minus\n");
+	org = printf(
+		"M3: c=%-3c s=%10.3s d=%-6d u=%.5u x=%08x X=%#10.4X p=%-15p %%=%-5%\n",
+		ch2, long_str, d_neg, u_small, ux_big, ux_big, ptr2
+	);
+	bonus = ft_printf_bonus(
+		"M3: c=%-3c s=%10.3s d=%-6d u=%.5u x=%08x X=%#10.4X p=%-15p %%=%-5%\n",
+		ch2, long_str, d_neg, u_small, ux_big, ux_big, ptr2
+	);
+	printf("M3: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* M4: Edge-Cases: 0, Precision 0, große Werte, kurze Strings */
+	printf("M4: edge-ish values\n");
+	org = printf(
+		"M4: d=%05d u=%5.0u x=%.0x X=%#08X s=%.2s p=%10p %%=%%\n",
+		d_pos, 0u, 0u, ux_big, short_str, ptr1
+	);
+	bonus = ft_printf_bonus(
+		"M4: d=%05d u=%5.0u x=%.0x X=%#08X s=%.2s p=%10p %%=%%\n",
+		d_pos, 0u, 0u, ux_big, short_str, ptr1
+	);
+	printf("M4: bonus:%d VS org %d\n\n", bonus, org);
+
+	printf("================  END OF ALL-IN-ONE TEST  ==================\n\n");
+}
 
 
 int main(void)
@@ -780,5 +853,6 @@ int main(void)
 	test_upp_hex_valid_options();
 	test_string_valid_options();
 	test_unsigned_valid_options();
+	test_all_in_one_valid();
 	return (0);
 }

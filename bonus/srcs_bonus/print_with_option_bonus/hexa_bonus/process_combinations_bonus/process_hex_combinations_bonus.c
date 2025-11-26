@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 20:04:36 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/23 04:51:28 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/26 21:53:25 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@
 // deactivates all options that conflict with %x or %X formatting
 static void	deactivate_conflicting_options(t_data *data)
 {
-	if (zero_is_active(data) && (precision_is_active(data)
-			|| minus_is_active(data)))
+	if ((zero_is_active(data) && (precision_is_active(data)
+			|| minus_is_active(data))))
 		deactivate_zero(data);
 }
 
@@ -42,12 +42,23 @@ static void	process_combinations_b(t_data *data)
 		process_hex_minus_hash_width(data);
 	else if (only_minus_hash_width_precision(data))
 		process_hex_minus_hash_width_precision(data);
+	else
+	{
+		set_variadic_argument_printed_true(data);
+		if (data->spec.low_hex.flag.active == true)
+		{
+			process_low_hex(data);
+		}
+		else
+			process_upp_hex(data);
+	}
 }
 
 // top-level dispatcher for all hex formatting combinations
 void	process_hex_combinations_a(t_data *data)
 {
 	deactivate_conflicting_options(data);
+
 	if (only_width(data))
 		process_hex_width(data);
 	else if (only_precision(data))

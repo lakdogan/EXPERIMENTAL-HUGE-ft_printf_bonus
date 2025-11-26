@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 22:37:05 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 22:47:20 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/26 21:15:39 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 // handles decimal formatting when only '+' flag is active
 void	process_only_plus(t_data *data)
 {
+	data->spec.decimal.flag.sign_is_printed = false;
 	print_sign(data);
 	set_options_are_processed(data);
 	deactivate_plus(data);

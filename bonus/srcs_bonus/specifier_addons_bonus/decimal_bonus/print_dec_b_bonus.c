@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:39:41 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:30:31 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/26 22:02:11 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ void	print_decimal_with_sign(t_data *data)
 	print_sign(data);
 	fill_decimal_buffer(data);
 	print_decimal_from_buffer(data);
+	data->spec.decimal.flag.sign_is_printed = false;
 }
 
 // prints sign if not already printed

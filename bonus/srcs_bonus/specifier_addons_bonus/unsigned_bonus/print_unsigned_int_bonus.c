@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 20:14:52 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/25 20:28:19 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/26 22:14:39 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,24 +22,11 @@ void	print_zero_unsigned_int_value(t_data *data)
 	ft_modified_putchar(data, ZERO_CHAR);
 }
 
-void	print_null_byte(t_data *data)
-{
-	ssize_t count_print;
-	
-	count_print = 0;
-	count_print = write(1, "\0", 1);
-	if (count_print == WRITE_ERROR)
-		data->count = -1;
-}
-
 // prints unsigned int digits from buffer and updates count
 void	print_unsigned_int_from_buffer(t_data *data)
 {
 	if (data->printdata.print_null_byte)
-	{
-		print_null_byte(data);
 		return ;
-	}
 	if (data->spec.unsigned_int.value == ZERO_VALUE)
 	{
 		ft_modified_putchar(data, ZERO_CHAR);

@@ -6,14 +6,14 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 20:18:20 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/09 15:40:50 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/26 20:28:33 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes_bonus/ft_printf_bonus.h"
 
 // prints formatted output with options like printf
-int	ft_printf_bonus(const char *format, ...)
+int	ft_printf(const char *format, ...)
 {
 	t_data	data;
 

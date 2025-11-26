@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 19:27:39 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/23 06:05:28 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/26 22:19:32 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ static void	deactivate_unused_options(t_data *data)
 	deactivate_plus(data);
 	deactivate_space(data);
 	deactivate_precision(data);
+	if (only_minus(data))
+		deactivate_minus(data);
 }
 
 // top-level dispatcher for '%c' with width, minus, and zero combinations

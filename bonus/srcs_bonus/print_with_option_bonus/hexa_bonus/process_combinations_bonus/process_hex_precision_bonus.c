@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 21:36:31 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/20 21:26:15 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/26 20:23:38 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,10 @@
 #include "../../../../includes_options_bonus/options_bonus.h"
 #include "../../../../includes_spec_bonus/specs_bonus.h"
 
-static bool	print_amount_is_zero_or_neg(t_data *data)
-{
-	return (data->opt_format.precision.print_amount <= 0);
-}
+// static bool	print_amount_is_zero_or_neg(t_data *data)
+// {
+// 	return (data->opt_format.precision.print_amount <= 0);
+// }
 
 // handles lowercase hexadecimal formatting when only precision is active
 static void	process_low_hex_precision(t_data *data)
