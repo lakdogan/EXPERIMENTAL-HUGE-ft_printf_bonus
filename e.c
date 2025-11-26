@@ -672,6 +672,103 @@ static void test_string_valid_options(void)
 	printf("=============  END OF %%s VALID OPTIONS TEST  ==============\n\n");
 }
 
+static void test_unsigned_valid_options(void)
+{
+	int          org;
+	int          bonus;
+	unsigned int u0     = 0u;
+	unsigned int u_small = 42u;
+	unsigned int u_mid   = 123456u;
+	unsigned int u_max   = UINT_MAX;
+
+	printf("============================================================\n");
+	printf("=================   %%u VALID OPTIONS TEST   ===============\n");
+	printf("============================================================\n\n");
+
+	/* 1) plain %u */
+	printf("U1: plain %%u\n");
+	org = printf("U1: |%u| |%u| |%u|\n", u0, u_small, u_max);
+	bonus = ft_printf_bonus("U1: |%u| |%u| |%u|\n", u0, u_small, u_max);
+	printf("U1: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 2) width only */
+	printf("U2: width only\n");
+	org = printf("U2: |%5u| |%10u| |%2u|\n", u_small, u_small, u_small);
+	bonus = ft_printf_bonus("U2: |%5u| |%10u| |%2u|\n", u_small, u_small, u_small);
+	printf("U2: bonus:%d VS org %d\n\n", bonus, org);
+
+	org = printf("U2-2: width with big values: |%10u| |%10u|\n", u_mid, u_max);
+	bonus = ft_printf_bonus("U2-2: width with big values: |%10u| |%10u|\n", u_mid, u_max);
+	printf("U2-2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 3) precision only */
+	printf("U3: precision only\n");
+	org = printf("U3: |%.0u| (0) |%.1u| |%.5u|\n", u0, u_small, u_small);
+	bonus = ft_printf_bonus("U3: |%.0u| (0) |%.1u| |%.5u|\n", u0, u_small, u_small);
+	printf("U3: bonus:%d VS org %d\n\n", bonus, org);
+
+	org = printf("U3-2: precision with big values: |%.5u| |%.10u|\n", u_mid, u_max);
+	bonus = ft_printf_bonus("U3-2: precision with big values: |%.5u| |%.10u|\n", u_mid, u_max);
+	printf("U3-2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 4) width + precision */
+	printf("U4: width + precision\n");
+	org = printf("U4: |%8.5u| |%10.4u| |%4.6u|\n", u_small, u_mid, u_max);
+	bonus = ft_printf_bonus("U4: |%8.5u| |%10.4u| |%4.6u|\n", u_small, u_mid, u_max);
+	printf("U4: bonus:%d VS org %d\n\n", bonus, org);
+
+	org = printf("U4-2: width+precision with 0: |%5.0u| |%8.3u|\n", u0, u0);
+	bonus = ft_printf_bonus("U4-2: width+precision with 0: |%5.0u| |%8.3u|\n", u0, u0);
+	printf("U4-2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 5) minus + width */
+	printf("U5: minus + width\n");
+	org = printf("U5: |%-5u| |%-10u| |%-3u|\n", u_small, u_mid, u_max);
+	bonus = ft_printf_bonus("U5: |%-5u| |%-10u| |%-3u|\n", u_small, u_mid, u_max);
+	printf("U5: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 6) minus + width + precision */
+	printf("U6: minus + width + precision\n");
+	org = printf("U6: |%-8.5u| |%-10.4u| |%-6.3u|\n", u_small, u_mid, u_max);
+	bonus = ft_printf_bonus("U6: |%-8.5u| |%-10.4u| |%-6.3u|\n", u_small, u_mid, u_max);
+	printf("U6: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 7) zero + width (VALID: kein '-', keine precision) */
+	printf("U7: zero + width\n");
+	org = printf("U7: |%05u| |%010u| |%08u|\n", u_small, u_mid, u_max);
+	bonus = ft_printf_bonus("U7: |%05u| |%010u| |%08u|\n", u_small, u_mid, u_max);
+	printf("U7: bonus:%d VS org %d\n\n", bonus, org);
+
+	org = printf("U7-2: zero+width with 0: |%05u| |%010u|\n", u0, u0);
+	bonus = ft_printf_bonus("U7-2: zero+width with 0: |%05u| |%010u|\n", u0, u0);
+	printf("U7-2: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 8) width/precision mit Text drumherum */
+	printf("U8: width/precision with surrounding text\n");
+	org = printf("U8: [%-10.5u-END] [START-%8.3u] [__%6.4u__]\n",
+		u_small, u_mid, u_max);
+	bonus = ft_printf_bonus("U8: [%-10.5u-END] [START-%8.3u] [__%6.4u__]\n",
+		u_small, u_mid, u_max);
+	printf("U8: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 9) big width + precision */
+	printf("U9: big width + precision\n");
+	org = printf("U9: |%20.10u| |%-20.10u|\n", u_max, u_max);
+	bonus = ft_printf_bonus("U9: |%20.10u| |%-20.10u|\n", u_max, u_max);
+	printf("U9: bonus:%d VS org %d\n\n", bonus, org);
+
+	/* 10) multiple %%u in one line */
+	printf("U10: multiple %%u in one format\n");
+	org = printf("U10: a=%u b=%8u c=%-6.3u d=%05u\n",
+		u0, u_small, u_mid, u_max);
+	bonus = ft_printf_bonus("U10: a=%u b=%8u c=%-6.3u d=%05u\n",
+		u0, u_small, u_mid, u_max);
+	printf("U10: bonus:%d VS org %d\n\n", bonus, org);
+
+	printf("=============  END OF %%u VALID OPTIONS TEST  ==============\n\n");
+}
+
+
 
 int main(void)
 {
@@ -682,5 +779,6 @@ int main(void)
 	test_low_hex_valid_options();
 	test_upp_hex_valid_options();
 	test_string_valid_options();
+	test_unsigned_valid_options();
 	return (0);
 }

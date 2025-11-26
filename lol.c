@@ -4,12 +4,14 @@ int main(void)
 {
     int org;
     int bonus;
-    unsigned int x = 420;
+    unsigned int x = 150;
 
-    org = printf("%115uf\n", x);
-    printf(" -> org returned: %d\n", org);
-    bonus = ft_printf_bonus("%115uf\n", x);
+
+    bonus = ft_printf_bonus("%-0uf\n", x);
     printf(" -> org returned: %d\n", bonus);
+
+    org = printf("%-0uf\n", x);
+    printf(" -> org returned: %d\n", org);
     return 0;
 }
  

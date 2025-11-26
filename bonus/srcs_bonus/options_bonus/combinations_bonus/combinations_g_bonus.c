@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 04:14:43 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/23 04:49:16 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/25 20:50:07 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,15 @@ bool	only_space_minus_width_precision(t_data *data)
 {
 	return (width_is_active(data) && precision_is_active(data)
 		&& minus_is_active(data) && space_is_active(data)
+		&& !hashtag_is_active(data) && !plus_is_active(data)
+		&& !zero_is_active(data));
+}
+
+// detects only '-'
+bool	only_minus(t_data *data)
+{
+	return (!width_is_active(data) && !precision_is_active(data)
+		&& minus_is_active(data) && !space_is_active(data)
 		&& !hashtag_is_active(data) && !plus_is_active(data)
 		&& !zero_is_active(data));
 }
