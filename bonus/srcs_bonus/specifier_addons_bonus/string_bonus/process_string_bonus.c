@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:09:18 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/24 19:55:40 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/26 23:37:48 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 // calculates string length for spec struct
 void	get_str_len(t_data *data)
 {
+	data->spec.string.len = 0;
 	while (data->spec.string.value[data->spec.string.len] != '\0')
 		data->spec.string.len++;
 }

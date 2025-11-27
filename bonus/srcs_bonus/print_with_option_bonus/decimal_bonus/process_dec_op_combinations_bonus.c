@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:20:35 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/23 04:50:36 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/27 04:39:45 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,18 @@
 #include "../../../includes_bonus/specifiers_bonus/specifiers_bonus.h"
 #include "../../../includes_options_bonus/options_bonus.h"
 #include "../../../includes_spec_bonus/specs_bonus.h"
+
+void	process_only_minus_precision(t_data *data)
+{
+	set_amount_for_precision(data);
+	if (precision_value_is_zero(data) && dec_is_zero(data))
+		return ;
+	set_options_are_processed(data);
+	if (dec_is_negative_value(data))
+		print_sign(data);
+	zero_padding(data, data->opt_format.precision.print_amount);
+	process_decimal(data);
+}
 
 // processes width/precision and flag combinations
 static void	process_combinations_d(t_data *data)
@@ -25,10 +37,13 @@ static void	process_combinations_d(t_data *data)
 		process_only_minus_space_width(data);
 	else if (only_space_zero_width(data))
 		process_only_space_zero_width(data);
-	else if (only_minus_plus_width_precision(data))
+	else if (only_minus_plus_width_precision(data)
+		|| only_minus_width_precision(data))
 		process_only_minus_plus_width_precision(data);
 	else if (only_space_minus_width_precision(data))
 		process_only_minus_space_width_precision_bonus(data);
+	else if (only_minus_precision(data))
+		process_only_minus_precision(data);
 	else
 	{
 		set_options_are_processed(data);
@@ -89,8 +104,6 @@ void	process_combinations_a(t_data *data)
 		process_only_width(data);
 	else if (only_width_precision(data))
 		process_only_width_precision(data);
-	else if (only_minus_width_precision(data))
-		process_only_minus_width_precision(data);
 	else if (only_plus_width_precision(data))
 		process_only_plus_width_precision(data);
 	else if (only_space_width_precision(data))

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 20:51:55 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/23 06:06:05 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/27 00:00:39 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 // prints decimal value using option combinations
 int	print_decimal_with_options(t_data *data)
 {
+
 	process_combinations_a(data);
 	return (1);
 }

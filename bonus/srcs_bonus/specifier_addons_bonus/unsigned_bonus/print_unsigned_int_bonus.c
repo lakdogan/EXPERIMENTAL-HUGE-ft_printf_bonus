@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 20:14:52 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/26 22:14:39 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/27 04:21:54 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,10 @@
 // prints zero for unsigned int value and updates count
 void	print_zero_unsigned_int_value(t_data *data)
 {
-	ft_modified_putchar(data, ZERO_CHAR);
+	if (precision_is_active(data) && precision_value_is_zero(data) && unsigned_int_is_zero(data))
+		ft_modified_putchar(data, ' ');
+	else
+		ft_modified_putchar(data, ZERO_CHAR);
 }
 
 // prints unsigned int digits from buffer and updates count

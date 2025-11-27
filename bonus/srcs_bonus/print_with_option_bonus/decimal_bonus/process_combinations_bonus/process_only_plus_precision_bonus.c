@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 22:55:07 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:27:39 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/27 03:34:03 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,8 @@
 void	process_only_plus_precision(t_data *data)
 {
 	set_amount_for_precision(data);
-	print_sign(data);
+	if (plus_is_active(data))
+		print_sign(data);
 	zero_padding(data, data->opt_format.precision.print_amount);
 	set_options_are_processed(data);
 	if (decimal_and_precision_are_both_zero(data))

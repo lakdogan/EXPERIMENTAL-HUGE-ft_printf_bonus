@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 04:17:06 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/23 04:50:49 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/27 03:33:36 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,29 @@ void	process_only_minus_plus_width_precision(t_data *data)
 {
 	set_amount_for_width(data);
 	set_amount_for_precision(data);
-	print_sign(data);
+	if (plus_is_active(data) || dec_is_negative_value(data))
+	{
+		print_sign(data);
+		if (width_value_is_greater_then_decimal_len(data))
+			data->opt_format.width.print_amount = data->opt_format.width.value
+				- data->spec.decimal.len;
+		if (precision_value_is_greater_then_decimal_len(data) && precision_is_greater_than_width(data))
+			data->opt_format.width.print_amount = ZERO_VALUE;
+			
+	}
+	if (!precision_value_is_greater_then_decimal_len(data) && !width_value_is_greater_then_decimal_len(data))
+		data->opt_format.precision.print_amount = 0;
 	zero_padding(data, data->opt_format.precision.print_amount);
 	set_options_are_processed(data);
-	process_decimal(data);
-	data->opt_format.width.print_amount -= SIGN;
+	if (dec_is_zero(data) && precision_value_is_zero(data) && only_minus_width_precision(data))
+		data->opt_format.width.print_amount = data->opt_format.width.value;
+	if (!dec_is_zero(data) && !precision_value_is_zero(data))
+		process_decimal(data);
+	if (plus_is_active(data))
+		data->opt_format.width.print_amount -= SIGN;
+	if (width_value_is_greater_then_precision_value(data) && width_value_is_greater_then_decimal_len(data) && !precision_value_is_zero(data))
+		data->opt_format.width.print_amount =  data->opt_format.width.value - data->opt_format.precision.value;
+	if (width_value_is_greater_then_precision_value(data) && width_value_is_greater_then_decimal_len(data) && dec_is_negative_value(data) && !precision_value_is_zero(data))
+		data->opt_format.width.print_amount =  data->opt_format.width.value - data->opt_format.precision.print_amount - data->spec.decimal.len + 1 -SIGN;
 	space_padding(data, data->opt_format.width.print_amount);
 }

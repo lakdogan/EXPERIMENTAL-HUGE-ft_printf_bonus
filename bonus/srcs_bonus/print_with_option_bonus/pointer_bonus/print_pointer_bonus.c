@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 04:58:44 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/23 16:19:38 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/26 23:46:38 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,8 @@ static void	deactivate_unused_options(t_data *data)
 	deactivate_space(data);
 	if (minus_is_active(data) && zero_is_active(data))
 		deactivate_zero(data);
+	if (only_minus(data))
+		deactivate_minus(data);
 }
 
 // computes width padding amount for '%p'

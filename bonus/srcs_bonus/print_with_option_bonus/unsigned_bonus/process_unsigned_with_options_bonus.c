@@ -24,7 +24,7 @@ static void	deactivate_conflicting_options(t_data *data)
 	deactivate_space(data);
 	if (only_minus(data))
 		deactivate_minus(data);
-	if (precision_is_active(data) && zero_is_active(data))
+	if ((precision_is_active(data) && zero_is_active(data)) || only_zero(data))
 		deactivate_zero(data);
 	if (hashtag_is_active(data))
 		deactivate_hashtag(data);

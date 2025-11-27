@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 23:28:54 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 23:37:54 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/27 01:23:54 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 // handles decimal formatting when '-' flag and width are active
 void	process_only_minus_width(t_data *data)
 {
+	
 	if (!continue_with_process_option(data))
 	{
 		set_amount_for_width(data);

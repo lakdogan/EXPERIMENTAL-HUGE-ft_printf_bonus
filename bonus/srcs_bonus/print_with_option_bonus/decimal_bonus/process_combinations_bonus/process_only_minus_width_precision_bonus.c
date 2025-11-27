@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 20:26:37 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/19 20:05:24 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/27 03:33:50 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,10 +41,29 @@ void	process_only_minus_width_precision(t_data *data)
 	if (!continue_with_process_option(data))
 	{
 		set_amount_for_width(data);
-		set_amount_for_precision(data);
+		// set_amount_for_precision(data);
 		correct_space_print_amount_if_need(data);
 		adjust_prints(data);
 		print_negative_sign_only(data);
+		if ((data->opt_format.width.value == 1
+				&& precision_is_greater_than_width(data))
+			|| (width_is_active(data) && precision_is_greater_than_width(data)))
+			if (data->spec.decimal.len < data->opt_format.precision.value)
+				data->opt_format.precision.print_amount = data->opt_format.precision.value
+					- data->spec.decimal.len;
+		if (dec_is_negative_value(data))
+		{
+			data->opt_format.precision.print_amount += SIGN;
+			// if (data->opt_format.width.print_amount > ZERO_VALUE)
+			// 	data->opt_format.width.print_amount--;
+			if (data->opt_format.precision.print_amount > ZERO_VALUE)
+				data->opt_format.precision.print_amount--;
+			if (width_value_is_greater_then_precision_value(data)){
+				data->opt_format.precision.print_amount++;
+				if (data->opt_format.width.print_amount > ZERO_VALUE)
+					data->opt_format.width.print_amount--;
+			}
+		}
 		zero_padding(data, data->opt_format.precision.print_amount);
 		set_options_are_processed(data);
 		set_continue_with_process_option(data);
