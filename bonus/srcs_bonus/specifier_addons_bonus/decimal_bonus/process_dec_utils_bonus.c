@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 14:25:25 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/29 14:27:15 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/29 15:06:55 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	get_decimal_data(t_data *data)
 		if (dec_is_int_min(data))
 		{
 			data->spec.decimal.flag.is_int_min = true;
-			data->spec.decimal.len = INT_MIN_LENGTH;
+			data->spec.decimal.len = DECIMAL_BASE;
 		}
 		else
 			fill_decimal_buffer(data);

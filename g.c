@@ -6,8 +6,11 @@ int main(void)
     int org;
     int bonus;
 
-    ft_printf("%d\n", 0);
-    // printf("%d\n", (int)-2147483648);
+    ft_printf("%-10d.\n", 100);
+    printf("%-10d.\n", 100);
+  
+    // 10000     .
+
 
 
     // ft_printf("2nd TEST F > %.20i\n", 1023);

@@ -6,13 +6,19 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:33:18 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/28 21:29:43 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/29 15:20:53 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../../../includes_bonus/ft_printf_bonus.h"
 #include "../../../../../includes_bonus/print_bonus/print_bonus.h"
 #include "../../../../../includes_options_bonus/options_bonus.h"
+#include "../../../../../includes_spec_bonus/specs_bonus.h"
+
+bool	precision_print_amount_is_greater_zero(t_data *data)
+{
+	return (data->opt_format.precision.print_amount > ZERO_VALUE);
+}
 
 static void	get_precision_print_amount(t_data *data)
 {
@@ -21,16 +27,13 @@ static void	get_precision_print_amount(t_data *data)
 		data->opt_format.precision.print_amount
 			= data->opt_format.precision.value
 			- data->spec.decimal.len;
-	if (data->spec.decimal.flag.is_negative == true)
-		data->opt_format.precision.print_amount += 1;
+	if (dec_is_zero(data) && precision_print_amount_is_greater_zero(data))
+		data->opt_format.precision.print_amount = data->opt_format.precision.value;	
 }
 
 static bool	should_print_zeros(t_data *data)
 {
-	return (precision_value_is_greater_then_decimal_len(data)
-		|| (precision_value_is_equal_dec_len(data)
-			&& data->spec.decimal.value != ZERO_VALUE
-			&& data->spec.decimal.flag.is_negative == true));
+	return (precision_value_is_greater_then_decimal_len(data));
 }
 
 // sets amount of zero padding for decimals

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:26:21 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/29 14:27:03 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/29 14:34:07 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,15 @@
 #include "../../../includes_options_bonus/options_bonus.h"
 #include "../../../includes_spec_bonus/specs_bonus.h"
 
-
-
 void	process_decimal(t_data *data)
 {
 	deactivate_minus_if_no_format_options(data);
 	get_decimal_data(data);
 	if (have_to_process_options(data))
-		return;
+		return ;
 	if (is_not_negative_decimal_number(data))
 		print_decimal_value(data);
 	if (continue_with_process_option(data))
-		process_combinations_a(data);	
+		process_combinations_a(data);
 	set_variadic_argument_printed_true(data);
 }
