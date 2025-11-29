@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:56:45 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/27 04:19:33 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/28 23:00:35 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,5 +20,5 @@ void	process_only_width(t_data *data)
 	set_amount_for_width(data);
 	space_padding(data, data->opt_format.width.print_amount);
 	set_options_are_processed(data);
-	process_decimal(data);
+	print_decimal_value(data);
 }

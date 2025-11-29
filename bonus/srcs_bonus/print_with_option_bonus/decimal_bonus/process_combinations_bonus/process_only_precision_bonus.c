@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 22:26:03 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 22:36:01 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/28 21:39:14 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@
 void	process_only_precision(t_data *data)
 {
 	set_amount_for_precision(data);
+	if (dec_is_zero(data))
+		data->opt_format.precision.print_amount = data->opt_format.precision.value;
 	if (data->spec.decimal.flag.is_negative)
 		print_negative_sign_only(data);
 	zero_padding(data, data->opt_format.precision.print_amount);

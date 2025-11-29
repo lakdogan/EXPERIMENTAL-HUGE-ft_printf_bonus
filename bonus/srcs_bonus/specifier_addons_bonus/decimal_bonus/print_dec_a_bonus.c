@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:36:45 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/27 04:03:17 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/28 22:33:09 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@ void	print_decimal_from_buffer(t_data *data)
 {
 	if (dec_is_zero(data))
 	{
-		data->spec.decimal.print_buffer[0] = 0;
-		data->spec.decimal.pidx = 1;
+		ft_modified_putchar(data, '0');
+		return ;
 	}
 	while (data->spec.decimal.pidx--)
 		ft_modified_putchar(data,
@@ -69,7 +69,6 @@ void	print_int_min(t_data *data)
 // prints decimal value normally
 void	print_decimal_value(t_data *data)
 {
-	fill_decimal_buffer(data);
 	print_decimal_from_buffer(data);
 }
 

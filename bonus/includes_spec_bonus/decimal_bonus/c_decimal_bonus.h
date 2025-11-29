@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:49:24 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/07 20:03:51 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/29 14:11:59 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@
 # define INT_MIN_STRING_NO_SIGN "2147483648"
 # define BY_MINUS_SIGN -1
 # define DECIMAL_SPECIFIER 'd'
+# define INT_MIN_LENGTH 11
 # define NULL_TERMINATOR 1
 
 #endif

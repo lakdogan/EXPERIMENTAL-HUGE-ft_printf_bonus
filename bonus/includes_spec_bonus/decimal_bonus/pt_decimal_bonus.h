@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 16:49:27 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/17 00:37:52 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/29 14:28:47 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,5 +48,14 @@ void	set_sign_printed_true(t_data *data);
 void	set_is_zero_true(t_data *data);
 
 void	check_negative_decimal_value(t_data *data);
+
+bool	options_are_active(t_data *data);
+bool	have_to_process_options(t_data *data);
+bool	options_are_processed_and_dec_is_int_min(t_data *data);
+bool	options_are_not_active_and_dec_is_int_min(t_data *data);
+bool	is_not_negative_decimal_number(t_data *data);
+
+void	deactivate_minus_if_no_format_options(t_data *data);
+void	get_decimal_data(t_data *data);
 
 #endif

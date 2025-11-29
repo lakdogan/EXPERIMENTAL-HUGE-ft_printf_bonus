@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:33:18 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/20 19:16:09 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/28 21:29:43 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 
 static void	get_precision_print_amount(t_data *data)
 {
+
 	if (data->opt_format.precision.value >= data->spec.decimal.len)
 		data->opt_format.precision.print_amount
 			= data->opt_format.precision.value
