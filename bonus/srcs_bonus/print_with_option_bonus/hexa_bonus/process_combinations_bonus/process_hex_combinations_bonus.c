@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 20:04:36 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/26 21:53:25 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/30 15:21:44 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,8 @@ static void	deactivate_conflicting_options(t_data *data)
 	if ((zero_is_active(data) && (precision_is_active(data)
 			|| minus_is_active(data))))
 		deactivate_zero(data);
+	if (only_minus(data) || only_minus_precision(data))
+		deactivate_minus(data);
 }
 
 // dispatches secondary hex formatting combinations
@@ -44,11 +46,9 @@ static void	process_combinations_b(t_data *data)
 		process_hex_minus_hash_width_precision(data);
 	else
 	{
-		set_variadic_argument_printed_true(data);
-		if (data->spec.low_hex.flag.active == true)
-		{
+		set_options_are_processed(data);
+		if (data->specifier.type == LOWERCASE_HEX)
 			process_low_hex(data);
-		}
 		else
 			process_upp_hex(data);
 	}

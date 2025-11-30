@@ -6,8 +6,9 @@ int main(void)
     int org;
     int bonus;
 
-    ft_printf("%020.20d.\n", -42000);
-    printf("%020.20d.\n", -42000);
+    ft_printf("%-x\n", 1);
+    printf("%-x\n", 1);
+
 
 
   
