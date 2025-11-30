@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 23:28:54 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/29 17:11:08 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/30 11:04:59 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,6 @@ void	process_only_minus_width(t_data *data)
 	if (!continue_with_process_option(data))
 	{
 		set_amount_for_width(data);
-		if (!dec_is_negative_value(data) && !dec_is_zero(data))
-			data->opt_format.width.print_amount = ; // TODO> FIND THE RIGHT CALCULATION FORMULA!
 		print_negative_sign_only(data);
 		set_options_are_processed(data);
 		set_continue_with_process_option(data);

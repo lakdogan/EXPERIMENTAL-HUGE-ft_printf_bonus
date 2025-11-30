@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/19 21:34:45 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/26 20:22:53 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/30 12:22:44 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,4 +57,22 @@ void	calculate_print_amounts_a(t_data *data)
 	}
 	data->opt_format.width.print_amount = space_print_amount;
 	data->opt_format.precision.print_amount = zero_print_amount;
+}
+
+// calculates width padding as width - precision for decimals
+void	calculate_dec_width_substract_precision_print_amount(t_data *data)
+{
+	if (width_greater_or_equal_precision(data))
+		data->opt_format.width.print_amount = data->opt_format.width.value
+			- data->opt_format.precision.value;
+}
+
+// calculates width padding as width - decimal length (accounting for sign)
+void	calculate_dec_width_substract_dec_len_print_amount(t_data *data)
+{
+	if (width_is_greater_or_equal_dec_len(data))
+		data->opt_format.width.print_amount = data->opt_format.width.value
+			- data->spec.decimal.len;
+	if (dec_is_negative_value(data) && width_print_amount_is_greater_zero(data))
+		data->opt_format.width.print_amount--;
 }

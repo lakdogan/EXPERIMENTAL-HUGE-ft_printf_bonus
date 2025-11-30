@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:26:21 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/29 14:34:07 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/30 12:16:43 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include "../../../includes_options_bonus/options_bonus.h"
 #include "../../../includes_spec_bonus/specs_bonus.h"
 
+// processes decimal specifiers %i and %d
 void	process_decimal(t_data *data)
 {
 	deactivate_minus_if_no_format_options(data);

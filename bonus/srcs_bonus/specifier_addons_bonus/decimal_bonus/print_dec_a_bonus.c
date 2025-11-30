@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 22:36:45 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/28 22:33:09 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/30 12:20:51 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,7 @@ void	print_decimal_value(t_data *data)
 	print_decimal_from_buffer(data);
 }
 
+// print minus if decimal value is negative and the sign is not printed
 void	print_negative_sign_only(t_data *data)
 {
 	if (!check_if_sign_is_printed(data))

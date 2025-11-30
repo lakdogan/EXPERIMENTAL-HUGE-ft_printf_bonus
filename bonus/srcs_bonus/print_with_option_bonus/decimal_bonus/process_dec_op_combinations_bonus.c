@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:20:35 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/29 16:33:53 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/30 12:26:39 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 #include "../../../includes_options_bonus/options_bonus.h"
 #include "../../../includes_spec_bonus/specs_bonus.h"
 
+// handles decimal formatting when only '-' and precision are active
 void	process_only_minus_precision(t_data *data)
 {
 	set_amount_for_precision(data);
@@ -86,21 +87,10 @@ static void	process_combinations_b(t_data *data)
 		process_combinations_c(data);
 }
 
-// disables flags that conflict with minus/plus/space/precision combinations
-static void	deactivate_unused_options(t_data *data)
-{
-	if (plus_is_active(data) && space_is_active(data))
-		deactivate_space(data);
-	if (precision_is_active(data) && zero_is_active(data))
-		deactivate_zero(data);
-	if (hashtag_is_active(data))
-		deactivate_hashtag(data);
-}
-
 // top-level decimal combination processor
 void	process_combinations_a(t_data *data)
 {
-	deactivate_unused_options(data);
+	deactivate_unused_process_dec_options(data);
 	if (only_width(data))
 		process_only_width(data);
 	else if (only_width_precision(data))
