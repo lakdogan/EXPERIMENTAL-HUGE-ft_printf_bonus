@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   process_unsigned_unsigned_with_options_bonus.c              :+:      :+:    :+:   */
+/*   process_unsigned_with_options_bonus.c              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 20:47:22 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/24 21:09:31 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/30 15:03:46 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,14 +39,9 @@ void	process_unsigned_combinations(t_data *data)
 		process_unsigned_width(data);
 	else if (only_width_precision(data) || only_precision(data))
 		process_unsigned_width_precision(data);
-	else if (only_minus_width_precision(data) || only_minus_width(data))
+	else if (only_minus_width_precision(data) || only_minus_width(data)
+		|| only_minus_precision(data))
 		process_unsigned_minus_width_precision(data);
-	// else if (only_minus_width(data))
-	// 	process_unsigned_minus_width(data);
-	// else if (only_zero_width(data))
-	// 	process_unsigned_zero_width(data);
-	// else if (only_precision(data))
-	// 	process_unsigned_precision(data);
 	else
 	{
 		set_options_are_processed(data);

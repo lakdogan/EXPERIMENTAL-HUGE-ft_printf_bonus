@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 21:22:29 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/25 20:45:29 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/30 15:02:25 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,10 +28,10 @@ bool	process_zero_unsigned_int_value_and_precision(t_data *data)
 {
 	if (unsigned_int_and_precision_are_both_zero(data))
 	{
-        data->printdata.print_null_byte = true;
-        return (true);
-    }	
-    return (false);
+		data->printdata.print_null_byte = true;
+		return (true);
+	}
+	return (false);
 }
 
 // handle unsigned_int formatting when width and precision are both active
@@ -40,8 +40,8 @@ void	process_unsigned_width_precision(t_data *data)
 	set_unsigned_width_print_amount(data);
 	set_unsigned_precision_print_amount(data);
 	adjust_width_if_precision_is_active(data);
-    if (unsigned_int_and_precision_are_both_zero(data))
-        data->opt_format.width.print_amount++;
+	if (unsigned_int_and_precision_are_both_zero(data))
+		data->opt_format.width.print_amount++;
 	space_padding(data, data->opt_format.width.print_amount);
 	zero_padding(data, data->opt_format.precision.print_amount);
 	set_options_are_processed(data);

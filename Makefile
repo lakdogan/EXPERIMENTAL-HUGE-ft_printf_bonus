@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/30 12:29:38 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/11/30 15:07:21 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -234,20 +234,13 @@ FT_PRINTF_BONUS_FILES 		:= \
 										$(BONUS_OP_STRING_DIR)print_string_with_options_bonus.c \
 										$(BONUS_OP_UNSIGNED_DIR)print_unsigned_with_options_bonus.c \
 										$(BONUS_OP_UNSIGNED_DIR)process_unsigned_with_options_bonus.c \
-											$(BONUS_OP_UNSIGNED_COMB_DIR)process_unsigned_minus_width_bonus.c \
 											$(BONUS_OP_UNSIGNED_COMB_DIR)process_unsigned_minus_width_precision_bonus.c \
 											$(BONUS_OP_UNSIGNED_COMB_DIR)process_unsigned_width_bonus.c \
 											$(BONUS_OP_UNSIGNED_COMB_DIR)process_unsigned_width_precision_bonus.c \
-											$(BONUS_OP_UNSIGNED_COMB_DIR)process_unsigned_zero_bonus.c \
-											$(BONUS_OP_UNSIGNED_COMB_DIR)process_unsigned_zero_width_bonus.c \
-												$(BONUS_OP_UNSIGNED_UTILS_DIR)calculate_unsigned_print_amounts_a_bonus.c \
-												$(BONUS_OP_UNSIGNED_UTILS_DIR)calculate_unsigned_print_amounts_b_bonus.c \
 												$(BONUS_OP_UNSIGNED_UTILS_DIR)check_hex_options_bonus.c \
+												$(BONUS_OP_UNSIGNED_UTILS_DIR)conditions_unsigned_bonus.c \
 												$(BONUS_OP_UNSIGNED_UTILS_DIR)set_unsigned_prec_print_amount_bonus.c \
 												$(BONUS_OP_UNSIGNED_UTILS_DIR)set_unsigned_width_print_amount_bonus.c \
-												$(BONUS_OP_UNSIGNED_UTILS_DIR)unsigned_option_cases_a_bonus.c \
-												$(BONUS_OP_UNSIGNED_UTILS_DIR)unsigned_option_cases_b_bonus.c \
-												$(BONUS_OP_UNSIGNED_UTILS_DIR)unsigned_option_cases_c_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)check_all_specifiers_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)init_spec_ds_bonus.c \
 									$(BONUS_SPECIFIERS_ADDONS_DIR)validate_specifier_bonus.c \

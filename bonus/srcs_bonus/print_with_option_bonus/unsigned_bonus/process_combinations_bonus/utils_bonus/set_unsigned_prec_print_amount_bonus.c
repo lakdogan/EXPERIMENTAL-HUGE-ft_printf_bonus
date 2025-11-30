@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 21:30:38 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/25 20:36:07 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/30 15:02:09 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,8 @@ static void	get_precision_print_amount(t_data *data)
 {
 	if (data->opt_format.precision.value >= data->spec.unsigned_int.len)
 		data->opt_format.precision.print_amount
-			= data->opt_format.precision.value - data->spec.unsigned_int.len;
+			= data->opt_format.precision.value
+			- data->spec.unsigned_int.len;
 }
 
 static bool	should_print_zeros(t_data *data)
@@ -35,5 +36,4 @@ void	set_unsigned_precision_print_amount(t_data *data)
 {
 	if (should_print_zeros(data))
 		get_precision_print_amount(data);
-
 }

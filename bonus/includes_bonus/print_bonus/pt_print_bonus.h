@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/30 12:27:21 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/30 14:55:38 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -245,6 +245,12 @@ void	set_unsigned_precision_print_amount(t_data *data);
 void	process_unsigned_minus_width_precision(t_data *data);
 
 void	adjust_width_if_precision_is_active(t_data *data);
+
+bool	u_width_is_greater_equal_precision(t_data *data);
+bool	u_width_is_greater_equal_prec_unsigned_int_len(t_data *data);
+bool	unsigned_int_is_zero(t_data *data);
+bool	u_width_is_greater_equal_u_len(t_data *data);
+bool	u_is_zero(t_data *data);
 // end unsigned
 // option cases dec
 void	adjust_when_precision_greater_than_width(t_data *data);
