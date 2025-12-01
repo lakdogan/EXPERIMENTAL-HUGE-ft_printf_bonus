@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 19:32:00 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/26 20:37:35 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 22:55:07 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ void	init_print_ds(t_data *data)
 	data->printdata.processed_zeros = false;
 	data->printdata.low_hex_prefix_printed = false;
 	data->printdata.print_null_byte = false;
+	data->printdata.print_error_occured = false;
 }
 
 // reset all print-related data structures by reinitializing them

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 12:05:44 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/12/01 22:50:33 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 22:57:42 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,17 @@ void	ft_modified_putchar(t_data *data, unsigned char c)
 {
 	int	return_value;
 
-	return_value = write(STDOUT_FILENO, &c, sizeof(c));
-	if (return_value == WRITE_ERROR)
-		data->count = WRITE_ERROR;
-	else
-		data->count++;
+	if (data->printdata.print_error_occured == false)
+	{
+		return_value = write(STDOUT_FILENO, &c, sizeof(c));
+		if (return_value == WRITE_ERROR)
+		{
+			data->count = WRITE_ERROR;
+			data->printdata.print_error_occured = true;
+		}
+		else
+			data->count++;
+	}
 }
 
 // increments printed char count
