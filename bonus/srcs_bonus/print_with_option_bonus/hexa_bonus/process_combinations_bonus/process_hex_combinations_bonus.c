@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 20:04:36 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/12/01 21:29:59 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 22:35:40 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 static void	deactivate_conflicting_options(t_data *data)
 {
 	if ((zero_is_active(data) && (precision_is_active(data)
-			|| minus_is_active(data))))
+				|| minus_is_active(data))))
 		deactivate_zero(data);
 	if (only_minus(data) || only_minus_precision(data))
 		deactivate_minus(data);

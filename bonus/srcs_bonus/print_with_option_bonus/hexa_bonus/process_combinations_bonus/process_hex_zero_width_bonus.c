@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 19:45:48 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/26 21:48:51 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 22:36:03 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,6 @@ static void	process_upp_hex_zero_width(t_data *data)
 // dispatches zero+width handling for lowercase/uppercase hex
 void	process_hex_zero_width(t_data *data)
 {
-	
 	if (data->specifier.type == LOWERCASE_HEX)
 		process_low_hex_zero_width(data);
 	if (data->specifier.type == UPPERCASE_HEX)

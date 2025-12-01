@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 13:17:19 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/12/01 20:54:54 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 22:31:43 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,6 @@ void	handle_space_flag(t_data *data)
 	adjust_for_prec_zero_and_value_zero(data);
 	clamp_width_print_amount_to_zero_if_too_small(data);
 	print_space_dec_is_greater_width_prec(data);
-	
 }
 
 // Processes the ' ' flag combined with width + precision for decimal specifiers
@@ -42,7 +41,8 @@ void	process_only_space_width_precision(t_data *data)
 {
 	set_amount_for_precision(data);
 	set_amount_for_width(data);
-	if (dec_is_negative_value(data) && width_print_amount_is_greater_zero(data) && precision_value_is_greater_then_decimal_len(data))
+	if (dec_is_negative_value(data) && width_print_amount_is_greater_zero(data)
+		&& precision_value_is_greater_then_decimal_len(data))
 		data->opt_format.width.print_amount--;
 	handle_space_flag(data);
 	if (!data->printdata.processed_spaces)

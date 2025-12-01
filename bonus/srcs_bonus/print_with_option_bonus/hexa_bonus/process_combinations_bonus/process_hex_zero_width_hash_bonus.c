@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 18:43:35 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/12/01 21:34:26 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 22:36:15 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,12 @@ static void	process_low_hex_zero_hash_width(t_data *data)
 	if (data->spec.low_hex.value == ZERO_VALUE
 		&& data->opt_format.width.value > PREFIX_CHAR_LEN)
 		data->opt_format.width.print_amount += PREFIX_CHAR_LEN;
-	if (low_hex_value_is_zero(data) && data->opt_format.width.value > data->spec.low_hex.len)
-		data->opt_format.width.print_amount = data->opt_format.width.value - data->spec.low_hex.len;		
-	if (data->opt_format.width.value > data->spec.low_hex.len + PREFIX_CHAR_LEN || low_hex_value_is_zero(data))
+	if (low_hex_value_is_zero(data)
+		&& data->opt_format.width.value > data->spec.low_hex.len)
+		data->opt_format.width.print_amount = data->opt_format.width.value
+			- data->spec.low_hex.len;
+	if (data->opt_format.width.value > data->spec.low_hex.len + PREFIX_CHAR_LEN
+		|| low_hex_value_is_zero(data))
 		zero_padding(data, data->opt_format.width.print_amount);
 	deactivate_hashtag(data);
 	deactivate_width(data);
@@ -43,9 +46,12 @@ static void	process_upp_hex_zero_hash_width(t_data *data)
 	if (data->spec.upp_hex.value == ZERO_VALUE
 		&& data->opt_format.width.value > PREFIX_CHAR_LEN)
 		data->opt_format.width.print_amount += PREFIX_CHAR_LEN;
-	if (upp_hex_value_is_zero(data) && data->opt_format.width.value > data->spec.upp_hex.len)
-		data->opt_format.width.print_amount = data->opt_format.width.value - data->spec.upp_hex.len;
-	if (data->opt_format.width.value > data->spec.upp_hex.len + PREFIX_CHAR_LEN || upp_hex_value_is_zero(data))
+	if (upp_hex_value_is_zero(data)
+		&& data->opt_format.width.value > data->spec.upp_hex.len)
+		data->opt_format.width.print_amount = data->opt_format.width.value
+			- data->spec.upp_hex.len;
+	if (data->opt_format.width.value > data->spec.upp_hex.len + PREFIX_CHAR_LEN
+		|| upp_hex_value_is_zero(data))
 		zero_padding(data, data->opt_format.width.print_amount);
 	deactivate_hashtag(data);
 	deactivate_width(data);

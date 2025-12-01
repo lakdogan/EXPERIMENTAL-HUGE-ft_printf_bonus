@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 21:54:14 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/30 16:02:38 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 22:36:30 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,5 @@ void	process_literal_combinations(t_data *data)
 		process_literal_zero_width(data);
 	else if (!variadic_argument_already_printed(data))
 		process_literal(data);
-
 	reset_all(data);
 }

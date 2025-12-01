@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 20:34:36 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/12/01 21:22:30 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 22:35:52 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,6 @@ static void	process_low_hex_minus_hash_width(t_data *data)
 		space_padding(data, data->opt_format.width.print_amount);
 	else if (low_hex_value_is_zero(data))
 		space_padding(data, data->opt_format.width.print_amount);
-
 }
 
 // handles %-#X with width for uppercase hex

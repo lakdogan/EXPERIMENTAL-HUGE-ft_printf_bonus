@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 21:30:20 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/12/01 18:51:35 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 22:23:57 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,8 @@
 static void	get_width_print_amount(t_data *data)
 {
 	data->opt_format.width.print_amount = data->opt_format.width.value
-		- (data->opt_format.precision.print_amount + data->spec.unsigned_int.len);
+		- (data->opt_format.precision.print_amount
+			+ data->spec.unsigned_int.len);
 }
 
 // sets width print amount for '%u' if width padding is required

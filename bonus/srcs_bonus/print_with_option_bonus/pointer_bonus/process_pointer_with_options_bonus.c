@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 15:19:16 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/12/01 19:23:25 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 22:26:53 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,4 +37,25 @@ void	process_pointer_zero_width(t_data *data)
 	print_low_hex_prefix(data);
 	zero_padding(data, data->opt_format.width.print_amount);
 	print_pointer_adress(data);
+}
+
+// handles %p if the value is NULL
+void	process_pointer_null_case(t_data *data)
+{
+	if (data->opt_format.width.value <= PREFIX_CHAR_LEN)
+		print_low_hex_prefix(data);
+	else
+	{
+		set_point_width_print_amount(data);
+		space_padding(data, data->opt_format.width.print_amount);
+		print_low_hex_prefix(data);
+	}
+}
+
+// handles %p with '-' + width + precision
+void	process_pointer_minus_width_precision(t_data *data)
+{
+	print_low_hex_prefix(data);
+	set_point_width_print_amount(data);
+	space_padding(data, data->opt_format.width.print_amount);
 }

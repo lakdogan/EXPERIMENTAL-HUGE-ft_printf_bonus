@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 15:36:58 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/12/01 20:54:16 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 22:46:21 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ bool	width_value_is_greater_then_precision_value(t_data *data);
 bool	width_value_is_greater_then_decimal_len(t_data *data);
 bool	is_space_for_width_option(t_data *data);
 bool	precision_value_is_greater_then_decimal_len(t_data *data);
+bool	decimal_and_precision_are_both_zero(t_data *data);
 
 bool	width_print_amount_is_greater_zero(t_data *data);
 bool	width_is_greater_equal_prec_and_dec_len_and_sign(t_data *data);
@@ -210,6 +211,10 @@ int		print_pointer_with_options(t_data *data);
 void	process_pointer_width(t_data *data);
 void	process_pointer_minus_width(t_data *data);
 void	process_pointer_zero_width(t_data *data);
+void	set_point_width_print_amount(t_data *data);
+
+void	process_pointer_minus_width_precision(t_data *data);
+void	process_pointer_null_case(t_data *data);
 // end pointer
 // start string
 int		print_string_with_options(t_data *data);
@@ -269,6 +274,5 @@ void	clamp_width_print_amount_to_zero_if_too_small(t_data *data);
 void	adjust_for_prec_zero_and_value_zero(t_data *data);
 void	adjust_for_prec_zero_width_gt_declen_nonzero(t_data *data);
 void	print_space_dec_is_greater_width_prec(t_data *data);
-
 
 #endif

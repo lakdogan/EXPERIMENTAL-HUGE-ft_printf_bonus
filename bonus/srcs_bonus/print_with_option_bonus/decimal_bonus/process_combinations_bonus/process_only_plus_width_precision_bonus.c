@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 12:46:18 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/12/01 20:31:39 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 22:31:33 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,8 @@ void	process_only_plus_width_precision(t_data *data)
 {
 	set_amount_for_precision(data);
 	set_amount_for_width(data);
-	if (dec_is_negative_value(data) && width_print_amount_is_greater_zero(data) && precision_value_is_greater_then_decimal_len(data))
+	if (dec_is_negative_value(data) && width_print_amount_is_greater_zero(data)
+		&& precision_value_is_greater_then_decimal_len(data))
 		data->opt_format.width.print_amount--;
 	if (decimal_value_is_zero_or_positive(data))
 		handle_plus_flag(data);

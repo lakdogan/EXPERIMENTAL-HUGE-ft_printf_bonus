@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 20:38:30 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/26 23:41:34 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 22:24:39 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,13 +34,15 @@ void	print_string_by_precision(t_data *data, size_t print_amount)
 		ft_modified_putchar(data, data->spec.string.value[index++]);
 }
 
-// determines how many characters of the string should be printed based on precision
+// determines how many characters of 
+// the string should be printed based on precision
 void	set_string_precision_print_amount(t_data *data)
 {
 	if (data->spec.string.len <= data->opt_format.precision.value)
 		data->opt_format.precision.print_amount = data->spec.string.len;
 	else
-		data->opt_format.precision.print_amount = data->opt_format.precision.value;
+		data->opt_format.precision.print_amount
+			= data->opt_format.precision.value;
 }
 
 // computes width padding when both width and precision are active for '%s'
