@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 21:25:26 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/30 15:02:47 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 18:49:15 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	u_handle_zero_case(t_data *data)
 		else if (u_width_is_greater_equal_prec_unsigned_int_len(data)
 			&& precision_is_active(data))
 			data->opt_format.width.print_amount = data->opt_format.width.value
-				- data->opt_format.precision.print_amount;
+				- data->opt_format.precision.value;
 		else if (u_width_is_greater_equal_prec_unsigned_int_len(data)
 			&& !precision_is_active(data))
 			data->opt_format.width.print_amount = data->opt_format.width.value
@@ -62,8 +62,8 @@ void	u_handle_other_values(t_data *data)
 // handles '%u' formatting when '-', width and precision are active
 void	process_unsigned_minus_width_precision(t_data *data)
 {
-	set_unsigned_width_print_amount(data);
 	set_unsigned_precision_print_amount(data);
+	set_unsigned_width_print_amount(data);
 	u_handle_zero_case(data);
 	u_handle_other_values(data);
 	zero_padding(data, data->opt_format.precision.print_amount);

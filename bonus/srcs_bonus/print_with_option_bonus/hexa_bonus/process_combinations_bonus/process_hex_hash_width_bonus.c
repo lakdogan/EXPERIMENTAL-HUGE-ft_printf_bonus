@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 17:25:32 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/22 18:11:11 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 21:17:12 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ static void	process_low_hex_hash_width(t_data *data)
 	if (data->spec.low_hex.value == ZERO_VALUE
 		&& data->opt_format.width.value > PREFIX_CHAR_LEN)
 		data->opt_format.width.print_amount += PREFIX_CHAR_LEN;
+	if (data->opt_format.width.value < data->spec.low_hex.len + PREFIX_CHAR_LEN)
+		data->opt_format.width.print_amount = 0;
 	space_padding(data, data->opt_format.width.print_amount);
 	if (data->spec.low_hex.value != ZERO_VALUE)
 		print_low_hex_prefix(data);
@@ -38,6 +40,8 @@ static void	process_upp_hex_hash_width(t_data *data)
 	if (data->spec.upp_hex.value == ZERO_VALUE
 		&& data->opt_format.width.value > PREFIX_CHAR_LEN)
 		data->opt_format.width.print_amount += PREFIX_CHAR_LEN;
+	if (data->opt_format.width.value < data->spec.upp_hex.len + PREFIX_CHAR_LEN)
+		data->opt_format.width.print_amount = 0;
 	space_padding(data, data->opt_format.width.print_amount);
 	if (data->spec.upp_hex.value != ZERO_VALUE)
 		print_upp_hex_prefix(data);

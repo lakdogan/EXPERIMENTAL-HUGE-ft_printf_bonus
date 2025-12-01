@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 23:39:12 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/30 11:52:46 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 20:00:31 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,12 +30,12 @@ void	process_only_minus_plus_width(t_data *data)
 	if (!continue_with_process_option(data))
 	{
 		set_amount_for_width(data);
-		correct_space_print_amount_if_need(data);
-		adjust_prints(data);
+		// correct_space_print_amount_if_need(data);
+		// adjust_prints(data);
 		set_options_are_processed(data);
 		set_continue_with_process_option(data);
 		print_sign(data);
-		adjust_print_amount(data);
+		// adjust_print_amount(data);
 		process_decimal(data);
 	}
 	deactivate_continue_with_process_option(data);

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 23:01:48 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 23:08:30 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 20:34:07 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,5 +27,6 @@ void	process_only_space_precision(t_data *data)
 	set_options_are_processed(data);
 	if (decimal_and_precision_are_both_zero(data))
 		return ;
-	process_decimal(data);
+	if (!dec_is_zero(data))
+		process_decimal(data);
 }

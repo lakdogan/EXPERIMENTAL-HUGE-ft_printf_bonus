@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 15:58:33 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/30 12:30:37 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 20:57:44 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,4 +49,12 @@ void	deactivate_unused_process_dec_options(t_data *data)
 		deactivate_zero(data);
 	if (hashtag_is_active(data))
 		deactivate_hashtag(data);
+}
+
+void	print_space_dec_is_greater_width_prec(t_data *data)
+{
+	if (!dec_is_negative_value(data)
+		&& !width_value_is_greater_then_decimal_len(data)
+		&& !precision_value_is_greater_then_decimal_len(data))
+		ft_modified_putchar(data, SPACE_FLAG);
 }

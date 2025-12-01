@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 04:33:25 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/27 01:05:11 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 21:10:12 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,18 +16,29 @@
 #include "../../../../includes_options_bonus/options_bonus.h"
 #include "../../../../includes_spec_bonus/specs_bonus.h"
 
+void	set_pa(t_data *data)
+{
+	if (width_is_greater_equal_prec_and_dec_len(data))
+		data->opt_format.width.print_amount = data->opt_format.width.value - (data->opt_format.precision.print_amount + data->spec.decimal.len);
+}
+
 // handles decimal formatting when '-', space, width and precision are active
 void	process_only_minus_space_width_precision_bonus(t_data *data)
 {
-	set_amount_for_width(data);
+
 	set_amount_for_precision(data);
+	// set_amount_for_width(data);
+	set_pa(data);
 	if (dec_is_negative_value(data))
 		print_negative_sign_only(data);
 	else
 		ft_modified_putchar(data, SPACE_FLAG);
 	zero_padding(data, data->opt_format.precision.print_amount);
 	set_options_are_processed(data);
-	process_decimal(data);
+	if (!dec_is_zero(data))
+		process_decimal(data);
+	if (dec_is_zero(data))
+		data->opt_format.width.print_amount++;
 	if (data->opt_format.width.print_amount > 0)
 		data->opt_format.width.print_amount--;
 	space_padding(data, data->opt_format.width.print_amount);

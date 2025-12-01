@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 15:58:19 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/16 16:06:09 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 20:50:42 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,7 @@ void	print_leading_space_if_needed(t_data *data)
 {
 	if (precision_is_greater_than_width(data)
 		&& precision_value_is_greater_then_decimal_len(data)
-		&& !(dec_is_zero(data) && precision_is_greater_than_width(data)))
+		&& !(dec_is_zero(data) && precision_is_greater_than_width(data)) && !dec_is_negative_value(data))
 		ft_modified_putchar(data, ' ');
+
 }

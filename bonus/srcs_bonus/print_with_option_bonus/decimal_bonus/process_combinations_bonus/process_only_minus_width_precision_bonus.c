@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 20:26:37 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/30 11:48:17 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/11/30 15:55:10 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,16 @@ void	correct_space_print_amount_if_need(t_data *data)
 		data->opt_format.width.print_amount += 1;
 }
 
+static void	handle_zero_case_minus_width_precision(t_data *data)
+{
+	if (dec_is_zero(data))
+	{
+		if (width_value_is_greater_then_precision_value(data))
+			data->opt_format.width.print_amount = data->opt_format.width.value
+				- data->opt_format.precision.print_amount;
+	}
+}
+
 // handles decimal formatting when minus, width and precision are active
 void	process_only_minus_width_precision(t_data *data)
 {
@@ -44,6 +54,7 @@ void	process_only_minus_width_precision(t_data *data)
 		set_amount_for_precision(data);
 		print_negative_sign_only(data);
 		zero_padding(data, data->opt_format.precision.print_amount);
+		handle_zero_case_minus_width_precision(data);
 		set_options_are_processed(data);
 		set_continue_with_process_option(data);
 		if (!dec_is_zero(data))

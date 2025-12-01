@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 20:34:36 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/26 21:52:24 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 21:22:30 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,9 @@ static void	process_low_hex_minus_hash_width(t_data *data)
 	adjust_print_amounts_low_hex_s(data);
 	if (data->opt_format.width.value > data->spec.low_hex.len + PREFIX_CHAR_LEN)
 		space_padding(data, data->opt_format.width.print_amount);
+	else if (low_hex_value_is_zero(data))
+		space_padding(data, data->opt_format.width.print_amount);
+
 }
 
 // handles %-#X with width for uppercase hex
@@ -53,6 +56,8 @@ static void	process_upp_hex_minus_hash_width(t_data *data)
 	set_amount_for_width_upp_hex(data);
 	adjust_print_amounts_upp_hex_s(data);
 	if (data->opt_format.width.value > data->spec.upp_hex.len + PREFIX_CHAR_LEN)
+		space_padding(data, data->opt_format.width.print_amount);
+	else if (upp_hex_value_is_zero(data))
 		space_padding(data, data->opt_format.width.print_amount);
 }
 

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 20:04:36 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/30 15:21:44 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 21:29:59 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,6 @@ static void	process_combinations_b(t_data *data)
 void	process_hex_combinations_a(t_data *data)
 {
 	deactivate_conflicting_options(data);
-
 	if (only_width(data))
 		process_hex_width(data);
 	else if (only_precision(data))
