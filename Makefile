@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/11/30 15:07:21 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/12/01 22:21:00 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -44,7 +44,7 @@ endif
 #********************************************************************************************************************************************************
 # MANDATORY PART
 INCLUDES					:=	-I./mandatory/includes
-#NAME						:=	libftprintf.a
+NAME						:=	libftprintf.a
 OBJECTS_DIR					:=	./objs/
 
 MANDATORY_DIR				:=	./mandatory/
@@ -68,7 +68,7 @@ FT_PRINTF_MANDATORY_FILES 	:= \
 #********************************************************************************************************************************************************
 # BONUS PART
 BONUS_INCLUDES				:=	-I./bonus/includes_bonus
-BONUS_NAME					:=	libftprintf.a
+BONUS_NAME					:=	libftprintf_bonus.a
 BONUS_OBJECTS_DIR   		:=  ./bonus_objs/
 
 BONUS_DIR					:=	./bonus/
@@ -295,18 +295,18 @@ FT_PRINTF_BONUS_OBJS 		:= \
 
 #********************************************************************************************************************************************************
 
-# bonus: $(NAME)
+all: $(NAME)
 
-# $(NAME): $(FT_PRINTF_OBJS)
-# 	$(AR) $(ARFLAGS) $(NAME) $(FT_PRINTF_OBJS)
+$(NAME): $(FT_PRINTF_OBJS)
+	$(AR) $(ARFLAGS) $(NAME) $(FT_PRINTF_OBJS)
 
-# $(OBJECTS_DIR)srcs/%.o: $(SRCS_DIR)%.c
-# 	@mkdir -p $(dir $@)
-# 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+$(OBJECTS_DIR)srcs/%.o: $(SRCS_DIR)%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 #********************************************************************************************************************************************************
 
-all: $(BONUS_NAME)
+bonus: $(BONUS_NAME)
 
 $(BONUS_NAME): $(FT_PRINTF_BONUS_OBJS)
 	$(AR) $(ARFLAGS) $(BONUS_NAME) $(FT_PRINTF_BONUS_OBJS)
