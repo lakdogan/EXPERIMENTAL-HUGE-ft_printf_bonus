@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 21:25:26 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/12/01 18:49:15 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 23:18:18 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,9 @@ void	u_handle_zero_case(t_data *data)
 {
 	if (unsigned_int_is_zero(data))
 	{
-		if (only_minus_precision(data) || (only_minus_width_precision(data)
-				&& precision_is_greater_than_width(data))
-			&& precision_value_is_zero(data))
+		if (only_minus_precision(data) || ((only_minus_width_precision(data)
+					&& precision_is_greater_than_width(data))
+				&& precision_value_is_zero(data)))
 			data->opt_format.width.print_amount = ZERO_VALUE;
 		else if (u_width_is_greater_equal_prec_unsigned_int_len(data)
 			&& precision_is_active(data))

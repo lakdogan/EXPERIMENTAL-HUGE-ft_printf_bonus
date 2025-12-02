@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 20:44:46 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/23 15:18:17 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/02 00:30:02 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,11 +54,19 @@ void	fill_pointer_buffer(t_data *data)
 	}
 }
 
-// prints "(nil)" style null pointer and updates count
+// prints "(nil) or 0x0 or (0x0)" style null pointer and updates count
 void	print_null_pointer_adress(t_data *data)
 {
-	print_hex_prefix(data);
-	ft_modified_putchar(data, '0');
+	size_t	i;
+	size_t	length_of_null_string;
+
+	if (NULL_POINTER[0] == '0')
+		length_of_null_string = 3;
+	else
+		length_of_null_string = 5;
+	i = 0;
+	while (i < length_of_null_string)
+		ft_modified_putchar(data, NULL_POINTER[i++]);
 }
 
 // prints pointer address with hex format

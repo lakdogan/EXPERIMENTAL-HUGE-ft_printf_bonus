@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 19:45:48 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/12/01 22:36:03 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 23:25:32 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,21 +16,11 @@
 #include "../../../../includes_options_bonus/options_bonus.h"
 #include "../../../../includes_spec_bonus/specs_bonus.h"
 
-void	hex_f_padding(t_data *data, size_t amount)
-{
-	data->printdata.processed_zeros = true;
-	while (amount--)
-		ft_modified_putchar(data, 'F');
-}
-
 // handles %0x with width applied for lowercase hex
 static void	process_low_hex_zero_width(t_data *data)
 {
 	set_amount_for_width_low_hex(data);
-	if (data->spec.low_hex.value < 0)
-		hex_f_padding(data, data->opt_format.width.print_amount);
-	else
-		zero_padding(data, data->opt_format.width.print_amount);
+	zero_padding(data, data->opt_format.width.print_amount);
 	print_low_hex(data);
 	deactivate_width(data);
 	set_options_are_processed(data);

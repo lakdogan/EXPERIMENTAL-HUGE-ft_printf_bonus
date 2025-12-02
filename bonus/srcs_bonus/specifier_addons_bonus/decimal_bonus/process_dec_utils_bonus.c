@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 14:25:25 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/11/30 12:18:36 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/01 23:13:53 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 // disables '-' flag when no other format options are active
 void	deactivate_minus_if_no_format_options(t_data *data)
 {
-	if (only_minus(data) || only_minus(data) && width_value_is_zero(data))
+	if (only_minus(data) || (only_minus(data) && width_value_is_zero(data)))
 		deactivate_minus(data);
 }
 
