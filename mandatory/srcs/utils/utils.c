@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 17:59:05 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/12/02 01:21:11 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/02 02:11:27 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,8 @@ int	is_specifier(t_data *data)
 {
 	return (*data->format == 'c' || *data->format == 's' || *data->format == 'p'
 		|| *data->format == 'd' || *data->format == 'i' || *data->format == 'u'
-		|| *data->format == 'x' || *data->format == 'X' || *data->format == '%');
+		|| *data->format == 'x' || *data->format == 'X'
+		|| *data->format == '%');
 }
 
 // writes one char and updates count
