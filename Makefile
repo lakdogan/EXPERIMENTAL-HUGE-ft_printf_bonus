@@ -6,7 +6,7 @@
 #    By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/07 17:35:07 by lakdogan          #+#    #+#              #
-#    Updated: 2025/12/02 00:33:33 by lakdogan         ###   ########.fr        #
+#    Updated: 2025/12/02 03:28:23 by lakdogan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -32,8 +32,6 @@ RM							:=	rm -f
 # --- Platform detection (adds -DPLATFORM_*) ---
 
 UNAME_S := $(shell uname -s)
-
-
 
 ifeq ($(UNAME_S),Linux)
     CFLAGS += -DPLATFORM_LINUX
